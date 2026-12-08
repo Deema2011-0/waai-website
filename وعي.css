@@ -1,0 +1,759 @@
+
+/* =========================================================
+   1. الإعدادات العامة
+========================================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #0D1B2A;
+  color: #F1E7D3;
+  font-family: Arial, sans-serif;
+  direction: rtl;
+}
+
+
+
+/* =========================================================
+   2. دعم الأجهزة والشاشات
+========================================================= */
+
+@media (max-width: 600px) {
+
+  nav {
+    padding: 18px 20px;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  .nav-links {
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+
+  .hero-content {
+    padding-top: 100px;
+  }
+
+  .hero {
+    min-height: 100svh;
+  }
+
+}
+
+
+
+/* =========================================================
+   3. القائمة العلوية
+========================================================= */
+
+nav {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+
+  padding: 24px 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  z-index: 10;
+
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  color: #F1E7D3;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+}
+
+.nav-links a {
+  position: relative;
+
+  color: #F1E7D3;
+  text-decoration: none;
+  font-size: 15px;
+
+  transition: 0.3s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+
+  bottom: -8px;
+  right: 0;
+
+  width: 0;
+  height: 1px;
+
+  background: #D8BE82;
+
+  transition: width 0.4s ease;
+}
+
+.nav-links a:hover {
+  color: #D8BE82;
+  text-shadow: 0 0 12px rgba(216, 190, 130, 0.3);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+
+
+/* =========================================================
+   4. الواجهة الرئيسية
+========================================================= */
+
+.hero {
+  min-height: 100vh;
+
+  background-image: url("/IMG_3010.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+
+
+/* =========================================================
+   5. محتوى وَعْي الرئيسي
+========================================================= */
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+
+  width: 90%;
+  max-width: 900px;
+  margin: auto;
+
+  animation: fadeUp 2s ease-out 1s both;
+}
+
+.hero-content h1 {
+  color: #D8BE82;
+
+  font-size: 100px;
+  font-weight: bold;
+
+  margin-bottom: 20px;
+
+  text-shadow: 0 0 25px rgba(216, 190, 130, 0.25);
+}
+
+.hero-content p {
+  color: #F1E7D3;
+
+  line-height: 1.8;
+
+  margin-bottom: clamp(35px, 5vw, 70px);
+}
+
+
+
+/* =========================================================
+   6. (بطاقات (عن وَعْي
+========================================================= */
+
+.about-card {
+  width: 100%;
+  max-width: 900px;
+
+  margin: 80px auto 0;
+  padding: 45px 50px;
+
+  background: rgba(243, 235, 221, 0.04);
+
+  border: 1px solid rgba(216, 190, 130, 0.25);
+  border-radius: 20px;
+
+  text-align: right;
+}
+
+.about-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(216, 190, 130, 0.5);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.card-number {
+  display: block;
+
+  color: #D8BE82;
+  font-size: 14px;
+  font-weight: normal;
+
+  margin-bottom: 18px;
+
+  letter-spacing: 2px;
+}
+
+.about-card h3 {
+  color: #D8BE82;
+
+  font-size: 28px;
+  font-weight: bold;
+
+  margin-bottom: 18px;
+
+  line-height: 1.4;
+}
+
+.about-card p {
+  color: #F1E7D3;
+
+  font-size: 16px;
+  line-height: 2;
+
+  margin: 0;
+}
+
+
+
+/* =========================================================
+   حركة ظهور البطاقات عند النزول
+========================================================= */
+
+.about-card {
+  opacity: 0;
+  transform: translateY(40px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.about-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-card:nth-child(1) {
+  transition-delay: 0.1s;
+}
+
+.about-card:nth-child(2) {
+  transition-delay: 0.3s;
+}
+
+.about-card:nth-child(3) {
+  transition-delay: 0.5s;
+}
+
+
+
+/* =========================================================
+   7. الأزرار
+========================================================= */
+
+.discover-btn {
+  display: inline-block;
+
+  background: transparent;
+  color: #D8BE82;
+
+  text-decoration: none;
+
+  padding: 14px 38px;
+
+  border-radius: 50px;
+
+  font-size: clamp(14px, 2vw, 17px);
+  font-weight: normal;
+
+  border: 1px solid rgba(216, 190, 130, 0.4);
+
+  transition: 0.3s;
+}
+
+.discover-btn:hover {
+  background-color: rgba(216, 190, 130, 0.12);
+
+  border-color: rgba(216, 190, 130, 0.7);
+
+  box-shadow: 0 0 20px rgba(216, 190, 130, 0.12);
+}
+
+
+
+/* =========================================================
+   8. الحركات والتأثيرات
+========================================================= */
+
+@keyframes fadeUp {
+
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+
+/* =========================================================
+   9. القسم الممتد أسفل الواجهة
+========================================================= */
+
+.waai-content {
+  min-height: 100vh;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #0D1B2A 0%,
+      #111C2A 45%,
+      #1B1720 100%
+    );
+
+  padding: 100px 8%;
+}
+
+
+
+/* =========================================================
+   10. صفحة الأقسام
+========================================================= */
+
+.sections-page {
+  min-height: 100vh;
+
+  padding: 120px 8%;
+
+  background-image:
+    linear-gradient(
+      rgba(13, 27, 42, 0.55),
+      rgba(27, 23, 32, 0.72)
+    ),
+    url("/IMG_3019.jpeg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  background-attachment: fixed;
+}
+
+
+
+/* =========================================================
+   11. خلفية صفحة الأقسام للأجهزة بالطول
+========================================================= */
+
+@media (orientation: portrait) {
+
+  .sections-page {
+    background-image:
+      linear-gradient(
+        rgba(13, 27, 42, 0.55),
+        rgba(27, 23, 32, 0.72)
+      ),
+      url("/0DAA5B7F-2568-4735-90C1-001E4A2FE3B5.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    background-attachment: scroll;
+  }
+
+}
+
+
+/* =========================================================
+   12. مقدمة صفحة الأقسام
+========================================================= */
+
+.sections-intro {
+  text-align: center;
+
+  max-width: 800px;
+
+  margin: 0 auto 70px;
+}
+
+.sections-intro h1 {
+  color: #D8BE82;
+
+  font-size: clamp(40px, 7vw, 70px);
+
+  margin-bottom: 20px;
+}
+
+.sections-intro p {
+  color: #F1E7D3;
+
+  font-size: 17px;
+
+  line-height: 2;
+}
+
+
+
+/* =========================================================
+   13. أقسام وَعْي
+========================================================= */
+
+.waai-sections {
+  display: flex;
+  
+  flex-direction: column;
+  
+  gap: 30px;
+  
+  max-width: 1100px;
+  
+  margin: auto;
+}
+
+
+/* =========================================================
+   14. بطاقات الأقسام
+========================================================= */
+
+.section-card {
+  min-height: 260px;
+
+  padding: 40px;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(216, 190, 130, 0.07),
+      rgba(243, 235, 221, 0.025) 55%,
+      rgba(243, 235, 221, 0.015)
+    );
+
+  border: 1px solid rgba(216, 190, 130, 0.28);
+
+  border-radius: 24px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  text-align: center;
+
+  position: relative;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+
+/* =========================================================
+   اللمعة الداخلية
+========================================================= */
+
+.section-card::before {
+  content: "";
+
+  position: absolute;
+
+  width: 280px;
+  height: 280px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(216, 190, 130, 0.10) 0%,
+      rgba(216, 190, 130, 0.035) 40%,
+      transparent 70%
+    );
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   عنوان البطاقة
+========================================================= */
+
+.section-card h2 {
+  position: relative;
+
+  color: #D8BE82;
+
+  font-size: 28px;
+
+  margin-bottom: 12px;
+
+  text-align: center;
+
+  z-index: 1;
+}
+
+
+/* =========================================================
+   وصف البطاقة
+========================================================= */
+
+.section-card p {
+  position: relative;
+
+  color: #F1E7D3;
+
+  font-size: 16px;
+
+  line-height: 1.9;
+
+  max-width: 650px;
+
+  margin: 0 auto 30px;
+
+  text-align: center;
+
+  z-index: 1;
+}
+
+
+/* =========================================================
+   حركة البطاقة
+========================================================= */
+
+.section-card:hover {
+  transform: translateY(-5px);
+
+  border-color:
+    rgba(216, 190, 130, 0.65);
+
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.28),
+    0 0 35px rgba(216, 190, 130, 0.08);
+}
+/* =========================================================
+   15. أزرار الأقسام
+========================================================= */
+
+.section-btn {
+  display: inline-block;
+
+  width: fit-content;
+
+  padding: 11px 28px;
+
+  border: 1px solid rgba(216, 190, 130, 0.4);
+
+  border-radius: 50px;
+
+  color: #D8BE82;
+
+  text-decoration: none;
+
+  font-size: 14px;
+
+  transition: 0.3s ease;
+}
+
+.section-btn:hover {
+  background: rgba(216, 190, 130, 0.12);
+
+  border-color: rgba(216, 190, 130, 0.7);
+}
+
+.section-card:hover {
+  transform: translateY(-8px);
+
+  border-color: rgba(216, 190, 130, 0.55);
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+/* بطاقة بداية المشكلة */
+.problem-intro{
+  position:fixed;
+  inset:50% auto auto 50%;
+  transform:translate(-50%,-50%);
+  width:min(560px,88vw);
+  padding:42px 38px 38px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(13,27,42,.96),
+      rgba(90,31,53,.92)
+    );
+  border:1px solid rgba(216,190,130,.75);
+  border-radius:26px;
+  box-shadow:
+    0 30px 100px rgba(0,0,0,.45),
+    inset 0 0 35px rgba(243,235,221,.04);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  color:#f3ebdd;
+  text-align:center;
+  z-index:100;
+  animation:introAppear .7s ease;
+}
+
+.problem-intro::before{
+  content:"";
+  position:absolute;
+  inset:10px;
+  border:1px solid rgba(216,190,130,.16);
+  border-radius:20px;
+  pointer-events:none;
+}
+
+.intro-small{
+  color:#d8be82;
+  font-size:14px;
+  letter-spacing:2px;
+  margin-bottom:13px;
+}
+
+.problem-intro h1{
+  margin:0;
+  color:#f3ebdd;
+  font-size:clamp(24px,5vw,38px);
+  font-weight:500;
+  line-height:1.4;
+}
+
+.intro-line{
+  width:70px;
+  height:1px;
+  background:#d8be82;
+  margin:22px auto;
+  opacity:.8;
+}
+
+.problem-intro p{
+  margin:13px 0;
+  color:rgba(243,235,221,.82);
+  font-size:15px;
+  line-height:2;
+}
+
+.intro-final{
+  margin-top:25px;
+  color:#d8be82;
+  font-size:14px;
+  letter-spacing:.3px;
+}
+
+.intro-close{
+  position:absolute;
+  top:15px;
+  left:17px;
+  width:36px;
+  height:36px;
+  border:1px solid rgba(216,190,130,.45);
+  border-radius:50%;
+  background:rgba(243,235,221,.06);
+  color:#f3ebdd;
+  font-size:24px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.intro-close:hover{
+  background:rgba(216,190,130,.15);
+  transform:rotate(90deg);
+}
+
+#aboutProblem{
+  position:fixed;
+  top:88px;
+  right:22px;
+  z-index:20;
+  display:none;
+
+  padding:10px 18px;
+  border:1px solid rgba(216,190,130,.55);
+  border-radius:30px;
+  background:rgba(13,27,42,.55);
+  backdrop-filter:blur(12px);
+  color:#d8be82;
+  font-family:inherit;
+  cursor:pointer;
+}
+
+@keyframes introAppear{
+  from{
+    opacity:0;
+    transform:translate(-50%,-46%);
+  }
+  to{
+    opacity:1;
+    transform:translate(-50%,-50%);
+  }
+}
+
+/* =========================================
+   حقوق منصة وَعْي
+========================================= */
+
+.waai-footer {
+  width: 100%;
+  padding: 28px 15px;
+  
+  text-align: center;
+  
+  background: #0D1B2A;
+  border-top: 1px solid rgba(216, 190, 130, .3);
+  
+  color: #F3EBDD;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.waai-footer p {
+  margin: 0;
+  font-size: 13px;
+  color: #F3EBDD;
+}
+
+.waai-footer span {
+  font-size: 14px;
+  color: #D8BE82;
+  font-weight: 600;
+}

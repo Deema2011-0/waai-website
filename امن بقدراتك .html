@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width,
+                   initial-scale=1.0,
+                   maximum-scale=1.0,
+                   user-scalable=no">
+
+    <title>آمن بقدراتك | وَعْي</title>
+
+    <link rel="stylesheet"
+          href="/امن بقدراتك .css">
+
+</head>
+
+<body>
+
+    <!-- بطاقة البداية الوحيدة -->
+    <div id="intro">
+
+        <div class="intro-content">
+
+            <div class="intro-logo">
+                وَعْي
+            </div>
+
+            <h1>
+                آمن بقدراتك
+            </h1>
+
+            <p>
+                رحلة تفاعلية تساعدك للتعرف على
+                <br>
+                قدراتك، وفهم ما يمكنك تطويره،
+                واكتشاف ما تستطيع الوصول إليه.
+            </p>
+
+            <p>
+                ستتجوّل داخل عالم مصمم لتتأمل قدراتك بطريقة مختلفة،
+                وتقترب من مواقف تساعدك على فهم طريقة تعاملك
+                مع التحديات، والمحاولات، والأخطاء.
+            </p>
+
+            <p class="intro-subtitle">
+                جرّب، واجه، واكتشف ما تستطيع فعله.
+            </p>
+
+            <button id="startBtn">
+                ابدأ الرحلة
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- عنوان العالم -->
+    <div id="worldTitle">
+
+        <div class="small-title">
+            وَعْي ينمّيك
+        </div>
+
+        <h1>
+            آمن بقدراتك
+        </h1>
+
+    </div>
+
+
+    <!-- عن التجربة -->
+    <button id="aboutBtn">
+        عن التجربة
+    </button>
+
+
+    <!-- العودة -->
+    <a href="ينميك2.html" id="backBtn">
+        العودة
+    </a>
+
+
+    <!-- العالم ثلاثي الأبعاد -->
+    <canvas id="world"></canvas>
+
+
+    <!-- بطاقة عناصر الاكتشاف -->
+    <div id="infoCard">
+
+        <div class="small">
+            اكتشف
+        </div>
+
+        <h2 id="infoTitle"></h2>
+
+        <p id="infoDescription"></p>
+
+        <button id="exploreBtn">
+            ابدأ التجربة
+        </button>
+
+    </div>
+
+
+    <!-- بطاقة الموقف -->
+    <div id="situationCard">
+
+        <div class="situation-content">
+
+            <div class="small">
+                آمن بقدراتك
+            </div>
+
+            <h2>
+                عندما تشك في قدرتك
+            </h2>
+
+            <p>
+                أمامك شيء جديد ومهم،
+                لكنك تشعر أنك قد لا تكون قادرًا على القيام به بشكل جيد.
+            </p>
+
+            <div class="situation-options">
+
+                <button class="situation-option"
+                        data-choice="direct">
+                    أترك الفكرة لأنني أعتقد أنني لن أستطيع.
+                </button>
+
+                <button class="situation-option"
+                        data-choice="analyze">
+                    أبدأ بخطوة صغيرة وأرى ماذا أستطيع أن أفعل.
+                </button>
+
+                <button class="situation-option"
+                        data-choice="ask">
+                    أبحث عن الطريقة التي يمكنني أن أتعلم بها وأجرب.
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- أزرار الحركة -->
+    <div class="controls">
+
+        <button class="control-btn up"
+                data-move="forward">
+            ↑
+        </button>
+
+        <button class="control-btn down"
+                data-move="back">
+            ↓
+        </button>
+
+        <button class="control-btn left"
+                data-move="left">
+            ←
+        </button>
+
+        <button class="control-btn right"
+                data-move="right">
+            →
+        </button>
+
+    </div>
+
+
+    <!-- لوحة عن التجربة -->
+    <div id="aboutPanel">
+
+        <div class="about-content">
+
+            <button id="closeAbout">
+                ×
+            </button>
+
+            <h2>
+                آمن بقدراتك
+            </h2>
+
+            <p>
+                مساحة تفاعلية تساعدك على النظر إلى
+                قدراتك بشكل أعمق، وفهم طريقة تعاملك
+                مع التحديات والأخطاء والمقارنة والمحاولة.
+            </p>
+
+            <p>
+                اقترب من العناصر داخل العالم،
+                واستكشف كل موقف لتبدأ رحلة
+                تساعدك على اكتشاف قدراتك وتطوير ثقتك بها.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+
+    <!-- JavaScript -->
+    <script src="/امن بقدراتك .js"></script>
+
+</body>
+

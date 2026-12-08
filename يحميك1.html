@@ -1,0 +1,2476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0,
+maximum-scale=1.0, user-scalable=no">
+
+<title>مركز الاستكشاف | وَعْي</title>
+
+
+<style>
+
+
+/* =========================================================
+   ألوان هوية مركز الاستكشاف
+========================================================= */
+
+:root {
+    --navy: #29495B;
+    --ivory: #FFF8EB;
+    --burgundy: #A86D78;
+    --gold: #D9B96E;
+    --glass: rgba(255, 248, 235, .20);
+}
+
+/* =========================================================
+   الأساس
+========================================================= */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html,body{
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+    background:var(--navy);
+
+    font-family:
+        Tahoma,
+        Arial,
+        sans-serif;
+}
+
+body{
+    position:relative;
+
+    touch-action:none;
+}
+
+
+/* =========================================================
+   العنوان العلوي
+========================================================= */
+
+.top-title{
+
+    position:fixed;
+
+    top:24px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:100%;
+
+    z-index:30;
+
+    text-align:center;
+
+    pointer-events:none;
+}
+
+.top-title h1{
+
+    color:var(--gold);
+
+    font-size:29px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    text-shadow:
+        0 2px 18px rgba(0,0,0,.35);
+}
+
+.top-title p{
+
+    color:var(--ivory);
+
+    font-size:13px;
+
+    letter-spacing:3px;
+
+    margin-top:7px;
+}
+
+
+/* =========================================================
+   زر العودة
+========================================================= */
+
+.back-btn{
+
+    position:fixed;
+
+    top:24px;
+    right:24px;
+
+    z-index:35;
+
+    text-decoration:none;
+
+    color:var(--ivory);
+
+    background:rgba(13,27,42,.48);
+
+    border:1px solid rgba(216,190,130,.8);
+
+    padding:10px 18px;
+
+    border-radius:30px;
+
+    font-size:12px;
+
+    backdrop-filter:blur(14px);
+
+    -webkit-backdrop-filter:blur(14px);
+
+    transition:.25s;
+}
+
+.back-btn:active{
+
+    background:var(--gold);
+
+    color:var(--navy);
+}
+
+
+/* =========================================================
+   العالم ثلاثي الأبعاد
+========================================================= */
+
+#world{
+
+    position:fixed;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    display:block;
+}
+
+
+/* =========================================================
+   بطاقة المشكلة
+========================================================= */
+
+.problem-info{
+
+    position:fixed;
+
+    left:50%;
+
+    bottom:108px;
+
+    transform:
+        translateX(-50%)
+        translateY(20px);
+
+    width:min(440px,86vw);
+
+    padding:19px 22px;
+
+    text-align:center;
+
+    background:
+        rgba(13,27,42,.82);
+
+    border:1px solid rgba(216,190,130,.9);
+
+    border-radius:25px;
+
+    box-shadow:
+        0 20px 70px rgba(0,0,0,.30);
+
+    backdrop-filter:blur(20px);
+
+    -webkit-backdrop-filter:blur(20px);
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.35s;
+
+    z-index:25;
+}
+
+.problem-info.show{
+
+    opacity:1;
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+
+    pointer-events:auto;
+}
+
+.problem-info .small{
+
+    color:var(--gold);
+
+    font-size:11px;
+
+    margin-bottom:5px;
+}
+
+.problem-info h2{
+
+    color:var(--ivory);
+
+    font-size:20px;
+
+    margin-bottom:7px;
+}
+
+.problem-info p{
+
+    color:#D7D0C6;
+
+    font-size:12px;
+
+    line-height:1.9;
+
+    margin-bottom:13px;
+}
+
+.enter-btn{
+
+    display:inline-block;
+
+    text-decoration:none;
+
+    color:var(--navy);
+
+    background:var(--gold);
+
+    padding:10px 25px;
+
+    border-radius:25px;
+
+    font-size:12px;
+
+    border:1px solid var(--ivory);
+
+    transition:.25s;
+}
+
+.enter-btn:active{
+
+    transform:scale(.96);
+}
+
+
+/* =========================================================
+   أزرار الحركة
+========================================================= */
+
+.controls{
+
+    position:fixed;
+
+    bottom:20px;
+    left:20px;
+
+    width:148px;
+    height:148px;
+
+    z-index:35;
+}
+
+.control-btn{
+
+    position:absolute;
+
+    width:43px;
+    height:43px;
+
+    border-radius:50%;
+
+    border:1px solid rgba(216,190,130,.9);
+
+    background:rgba(13,27,42,.55);
+
+    color:var(--gold);
+
+    font-size:20px;
+
+    backdrop-filter:blur(14px);
+
+    -webkit-backdrop-filter:blur(14px);
+
+    box-shadow:
+        0 8px 28px rgba(0,0,0,.25);
+
+    -webkit-tap-highlight-color:transparent;
+}
+
+.control-btn:active{
+
+    background:var(--gold);
+
+    color:var(--navy);
+
+    transform:scale(.9);
+}
+
+.up{
+    top:0;
+    left:52px;
+}
+
+.down{
+    bottom:0;
+    left:52px;
+}
+
+.left{
+    top:52px;
+    left:0;
+}
+
+.right{
+    top:52px;
+    right:0;
+}
+
+
+/* =========================================================
+   زر عن المركز
+========================================================= */
+
+.about-btn{
+
+    position:fixed;
+
+    bottom:28px;
+    right:25px;
+
+    z-index:1000;
+
+    border:1px solid rgba(216,190,130,.9);
+
+    background:rgba(13,27,42,.55);
+
+    color:var(--ivory);
+
+    padding:10px 18px;
+
+    border-radius:25px;
+
+    font-size:11px;
+
+    backdrop-filter:blur(14px);
+
+    -webkit-backdrop-filter:blur(14px);
+}
+
+
+/* =========================================================
+   بطاقة البداية
+========================================================= */
+
+.intro-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:100;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:25px;
+
+    background:
+        rgba(7,17,28,.58);
+
+    backdrop-filter:blur(9px);
+
+    -webkit-backdrop-filter:blur(9px);
+}
+
+.intro-card{
+
+    position:relative;
+
+    width:min(510px,92vw);
+
+    padding:35px 30px 30px;
+
+    text-align:center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30,50,69,.96),
+            rgba(13,27,42,.98)
+        );
+
+    border:1px solid rgba(216,190,130,.95);
+
+    border-radius:29px;
+
+    box-shadow:
+        0 35px 100px rgba(0,0,0,.42);
+}
+
+.close-intro{
+
+    position:absolute;
+
+    top:15px;
+    left:17px;
+
+    width:32px;
+    height:32px;
+
+    border-radius:50%;
+
+    border:1px solid rgba(216,190,130,.45);
+
+    background:transparent;
+
+    color:var(--gold);
+
+    font-size:18px;
+}
+
+.intro-card .mini{
+
+    color:var(--gold);
+
+    font-size:11px;
+
+    letter-spacing:3px;
+
+    margin-bottom:10px;
+}
+
+.intro-card h2{
+
+    color:var(--ivory);
+
+    font-size:27px;
+
+    margin-bottom:16px;
+}
+
+.intro-card p{
+
+    color:#D7D0C6;
+
+    font-size:13px;
+
+    line-height:2;
+
+    margin-bottom:18px;
+}
+
+.intro-card .phrase{
+
+    color:var(--gold);
+
+    font-size:14px;
+
+    font-weight:bold;
+
+    margin-bottom:22px;
+}
+
+.start-btn{
+
+    border:1px solid var(--gold);
+
+    background:var(--gold);
+
+    color:var(--navy);
+
+    padding:12px 31px;
+
+    border-radius:28px;
+
+    font-size:12px;
+}
+
+
+/* =========================================================
+   تلميح اللمس
+========================================================= */
+
+.hint{
+
+    position:fixed;
+
+    top:96px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    z-index:1000;
+
+    color:#D7D0C6;
+
+    background:rgba(13,27,42,.48);
+
+    border:1px solid rgba(216,190,130,.4);
+
+    padding:7px 15px;
+
+    border-radius:20px;
+
+    font-size:10px;
+
+    backdrop-filter:blur(12px);
+
+    -webkit-backdrop-filter:blur(12px);
+}
+
+
+/* =========================================================
+   الجوال
+========================================================= */
+
+@media(max-width:600px){
+
+    .top-title{
+        top:18px;
+    }
+
+    .top-title h1{
+        font-size:23px;
+    }
+
+    .top-title p{
+        font-size:11px;
+    }
+
+    .back-btn{
+        top:17px;
+        right:14px;
+        padding:8px 12px;
+        font-size:10px;
+    }
+
+    .hint{
+        top:78px;
+    }
+
+    .problem-info{
+        bottom:92px;
+    }
+
+    .controls{
+
+        transform:scale(.88);
+
+        transform-origin:bottom left;
+
+        bottom:12px;
+        left:12px;
+    }
+
+    .about-btn{
+        right:14px;
+        bottom:17px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     العنوان العلوي
+========================================================= -->
+
+<div class="top-title">
+
+    <h1>
+        مركز الاستكشاف
+    </h1>
+
+    <p>
+        عالمك الرقمي
+    </p>
+
+</div>
+
+
+<!-- زر العودة -->
+
+<a href="وعي2.html" class="back-btn">
+    العودة
+</a>
+
+
+<!-- تلميح الحركة -->
+
+<div class="hint">
+    اسحب الشاشة للتحرك واستكشف العوالم من حولك
+</div>
+
+
+<!-- العالم ثلاثي الأبعاد -->
+
+<canvas id="world"></canvas>
+
+
+<!-- =========================================================
+     معلومات المشكلة
+========================================================= -->
+
+<div class="problem-info" id="problemInfo">
+
+    <div class="small">
+        عالم تفاعلي
+    </div>
+
+    <h2 id="problemTitle"></h2>
+
+    <p id="problemDescription"></p>
+
+    <a id="enterProblem"
+       class="enter-btn"
+       href="#">
+
+        دخول التجربة
+
+    </a>
+
+</div>
+
+
+<!-- =========================================================
+     أزرار الحركة
+========================================================= -->
+
+<div class="controls">
+
+    <button
+        class="control-btn up"
+        data-move="forward">
+        ↑
+    </button>
+
+    <button
+        class="control-btn down"
+        data-move="back">
+        ↓
+    </button>
+
+    <button
+        class="control-btn left"
+        data-move="left">
+        ←
+    </button>
+
+    <button
+        class="control-btn right"
+        data-move="right">
+        →
+    </button>
+
+</div>
+
+
+<!-- زر معلومات المركز -->
+
+<button class="about-btn" id="aboutBtn">
+    عن المركز
+</button>
+
+
+<!-- =========================================================
+     بطاقة البداية
+========================================================= -->
+
+<div class="intro-overlay" id="introOverlay">
+
+    <div class="intro-card">
+
+        <button
+            class="close-intro"
+            id="closeIntro">
+            ×
+        </button>
+
+        <div class="mini">
+            وَعْي يحميك
+        </div>
+
+        <h2>
+            مركز الاستكشاف
+        </h2>
+
+        <p>
+
+            هنا تبدأ رحلتك في عالم الوعي الرقمي.
+            ستدخل عالمًا يشبه ما تعيشه كل يوم؛
+            مواقف ومعلومات وقرارات قد تواجهها في العالم الرقمي،
+            لكنك هذه المرة لن تكتفي بالمشاهدة.
+
+        </p>
+
+        <div class="phrase">
+            ستجرّب، وتخطئ، وتكتشف لتتعلّم.
+        </div>
+
+        <button
+            class="start-btn"
+            id="startBtn">
+
+            ابدأ الاستكشاف
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+
+<script>
+
+
+/* =========================================================
+   إعداد العالم
+========================================================= */
+
+const canvas =
+    document.getElementById("world");
+
+const scene =
+    new THREE.Scene();
+
+
+scene.background =
+    new THREE.Color("#7896A0");
+
+
+scene.fog =
+    new THREE.Fog(
+        "#A9C0C1",
+        22,
+        65
+    );
+    
+    
+/* =========================================================
+   الكاميرا
+========================================================= */
+
+const camera =
+    new THREE.PerspectiveCamera(
+        67,
+        window.innerWidth /
+        window.innerHeight,
+        .1,
+        100
+    );
+
+
+camera.position.set(
+    0,
+    1.75,
+    12
+);
+
+
+/* =========================================================
+   الرندر
+========================================================= */
+
+const renderer =
+    new THREE.WebGLRenderer({
+
+        canvas:canvas,
+
+        antialias:true,
+
+        alpha:true
+
+    });
+
+
+renderer.setSize(
+    window.innerWidth,
+    window.innerHeight
+);
+
+renderer.setPixelRatio(
+    Math.min(
+        window.devicePixelRatio,
+        1.25
+    )
+);
+
+renderer.shadowMap.enabled=true;
+
+
+/* =========================================================
+   الإضاءة
+========================================================= */
+
+scene.add(
+
+    new THREE.AmbientLight(
+        "#F3EBDD",
+        2.1
+    )
+
+);
+
+
+const navyLight =
+    new THREE.PointLight(
+        "#9AD5DE",
+        4,
+        35
+    );
+
+navyLight.position.set(
+    0,
+    6,
+    1
+);
+
+scene.add(
+    navyLight
+);
+
+
+const goldLight =
+    new THREE.PointLight(
+        "#FFE3A6",
+        5,
+        32
+    );
+
+goldLight.position.set(
+    0,
+    5,
+    4
+);
+
+scene.add(
+    goldLight
+);
+
+
+const burgundyLight =
+    new THREE.PointLight(
+        "#E8A9A6",
+        3,
+        22
+    );
+
+burgundyLight.position.set(
+    0,
+    3,
+    4
+);
+
+scene.add(
+    burgundyLight
+);
+
+
+/* =========================================================
+       أرضية المعرض
+========================================================= */
+
+const floor =
+    new THREE.Mesh(
+
+        new THREE.PlaneGeometry(
+            40,
+            40
+        ),
+
+        new THREE.MeshStandardMaterial({
+
+            color: "#C9D2C8",
+    
+    roughness: .72,
+    
+    metalness: .08
+
+        })
+
+    );
+
+
+floor.rotation.x =
+    -Math.PI/2;
+
+floor.receiveShadow=true;
+
+scene.add(
+    floor
+);
+
+
+/* =========================================================
+   دائرة الإضاءة
+========================================================= */
+
+const lightFloor =
+    new THREE.Mesh(
+
+        new THREE.CircleGeometry(
+            5.2,
+            96
+        ),
+
+        new THREE.MeshBasicMaterial({
+
+            color: "#FFF0CC",
+    
+    transparent: true,
+    
+    opacity: .20
+
+        })
+
+    );
+
+
+lightFloor.rotation.x =
+    -Math.PI/2;
+
+lightFloor.position.set(
+    0,
+    .025,
+    4.5
+);
+
+scene.add(
+    lightFloor
+);
+
+
+/* =========================================================
+   الخطوط الذهبية
+========================================================= */
+
+function goldLine(
+    x,
+    z,
+    width,
+    depth
+){
+
+    const mesh =
+        new THREE.Mesh(
+
+            new THREE.BoxGeometry(
+                width,
+                .015,
+                depth
+            ),
+
+            new THREE.MeshStandardMaterial({
+
+                color:"#D8BE82",
+
+                metalness:.8,
+
+                roughness:.25,
+
+                transparent:true,
+
+                opacity:.42
+
+            })
+
+        );
+
+    mesh.position.set(
+        x,
+        .012,
+        z
+    );
+
+    scene.add(
+        mesh
+    );
+}
+
+
+goldLine(
+    0,
+    0,
+    .025,
+    8
+);
+
+
+goldLine(
+    -7,
+    -2.5,
+    .025,
+    6
+);
+
+
+goldLine(
+    7,
+    -2.5,
+    .025,
+    6
+);
+
+
+/* =========================================================
+   سقف المعرض
+========================================================= */
+
+const ceiling =
+    new THREE.Mesh(
+        
+        new THREE.PlaneGeometry(
+            30,
+            30
+        ),
+        
+        new THREE.MeshStandardMaterial({
+            
+            color: "#173047",
+            
+            transparent: true,
+            
+            opacity: .85,
+            
+            side: THREE.DoubleSide
+            
+        })
+        
+    );
+
+
+ceiling.rotation.x =
+    Math.PI / 2;
+
+ceiling.position.y =
+    6.2;
+
+scene.add(
+    ceiling
+);
+
+/* =========================================================
+   الجدران الزجاجية
+========================================================= */
+
+const glassMaterial =
+    new THREE.MeshPhysicalMaterial({
+        
+        color: "#173047",
+        
+        transparent: true,
+        
+        opacity: .68,
+        
+        roughness: .2,
+        
+        metalness: .35,
+        
+        transmission: 0,
+        
+        thickness: .1,
+        
+        side: THREE.DoubleSide
+        
+    });
+    
+    
+
+const goldFrameMaterial =
+    new THREE.MeshStandardMaterial({
+
+        color:"#D8BE82",
+
+        metalness:.9,
+
+        roughness:.2
+
+    });
+
+
+function glassWall(
+    x,
+    z,
+    rotationY
+){
+
+    const group =
+        new THREE.Group();
+
+
+    const wall =
+        new THREE.Mesh(
+
+            new THREE.BoxGeometry(
+                22,
+                5.5,
+                .035
+            ),
+
+            glassMaterial
+
+        );
+
+
+    wall.position.y =
+        2.8;
+
+    group.add(
+        wall
+    );
+
+
+    const top =
+        new THREE.Mesh(
+
+            new THREE.BoxGeometry(
+                22.15,
+                .035,
+                .07
+            ),
+
+            goldFrameMaterial
+
+        );
+
+
+    top.position.y =
+        5.58;
+
+    group.add(
+        top
+    );
+
+
+    const bottom =
+        new THREE.Mesh(
+
+            new THREE.BoxGeometry(
+                22.15,
+                .035,
+                .07
+            ),
+
+            goldFrameMaterial
+
+        );
+
+
+    bottom.position.y =
+        .04;
+
+    group.add(
+        bottom
+    );
+
+
+    group.position.set(
+        x,
+        0,
+        z
+    );
+
+    group.rotation.y =
+        rotationY;
+
+    scene.add(
+        group
+    );
+}
+
+
+glassWall(
+    0,
+    -11,
+    0
+);
+
+
+glassWall(
+    -11,
+    0,
+    Math.PI/2
+);
+
+
+glassWall(
+    11,
+    0,
+    Math.PI/2
+);
+
+
+/* =========================================================
+   الأعمدة الزجاجية
+========================================================= */
+
+function glassColumn(
+    x,
+    z
+){
+
+    const group =
+        new THREE.Group();
+
+
+    const glass =
+        new THREE.Mesh(
+
+            new THREE.CylinderGeometry(
+                .19,
+                .19,
+                5.5,
+                32
+            ),
+
+            glassMaterial
+
+        );
+
+
+    glass.position.y =
+        2.75;
+
+    group.add(
+        glass
+    );
+
+
+    const top =
+        new THREE.Mesh(
+
+            new THREE.TorusGeometry(
+                .25,
+                .025,
+                12,
+                40
+            ),
+
+            goldFrameMaterial
+
+        );
+
+
+    top.position.y =
+        5.5;
+
+    group.add(
+        top
+    );
+
+
+    const bottom =
+        new THREE.Mesh(
+
+            new THREE.TorusGeometry(
+                .25,
+                .025,
+                12,
+                40
+            ),
+
+            goldFrameMaterial
+
+        );
+
+
+    bottom.position.y =
+        .1;
+
+    group.add(
+        bottom
+    );
+
+
+    group.position.set(
+        x,
+        0,
+        z
+    );
+
+    scene.add(
+        group
+    );
+}
+
+
+glassColumn(-9,-7);
+
+glassColumn(9,-7);
+
+glassColumn(-9,5);
+
+glassColumn(9,5);
+
+
+/* =========================================================
+   القاعدة المركزية
+========================================================= */
+
+const centralBase =
+    new THREE.Mesh(
+
+        new THREE.CylinderGeometry(
+            2.55,
+            2.9,
+            .42,
+            64
+        ),
+
+        new THREE.MeshStandardMaterial({
+
+            color:"#B77F83",
+
+            metalness:.72,
+
+            roughness:.18
+
+        })
+
+    );
+
+
+centralBase.position.set(
+    0,
+    .21,
+    4.5
+);
+
+centralBase.castShadow=true;
+
+scene.add(
+    centralBase
+);
+
+
+/* =========================================================
+   المنصة الداخلية
+========================================================= */
+
+const navyPlatform =
+    new THREE.Mesh(
+
+        new THREE.CylinderGeometry(
+            2.08,
+            2.2,
+            .18,
+            64
+        ),
+
+        new THREE.MeshStandardMaterial({
+
+            color:"#416779",
+
+            metalness:.65,
+
+            roughness:.2
+
+        })
+
+    );
+
+
+navyPlatform.position.set(
+    0,
+    .5,
+    4.5
+);
+
+scene.add(
+    navyPlatform
+);
+
+
+/* =========================================================
+   الحلقة الذهبية
+========================================================= */
+
+const centerRing =
+    new THREE.Mesh(
+
+        new THREE.TorusGeometry(
+            2.18,
+            .045,
+            18,
+            80
+        ),
+
+        goldFrameMaterial
+
+    );
+
+
+centerRing.position.set(
+    0,
+    .61,
+    4.5
+);
+
+centerRing.rotation.x =
+    Math.PI/2;
+
+scene.add(
+    centerRing
+);
+
+
+/* =========================================================
+   إنشاء النصوص
+========================================================= */
+
+function createTextSprite(
+    text,
+    color,
+    fontSize
+){
+
+    const canvas =
+        document.createElement(
+            "canvas"
+        );
+
+    canvas.width =
+        1024;
+
+    canvas.height =
+        256;
+
+
+    const ctx =
+        canvas.getContext(
+            "2d"
+        );
+
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    ctx.direction =
+        "rtl";
+
+    ctx.textAlign =
+        "center";
+
+    ctx.textBaseline =
+        "middle";
+
+
+    ctx.font =
+        `700 ${fontSize}px Tahoma, Arial, sans-serif`;
+
+
+    ctx.shadowColor =
+        "rgba(0,0,0,.45)";
+
+    ctx.shadowBlur =
+        14;
+
+
+    ctx.fillStyle =
+        color;
+
+
+    ctx.fillText(
+        text,
+        canvas.width/2,
+        canvas.height/2
+    );
+
+
+    const texture =
+        new THREE.CanvasTexture(
+            canvas
+        );
+
+
+    texture.colorSpace =
+        THREE.SRGBColorSpace;
+
+
+    const material =
+        new THREE.SpriteMaterial({
+
+            map:texture,
+
+            transparent:true,
+
+            depthWrite:false
+
+        });
+
+
+    return new THREE.Sprite(
+        material
+    );
+}
+
+
+/* =========================================================
+   عنوان القاعدة
+========================================================= */
+
+const centerLabel =
+    createTextSprite(
+        "عالمك الرقمي",
+        "#D8BE82",
+        78
+    );
+
+
+centerLabel.position.set(
+    0,
+    1.45,
+    4.5
+);
+
+
+centerLabel.scale.set(
+    4.7,
+    1.15,
+    1
+);
+
+scene.add(
+    centerLabel
+);
+
+
+/* =========================================================
+   المشكلات الثلاث
+========================================================= */
+
+const problems = [
+
+    {
+        title:
+        "الابتزاز الإلكتروني",
+
+        description:
+        "تعرّف على المشكلة وتعلّم كيف تتعامل معها بوعي.",
+
+        x:-7,
+
+        z:-2.5,
+
+        logoColor:"#7D4660"
+
+    },
+
+
+    {
+        title:
+        "الاحتيال الرقمي وانتحال الهوية",
+
+        description:
+        "اكتشف كيف تبدأ الخدعة الرقمية وكيف تتعامل معها بوعي.",
+
+        x:0,
+
+        z:-2.5,
+
+        logoColor:"#A98452"
+
+    },
+
+
+    {
+        title:
+        "الأخبار الكاذبة والمعلومات المضللة",
+
+        description:
+        "تعلّم كيف تتوقف وتتحقق قبل أن تصدق أو تنشر.",
+
+        x:7,
+
+        z:-2.5,
+
+        logoColor:"#557A96"
+
+    }
+
+];
+
+
+const problemObjects =
+    [];
+
+
+/* =========================================================
+   إنشاء كل مشكلة
+========================================================= */
+
+function createProblem(
+    problem
+){
+
+    const group =
+        new THREE.Group();
+
+
+    group.position.set(
+        problem.x,
+        0,
+        problem.z
+    );
+
+
+    /* =====================================================
+       قاعدة المشكلة
+    ===================================================== */
+
+    const base =
+        new THREE.Mesh(
+
+            new THREE.CylinderGeometry(
+                1.05,
+                1.18,
+                .18,
+                48
+            ),
+
+            new THREE.MeshStandardMaterial({
+
+                color:"#D8BE82",
+
+                metalness:.75,
+
+                roughness:.22
+
+            })
+
+        );
+
+
+    base.position.y =
+        .09;
+
+    group.add(
+        base
+    );
+
+
+    /* =====================================================
+       الشعار الزجاجي
+    ===================================================== */
+
+    const badge =
+        new THREE.Mesh(
+
+            new THREE.CylinderGeometry(
+                .86,
+                .86,
+                .08,
+                64
+            ),
+
+            new THREE.MeshPhysicalMaterial({
+
+                color:problem.logoColor,
+
+                transparent:true,
+
+                opacity:.31,
+
+                transmission:.55,
+
+                thickness:.25,
+
+                roughness:.07,
+
+                metalness:.18
+
+            })
+
+        );
+
+
+    badge.position.y =
+        1.25;
+
+    badge.rotation.x =
+        Math.PI/2;
+
+    group.add(
+        badge
+    );
+
+
+    /* =====================================================
+       إطار الشعار
+    ===================================================== */
+
+    const badgeRing =
+        new THREE.Mesh(
+
+            new THREE.TorusGeometry(
+                .86,
+                .05,
+                18,
+                64
+            ),
+
+            goldFrameMaterial
+
+        );
+
+
+    badgeRing.position.y =
+        1.25;
+
+    badgeRing.rotation.x =
+        Math.PI/2;
+
+    group.add(
+        badgeRing
+    );
+
+
+    /* =====================================================
+       الرمز البصري
+    ===================================================== */
+
+    let symbol="";
+
+
+    if(
+        problem.title.includes("الابتزاز")
+    ){
+
+        symbol="!";
+
+    }
+
+    else if(
+        problem.title.includes("الاحتيال")
+    ){
+
+        symbol="◈";
+
+    }
+
+    else{
+
+        symbol="?";
+
+    }
+
+
+    const symbolSprite =
+        createTextSprite(
+            symbol,
+            problem.logoColor,
+            76
+        );
+
+
+    symbolSprite.position.set(
+        0,
+        1.25,
+        0
+    );
+
+
+    symbolSprite.scale.set(
+        1.15,
+        1.15,
+        1
+    );
+
+
+    group.add(
+        symbolSprite
+    );
+
+
+    /* =====================================================
+       العمود الزجاجي
+    ===================================================== */
+
+    const pillar =
+        new THREE.Mesh(
+
+            new THREE.CylinderGeometry(
+                .045,
+                .045,
+                2.5,
+                20
+            ),
+
+            glassMaterial
+
+        );
+
+
+    pillar.position.y =
+        1.25;
+
+    group.add(
+        pillar
+    );
+
+
+    /* =====================================================
+       الإضاءة
+    ===================================================== */
+
+    const light =
+        new THREE.PointLight(
+            problem.logoColor,
+            .8,
+            5
+        );
+
+
+    light.position.set(
+        0,
+        1.3,
+        0
+    );
+
+    group.add(
+        light
+    );
+
+
+    /* =====================================================
+       اسم المشكلة
+    ===================================================== */
+
+    const titleSprite =
+        createTextSprite(
+            problem.title,
+            "#D8BE82",
+            54
+        );
+
+
+    titleSprite.position.set(
+        0,
+        2.35,
+        0
+    );
+
+
+    titleSprite.scale.set(
+        4.4,
+        .85,
+        1
+    );
+
+    group.add(
+        titleSprite
+    );
+
+
+    scene.add(
+        group
+    );
+
+
+    problemObjects.push({
+
+        data:problem,
+
+        object:group
+
+    });
+
+}
+
+
+problems.forEach(
+    createProblem
+);
+
+
+/* =========================================================
+   حركة الكاميرا
+========================================================= */
+
+let moveForward=false;
+
+let moveBack=false;
+
+let moveLeft=false;
+
+let moveRight=false;
+
+
+const speed=.15;
+
+
+function moveCamera(){
+
+    if(moveForward)
+        camera.position.z-=speed;
+
+    if(moveBack)
+        camera.position.z+=speed;
+
+    if(moveLeft)
+        camera.position.x-=speed;
+
+    if(moveRight)
+        camera.position.x+=speed;
+
+
+    camera.position.x =
+        THREE.MathUtils.clamp(
+            camera.position.x,
+            -9.5,
+            9.5
+        );
+
+
+    camera.position.z =
+        THREE.MathUtils.clamp(
+            camera.position.z,
+            -9,
+            9.5
+        );
+}
+
+
+/* =========================================================
+   أزرار الحركة
+========================================================= */
+
+document
+.querySelectorAll(".control-btn")
+.forEach(
+button=>{
+
+    const direction =
+        button.dataset.move;
+
+
+    function start(e){
+
+        e.preventDefault();
+
+
+        if(direction==="forward")
+            moveForward=true;
+
+        if(direction==="back")
+            moveBack=true;
+
+        if(direction==="left")
+            moveLeft=true;
+
+        if(direction==="right")
+            moveRight=true;
+
+    }
+
+
+    function stop(e){
+
+        e.preventDefault();
+
+
+        if(direction==="forward")
+            moveForward=false;
+
+        if(direction==="back")
+            moveBack=false;
+
+        if(direction==="left")
+            moveLeft=false;
+
+        if(direction==="right")
+            moveRight=false;
+
+    }
+
+
+    button.addEventListener(
+        "touchstart",
+        start,
+        {passive:false}
+    );
+
+    button.addEventListener(
+        "touchend",
+        stop,
+        {passive:false}
+    );
+
+    button.addEventListener(
+        "mousedown",
+        start
+    );
+
+    button.addEventListener(
+        "mouseup",
+        stop
+    );
+
+    button.addEventListener(
+        "mouseleave",
+        stop
+    );
+
+});
+
+
+/* =========================================================
+   التحكم بالسحب
+========================================================= */
+
+let touching=false;
+
+let lastX=0;
+
+let lastY=0;
+
+let lookX=0;
+
+let lookY=0;
+
+
+function touchStart(e){
+
+    if(
+
+        e.target.closest(".controls") ||
+
+        e.target.closest(".problem-info") ||
+
+        e.target.closest(".back-btn") ||
+
+        e.target.closest(".about-btn")
+
+    ){
+
+        return;
+
+    }
+
+
+    touching=true;
+
+
+    lastX =
+        e.touches[0].clientX;
+
+    lastY =
+        e.touches[0].clientY;
+
+}
+
+
+function touchMove(e){
+
+    if(!touching)
+        return;
+
+
+    const x =
+        e.touches[0].clientX;
+
+    const y =
+        e.touches[0].clientY;
+
+
+    const dx =
+        x-lastX;
+
+    const dy =
+        y-lastY;
+
+
+    lastX=x;
+    lastY=y;
+
+
+    lookX -=
+        dx*.003;
+
+
+    if(
+        Math.abs(dy) >
+        Math.abs(dx)
+    ){
+
+        if(dy<0)
+            moveForward=true;
+
+        else
+            moveBack=true;
+
+    }
+
+
+    camera.rotation.y =
+        lookX;
+
+
+    camera.rotation.x =
+        THREE.MathUtils.clamp(
+            lookY,
+            -.35,
+            .35
+        );
+
+}
+
+
+function touchEnd(){
+
+    touching=false;
+
+    moveForward=false;
+
+    moveBack=false;
+
+}
+
+
+canvas.addEventListener(
+    "touchstart",
+    touchStart,
+    {passive:true}
+);
+
+canvas.addEventListener(
+    "touchmove",
+    touchMove,
+    {passive:true}
+);
+
+canvas.addEventListener(
+    "touchend",
+    touchEnd,
+    {passive:true}
+);
+
+
+/* =========================================================
+   المشكلة القريبة
+========================================================= */
+
+const problemInfo =
+    document.getElementById(
+        "problemInfo"
+    );
+
+const problemTitle =
+    document.getElementById(
+        "problemTitle"
+    );
+
+const problemDescription =
+    document.getElementById(
+        "problemDescription"
+    );
+
+const enterProblem =
+    document.getElementById(
+        "enterProblem"
+    );
+
+
+/*
+   =========================================================
+   روابط التجارب
+   =========================================================
+   
+/* =========================================================
+روابط التجارب
+========================================================= */
+
+const problemLinks = {
+
+"الابتزاز الإلكتروني":
+"/الابتزاز الإلكتروني .html",
+
+"الاحتيال الرقمي وانتحال الهوية":
+"/الاحتيال القسم 1.html",
+
+"الأخبار الكاذبة والمعلومات المضللة":
+"/الاخبار الكاذبه .html"
+
+};
+
+/* =========================================================
+   فحص المشكلة القريبة
+========================================================= */
+
+function checkNearby(){
+
+    let closest = null;
+
+    let minDistance = 999;
+
+
+    /* البحث عن أقرب مشكلة */
+
+    problemObjects.forEach(
+        item => {
+
+            const dx =
+                camera.position.x -
+                item.object.position.x;
+
+
+            const dz =
+                camera.position.z -
+                item.object.position.z;
+
+
+            const distance =
+                Math.sqrt(
+                    dx * dx +
+                    dz * dz
+                );
+
+
+            if(
+                distance < minDistance
+            ){
+
+                minDistance =
+                    distance;
+
+                closest =
+                    item;
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       إذا اقترب المستخدم من مشكلة
+    ===================================================== */
+
+    if(
+        closest &&
+        minDistance < 2.8
+    ){
+
+        problemTitle.textContent =
+            closest.data.title;
+
+
+        problemDescription.textContent =
+            closest.data.description;
+
+
+        /*
+           هنا يتم تحديد الصفحة التي سيفتحها
+           زر "دخول التجربة".
+        */
+
+        const targetPage =
+            problemLinks[
+                closest.data.title
+            ];
+
+
+        if(targetPage){
+
+            enterProblem.href =
+                targetPage;
+
+        }
+
+        else{
+
+            enterProblem.href =
+                "#";
+
+        }
+
+
+        /* إظهار البطاقة */
+
+        problemInfo.classList.add(
+            "show"
+        );
+
+    }
+
+    else{
+
+        /* إخفاء البطاقة إذا ابتعد المستخدم */
+
+        problemInfo.classList.remove(
+            "show"
+        );
+
+        enterProblem.href =
+            "#";
+
+    }
+
+}
+
+
+/* =========================================================
+   بطاقة البداية
+========================================================= */
+
+const introOverlay =
+    document.getElementById(
+        "introOverlay"
+    );
+
+
+document
+.getElementById("closeIntro")
+.addEventListener(
+    "click",
+    () => {
+
+        introOverlay.style.display =
+            "none";
+
+    }
+);
+
+
+document
+.getElementById("startBtn")
+.addEventListener(
+    "click",
+    () => {
+
+        introOverlay.style.display =
+            "none";
+
+    }
+);
+
+
+document
+.getElementById("aboutBtn")
+.addEventListener(
+    "click",
+    () => {
+
+        introOverlay.style.display =
+            "flex";
+
+    }
+);
+
+
+/* =========================================================
+   تغيير حجم الشاشة
+========================================================= */
+
+window.addEventListener(
+    "resize",
+    () => {
+
+        camera.aspect =
+            window.innerWidth /
+            window.innerHeight;
+
+
+        camera.updateProjectionMatrix();
+
+
+        renderer.setSize(
+            window.innerWidth,
+            window.innerHeight
+        );
+
+    }
+);
+
+
+/* =========================================================
+   التشغيل
+========================================================= */
+
+function animate(){
+
+    requestAnimationFrame(
+        animate
+    );
+
+
+    moveCamera();
+
+
+    checkNearby();
+
+
+    /* دوران خفيف للحلقة الذهبية */
+
+    centerRing.rotation.z +=
+        .0015;
+
+
+    /* حركة خفيفة للشعارات */
+
+    problemObjects.forEach(
+        item => {
+
+            item.object
+            .children[1]
+            .rotation.z +=
+                .003;
+
+        }
+    );
+
+
+    renderer.render(
+        scene,
+        camera
+    );
+
+}
+
+
+animate();
+
+</script>
+
+</body>

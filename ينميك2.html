@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width,
+                   initial-scale=1.0,
+                   maximum-scale=1.0,
+                   user-scalable=no">
+
+    <title>وَعْي ينمّيك | أبعادك</title>
+
+    <link rel="stylesheet"
+          href="ينميك .css">
+
+</head>
+
+<body>
+
+
+<!-- =========================================================
+     شاشة البداية
+========================================================= -->
+
+<section id="intro" class="intro">
+
+    <div class="intro-card">
+
+        <div class="intro-small">
+            وَعْي ينمّيك
+        </div>
+
+        <h1>
+            أبعادك
+        </h1>
+
+        <div class="intro-line"></div>
+
+        <p>
+            عالم تفاعلي يأخذك في رحلة لاكتشاف ذاتك،
+            وفهم قدراتك، وتوسيع نظرتك.
+        </p>
+
+        <p class="intro-note">
+            ستكتشف، وتجرب، وتفكر، لتتعرف إلى أبعاد جديدة منك.
+        </p>
+
+        <button id="enterWorld">
+            دخول أبعادك
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     العالم
+========================================================= -->
+
+<main id="world">
+
+    <div id="canvas-container"></div>
+
+
+    <!-- =====================================================
+         العنوان الرئيسي
+    ====================================================== -->
+
+    <div class="world-title">
+
+        <div class="world-eyebrow">
+            وَعْي ينمّيك
+        </div>
+
+        <h1>
+            أبعادك
+        </h1>
+
+        <div class="world-line"></div>
+
+        <p>
+            ثلاث تجارب، وكل تجربة تكشف جانبًا جديدًا منك.
+        </p>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         أسماء التجارب
+         يتم تحريكها تلقائيًا فوق مواقع الدوائر
+    ====================================================== -->
+
+    <div id="experienceLabels"></div>
+
+
+
+    <!-- =====================================================
+         بطاقة التعريف
+    ====================================================== -->
+
+    <button id="aboutButton"
+            class="top-button">
+
+        عن أبعادك
+
+    </button>
+
+
+
+    <!-- =====================================================
+         زر العودة
+    ====================================================== -->
+
+    <button id="backButton"
+            class="back-button">
+
+        العودة
+
+    </button>
+
+
+
+    <!-- =====================================================
+         معلومات التجربة المواجهة
+    ====================================================== -->
+
+    <section id="frontInfo"
+             class="front-info">
+
+        <div class="front-number"
+             id="frontNumber">
+            01
+        </div>
+
+        <div class="front-category"
+             id="frontCategory">
+            البعد الأول
+        </div>
+
+        <h2 id="frontTitle">
+            اكتشف نفسك
+        </h2>
+
+        <div class="front-line"></div>
+
+        <p id="frontDescription">
+            رحلتك الأولى تبدأ من فهم نفسك،
+            واكتشاف ما يميزك.
+        </p>
+
+       <a id="startFrontExperience"
+   class="front-action"
+   href="#">
+    ابدأ التجربة
+    <span>←</span>
+</a>    
+
+    </section>
+
+
+
+    <!-- =====================================================
+         بطاقة التجربة
+         تظهر عند الضغط إذا احتجناها
+    ====================================================== -->
+
+    <section id="experienceCard"
+             class="experience-card">
+
+        <button id="closeCard"
+                class="close-button">
+            ×
+        </button>
+
+        <div id="cardNumber"
+             class="card-number">
+            01
+        </div>
+
+        <div id="cardCategory"
+             class="card-category">
+            البعد الأول
+        </div>
+
+        <h2 id="cardTitle">
+            اكتشف نفسك
+        </h2>
+
+        <div class="card-line"></div>
+
+        <p id="cardDescription">
+            رحلتك تبدأ من فهم نفسك،
+            واكتشاف ما يميزك.
+        </p>
+
+        <button id="startExperience"
+                class="start-button">
+            دخول التجربة
+        </button>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         عن أبعادك
+    ====================================================== -->
+
+    <section id="aboutPanel"
+             class="about-panel">
+
+        <button id="closeAbout"
+                class="close-button">
+            ×
+        </button>
+
+        <div class="about-label">
+            وَعْي ينمّيك
+        </div>
+
+        <h2>
+            أبعادك
+        </h2>
+
+        <div class="about-line"></div>
+
+        <p>
+            عالم يجمع ثلاث تجارب تساعدك على اكتشاف نفسك،
+            والإيمان بقدراتك، وتوسيع مداركك.
+        </p>
+
+        <div class="about-grid">
+
+            <div>
+                <span>01</span>
+                <strong>اكتشف نفسك</strong>
+            </div>
+
+            <div>
+                <span>02</span>
+                <strong>آمن بقدراتك</strong>
+            </div>
+
+            <div>
+                <span>03</span>
+                <strong>وسع مداركك</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         أزرار حركة اللابتوب
+    ====================================================== -->
+
+    <div class="movement-controls">
+
+        <button id="moveUp"
+                class="move-button">
+            ↑
+        </button>
+
+        <div class="move-row">
+
+            <button id="moveRight"
+                    class="move-button">
+                →
+            </button>
+
+            <button id="moveDown"
+                    class="move-button">
+                ↓
+            </button>
+
+            <button id="moveLeft"
+                    class="move-button">
+                ←
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         التعليمات
+    ====================================================== -->
+
+    <div class="controls">
+
+        <span class="desktop-control">
+            اسحب لاستكشاف العالم
+        </span>
+
+        <span class="mobile-control">
+            حرّك الشاشة لاستكشاف العالم
+        </span>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         التلميح
+    ====================================================== -->
+
+    <div id="hint"
+         class="hint">
+
+        اقترب من إحدى التجارب لاكتشافها
+
+    </div>
+
+
+</main>
+
+
+<script src="ينميك .js"></script>
+
+</body>
+</html>

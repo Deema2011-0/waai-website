@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width,
+                   initial-scale=1.0,
+                   maximum-scale=1.0,
+                   user-scalable=no">
+
+    <title>اكتشف نفسك | وَعْي</title>
+
+    <link rel="stylesheet"
+          href="اكتشف نفسك .css">
+
+</head>
+
+<body>
+
+    <!-- بطاقة البداية الوحيدة -->
+    <div id="intro">
+
+        <div class="intro-content">
+
+            <div class="intro-logo">
+                وَعْي
+            </div>
+
+            <h1>
+                اكتشف نفسك
+            </h1>
+
+            <p>
+                رحلة تفاعلية تساعدك التعرف على
+                <br>
+                فهم ما يميزك، واكتشاف جوانبك
+                التي قد لا تنتبه إليها.
+            </p>
+
+            <p>
+                ستتجوّل داخل عالم مصمم لتتأمل ذاتك بطريقة مختلفة،
+                وتقترب من تجارب تساعدك على فهم شخصيتك،
+                وطريقة تفكيرك، وما يميزك عن غيرك.
+            </p>
+
+            <p class="intro-subtitle">
+                اقترب، اكتشف، وتأمل ما بداخلك.
+            </p>
+
+            <button id="startBtn">
+                ابدأ الرحلة
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- عنوان العالم -->
+    <div id="worldTitle">
+
+        <div class="small-title">
+            وَعْي ينمّيك
+        </div>
+
+        <h1>
+            اكتشف نفسك
+        </h1>
+
+    </div>
+
+
+    <!-- عن التجربة -->
+    <button id="aboutBtn">
+        عن التجربة
+    </button>
+
+
+    <!-- العودة -->
+    <a href="ينميك2.html" id="backBtn">
+        العودة
+    </a>
+
+
+    <!-- العالم ثلاثي الأبعاد -->
+    <canvas id="world"></canvas>
+
+
+    <!-- بطاقة عناصر الاكتشاف -->
+    <div id="infoCard">
+
+        <div class="small">
+            اكتشف
+        </div>
+
+        <h2 id="infoTitle"></h2>
+
+        <p id="infoDescription"></p>
+
+        <button id="exploreBtn">
+            اكتشف
+        </button>
+
+    </div>
+
+
+    <!-- بطاقة الموقف -->
+    <div id="situationCard">
+
+        <div class="situation-content">
+
+            <div class="small">
+                اكتشف نفسك
+            </div>
+
+            <h2>
+                عندما لا تملك كل المعلومات
+            </h2>
+
+            <p>
+                عندك مهمة ، لكنك تلاحظ أن المعلومات
+                الموجودة أمامك ناقصة.
+            </p>
+
+            <div class="situation-options">
+
+                <button class="situation-option"
+                        data-choice="direct">
+                    أبدأ مباشرة وأتعامل مع التفاصيل أثناء العمل.
+                </button>
+
+                <button class="situation-option"
+                        data-choice="analyze">
+                    أتوقف وأجمع المعلومات الناقصة أولًا.
+                </button>
+
+                <button class="situation-option"
+                        data-choice="ask">
+                    أبحث عن شخص لديه خبرة وأسأله قبل أن أقرر.
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- أزرار الحركة -->
+    <div class="controls">
+
+        <button class="control-btn up"
+                data-move="forward">
+            ↑
+        </button>
+
+        <button class="control-btn down"
+                data-move="back">
+            ↓
+        </button>
+
+        <button class="control-btn left"
+                data-move="left">
+            ←
+        </button>
+
+        <button class="control-btn right"
+                data-move="right">
+            →
+        </button>
+
+    </div>
+
+
+    <!-- لوحة عن التجربة -->
+    <div id="aboutPanel">
+
+        <div class="about-content">
+
+            <button id="closeAbout">
+                ×
+            </button>
+
+            <h2>
+                اكتشف نفسك
+            </h2>
+
+            <p>
+                مساحة تفاعلية تساعدك على النظر إلى
+                نفسك بشكل أعمق، وفهم ما يميزك وطريقة
+                تفكيرك ونظرتك إلى ذاتك.
+            </p>
+
+            <p>
+                اقترب من العناصر داخل العالم،
+                واستكشف كل تجربة لتبدأ رحلة
+                أعمق في اكتشاف نفسك.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+
+    <!-- JavaScript -->
+    <script src="اكتشف نفسك .js"></script>
+
+</body>
+
+</html>

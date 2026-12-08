@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <link rel="stylesheet" href="وعي.css">
+  
+  <title></title>
+</head>
+
+<body id="top">
+  
+<nav>
+  <div class="logo">وَعْــي</div>
+  
+  <div class="nav-links">
+    <a href="1وعي.html#top">الرئيسية</a>
+    <a href="وعي2.html">الأقسام</a>
+    <a href="1وعي.html#about">عن وَعْي</a>
+  </div>
+</nav>  
+  
+  <main class="hero">
+    
+    <div class="hero-content">
+      <h1>وَعْـــي</h1>
+      
+      <p>
+        وعيٌ يفهم الحاضر ، ويصنع المستقبل.
+      </p>
+      
+   <a href="وعي2.html" class="discover-btn"> ابدأ رحلة وَعْـي </a>
+      
+    </div>
+    
+  </main>
+  
+  
+  <section class="waai-content" id="about">
+    
+    <div class="about-waai">
+      
+      <h2>عن وَعْــي</h2>
+      
+      <p class="about-intro">
+        من الفهم تبدأ الخطوة، ومن الوعي يُبنى المستقبل
+      </p>
+      
+      
+      <div class="about-card reveal">
+        
+        <h3>منصة وَعْـي:</h3>
+        
+        <p>
+          
+        منصة تفاعلية تنقل الوعي من مجرد معرفة إلى تجربة؛ يعيش فيها المستخدم مواقف تحاكي الواقع، ويفهم التحديات من حوله، ويكتشف ذاته وقدراته، ويتعلم كيف يصنع قرارات أكثر وعيًا.
+        </p>
+        
+      </div>
+      
+      
+      
+      <div class="about-card reveal">
+        
+        <h3>هدف وَعـي:</h3>
+        
+        <p>
+          تمكين الشباب من فهم أنفسهم والعالم من حولهم، وتنمية قدرتهم على التعامل مع التحديات، واكتشاف إمكاناتهم، واختيار ما يناسبهم من حلول وخطوات تسهم في بناء مستقبلهم.
+        </p>
+        
+      </div>
+      
+      
+      
+      <div class="about-card reveal">
+        
+        <h3>رؤية وَعْـي:</h3>
+        
+        <p>
+          أن نسهم في بناء جيل أكثر وعيًا بذاته ومجتمعه، قادر على فهم التحديات، واتخاذ قراراته بثقة، وتحويل ما يمتلكه من إمكانات إلى أثر إيجابي يسهم في صناعة مستقبل أفضل.
+        </p>
+        
+      </div>
+      
+    </div>
+    
+    <br /> <br />
+    
+    
+    
+    <!-- =========================================
+     حقوق منصة وَعْي
+========================================= -->
+
+<footer class="waai-footer">
+  
+  <p>
+    جميع الحقوق محفوظة لمنصة وَعْي © 2026
+  </p>
+  
+  <span>
+    إعداد وتنفيذ: ديما العسيري
+  </span>
+  
+</footer>
+    
+    
+    
+  </section>
+  
+  
+  
+  
+  
+  
+  
+  
+  <script>
+    const cards = document.querySelectorAll(".reveal");
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+    
+    cards.forEach((card) => {
+      observer.observe(card);
+    });
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </script>
+  
+  
+  
+</body>
+
+</html>
+
+
+
+

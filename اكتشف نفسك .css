@@ -1,0 +1,954 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    position: relative;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            #6A465B 0%,
+            #493043 35%,
+            #263447 72%,
+            #172433 100%
+        );
+
+    color: #F3EBDD;
+
+    font-family:
+        "Tahoma",
+        "Arial",
+        sans-serif;
+
+    touch-action: none;
+    overscroll-behavior: none;
+}
+
+
+/* =========================
+   العالم
+========================= */
+
+canvas {
+    display: block;
+
+    width: 100vw;
+    height: 100vh;
+
+    touch-action: none;
+}
+
+
+/* =========================
+   بطاقة البداية
+========================= */
+
+#intro {
+    position: fixed;
+    inset: 0;
+
+    z-index: 50;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(135, 59, 82, 0.30),
+            rgba(12, 20, 31, 0.78) 72%
+        );
+
+    backdrop-filter: blur(8px);
+
+    transition:
+        opacity 0.6s ease,
+        visibility 0.6s ease;
+}
+
+.intro-content {
+    width: min(560px, 90vw);
+
+    padding: 42px 36px;
+
+    text-align: center;
+
+    border:
+        1px solid rgba(216, 190, 130, 0.35);
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(135, 59, 82, 0.38),
+            rgba(38, 52, 71, 0.68)
+        );
+
+    box-shadow:
+        0 30px 100px rgba(0, 0, 0, 0.35),
+        inset 0 0 60px rgba(216, 190, 130, 0.04);
+
+    backdrop-filter: blur(20px);
+}
+
+.intro-logo {
+    color: #D8BE82;
+
+    font-size: 17px;
+
+    letter-spacing: 6px;
+
+    margin-bottom: 22px;
+
+    text-shadow:
+        0 0 22px rgba(216, 190, 130, 0.35);
+}
+
+.intro-content h1 {
+    color: #F3EBDD;
+
+    font-size: clamp(30px, 7vw, 52px);
+
+    font-weight: 500;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 20px;
+
+    text-shadow:
+        0 0 35px rgba(216, 190, 130, 0.12);
+}
+
+.intro-content p {
+    color: rgba(243, 235, 221, 0.86);
+
+    font-size: 15px;
+
+    line-height: 2;
+
+    margin-bottom: 13px;
+}
+
+.intro-content .intro-subtitle {
+    color: #D8BE82;
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+
+    margin-top: 12px;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================
+   زر البداية
+========================= */
+
+#startBtn {
+    border: 1px solid #D8BE82;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(135, 59, 82, 0.58),
+            rgba(74, 23, 43, 0.55)
+        );
+
+    color: #F3EBDD;
+
+    padding: 12px 30px;
+
+    border-radius: 999px;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+#startBtn:hover {
+    background: #D8BE82;
+
+    color: #263447;
+
+    box-shadow:
+        0 0 30px rgba(216, 190, 130, 0.25);
+
+    transform: translateY(-2px);
+}
+
+#startBtn:active {
+    transform: scale(0.96);
+}
+
+
+/* =========================
+   عنوان العالم
+========================= */
+
+#worldTitle {
+    position: fixed;
+
+    top: 28px;
+    right: 32px;
+
+    z-index: 10;
+
+    text-align: right;
+
+    pointer-events: none;
+}
+
+#worldTitle .small-title {
+    color: #D8BE82;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 6px;
+}
+
+#worldTitle h1 {
+    color: #F3EBDD;
+
+    font-size: 24px;
+
+    font-weight: 400;
+
+    text-shadow:
+        0 0 25px rgba(216, 190, 130, 0.14);
+}
+
+
+/* =========================
+   الأزرار العلوية
+========================= */
+
+#aboutBtn,
+#backBtn {
+    position: fixed;
+
+    top: 28px;
+
+    z-index: 20;
+
+    height: 40px;
+
+    padding: 0 18px;
+
+    border-radius: 999px;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    text-decoration: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+#aboutBtn {
+    left: 28px;
+
+    border:
+        1px solid rgba(216, 190, 130, 0.35);
+
+    background:
+        rgba(38, 52, 71, 0.48);
+
+    color: #D8BE82;
+
+    backdrop-filter: blur(12px);
+}
+
+#backBtn {
+    left: 120px;
+
+    border:
+        1px solid rgba(243, 235, 221, 0.20);
+
+    background:
+        rgba(38, 52, 71, 0.38);
+
+    color: rgba(243, 235, 221, 0.78);
+
+    backdrop-filter: blur(12px);
+}
+
+#aboutBtn:active,
+#backBtn:active {
+    transform: scale(0.95);
+}
+
+
+/* =========================
+   بطاقة الاكتشاف
+========================= */
+
+#infoCard {
+    position: fixed;
+
+    z-index: 20;
+
+    right: 50%;
+    bottom: 34px;
+
+    transform:
+        translateX(50%)
+        translateY(25px);
+
+    width: min(430px, 88vw);
+
+    padding: 22px 24px;
+
+    border:
+        1px solid rgba(216, 190, 130, 0.32);
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(135, 59, 82, 0.66),
+            rgba(38, 52, 71, 0.88)
+        );
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.32);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease,
+        visibility 0.4s ease;
+
+    text-align: center;
+}
+
+#infoCard.show {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+        translateX(50%)
+        translateY(0);
+
+    pointer-events: auto;
+}
+
+#infoCard .small {
+    color: #D8BE82;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 8px;
+}
+
+#infoTitle {
+    color: #F3EBDD;
+
+    font-size: 21px;
+
+    font-weight: 500;
+
+    margin-bottom: 9px;
+}
+
+#infoDescription {
+    color: rgba(243, 235, 221, 0.80);
+
+    font-size: 14px;
+
+    line-height: 1.9;
+
+    margin-bottom: 17px;
+}
+
+#exploreBtn {
+    border: 1px solid #D8BE82;
+
+    background: transparent;
+
+    color: #D8BE82;
+
+    padding: 9px 22px;
+
+    border-radius: 999px;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+#exploreBtn:hover {
+    background: #D8BE82;
+
+    color: #263447;
+}
+
+
+/* =========================
+   بطاقة الموقف
+========================= */
+
+#situationCard {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 25;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background:
+        rgba(10, 17, 26, 0.34);
+
+    backdrop-filter: blur(6px);
+
+    pointer-events: none;
+}
+
+#situationCard.show {
+    display: flex;
+
+    pointer-events: auto;
+}
+
+.situation-content {
+    width: min(500px, 91vw);
+
+    padding: 30px 28px;
+
+    border:
+        1px solid rgba(216, 190, 130, 0.34);
+
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(135, 59, 82, 0.82),
+            rgba(38, 52, 71, 0.94)
+        );
+
+    box-shadow:
+        0 30px 100px rgba(0, 0, 0, 0.48),
+        inset 0 0 60px rgba(216, 190, 130, 0.035);
+
+    backdrop-filter: blur(22px);
+
+    text-align: right;
+
+    animation:
+        situationIn 0.4s ease;
+}
+
+@keyframes situationIn {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(18px)
+            scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+.situation-content .small {
+    color: #D8BE82;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 10px;
+}
+
+.situation-content h2 {
+    color: #F3EBDD;
+
+    font-size: clamp(21px, 5vw, 28px);
+
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    margin-bottom: 14px;
+}
+
+.situation-content > p {
+    color: rgba(243, 235, 221, 0.82);
+
+    font-size: 14px;
+
+    line-height: 2;
+
+    margin-bottom: 22px;
+}
+
+.situation-options {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.situation-option {
+    width: 100%;
+
+    min-height: 52px;
+
+    padding: 12px 16px;
+
+    border:
+        1px solid rgba(216, 190, 130, 0.20);
+
+    border-radius: 16px;
+
+    background:
+        rgba(23, 36, 51, 0.48);
+
+    color: rgba(243, 235, 221, 0.90);
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    text-align: right;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s ease;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.situation-option:hover {
+    border-color:
+        rgba(216, 190, 130, 0.60);
+
+    background:
+        rgba(135, 59, 82, 0.42);
+
+    transform: translateY(-1px);
+}
+
+.situation-option:active {
+    transform: scale(0.98);
+}
+
+
+/* =========================
+   أزرار الحركة
+========================= */
+
+.controls {
+    position: fixed;
+
+    left: 22px;
+    bottom: 22px;
+
+    z-index: 40;
+
+    width: 130px;
+    height: 90px;
+
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+
+    transition:
+        opacity 0.5s ease;
+}
+
+.control-btn {
+    position: absolute;
+
+    width: 40px;
+    height: 40px;
+
+    border:
+        1px solid rgba(135, 59, 82, 0.55);
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(135, 59, 82, 0.95),
+            rgba(72, 35, 58, 0.9)
+        );
+
+    color: #F3EBDD;
+
+    font-size: 17px;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(10px);
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        background 0.12s ease,
+        transform 0.12s ease;
+}
+
+.control-btn:active {
+    transform: scale(0.9);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(135, 59, 82, 1),
+            rgba(74, 23, 43, 1)
+        );
+}
+
+.control-btn.up {
+    top: 0;
+    right: 44px;
+}
+
+.control-btn.down {
+    bottom: 0;
+    right: 44px;
+}
+
+.control-btn.left {
+    top: 44px;
+    right: 0;
+}
+
+.control-btn.right {
+    top: 44px;
+    left: 0;
+}
+
+
+/* =========================
+   لوحة عن التجربة
+========================= */
+
+#aboutPanel {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 30;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    background:
+        rgba(10, 17, 26, 0.58);
+
+    backdrop-filter: blur(12px);
+}
+
+#aboutPanel.show {
+    display: flex;
+}
+
+.about-content {
+    position: relative;
+
+    width: min(520px, 90vw);
+
+    padding: 36px 30px;
+
+    border:
+        1px solid rgba(216, 190, 130, 0.30);
+
+    border-radius: 26px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(135, 59, 82, 0.78),
+            rgba(38, 52, 71, 0.90)
+        );
+
+    box-shadow:
+        0 25px 90px rgba(0, 0, 0, 0.42);
+
+    text-align: center;
+}
+
+.about-content h2 {
+    color: #D8BE82;
+
+    font-size: 25px;
+
+    font-weight: 400;
+
+    margin-bottom: 18px;
+}
+
+.about-content p {
+    color: rgba(243, 235, 221, 0.80);
+
+    font-size: 14px;
+
+    line-height: 2;
+
+    margin-bottom: 14px;
+}
+
+#closeAbout {
+    position: absolute;
+
+    top: 15px;
+    left: 17px;
+
+    width: 34px;
+    height: 34px;
+
+    border: none;
+
+    background: transparent;
+
+    color: rgba(243, 235, 221, 0.68);
+
+    font-size: 27px;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================
+   الجوال والآيباد
+========================= */
+
+@media (max-width: 700px) {
+
+    #worldTitle {
+        top: 22px;
+        right: 20px;
+    }
+
+    #worldTitle h1 {
+        font-size: 20px;
+    }
+
+    #worldTitle .small-title {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    #aboutBtn,
+    #backBtn {
+        top: 20px;
+
+        height: 36px;
+
+        padding: 0 14px;
+
+        font-size: 11px;
+    }
+
+    #aboutBtn {
+        left: 18px;
+    }
+
+    #backBtn {
+        left: 105px;
+    }
+
+    .intro-content {
+        width: 92vw;
+
+        padding: 34px 22px;
+
+        border-radius: 24px;
+    }
+
+    .intro-content h1 {
+        font-size: 31px;
+    }
+
+    .intro-content p {
+        font-size: 13px;
+
+        line-height: 1.9;
+    }
+
+    .intro-content .intro-subtitle {
+        font-size: 11px;
+    }
+
+    .controls {
+        left: 18px;
+        bottom: 22px;
+
+        width: 130px;
+        height: 90px;
+
+        transform: scale(0.88);
+
+        transform-origin: bottom left;
+    }
+
+    .control-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    #infoCard {
+        bottom: 24px;
+
+        width: 90vw;
+
+        padding: 19px 20px;
+    }
+
+    #infoTitle {
+        font-size: 19px;
+    }
+
+    #infoDescription {
+        font-size: 13px;
+    }
+
+    .situation-content {
+        width: 93vw;
+
+        padding: 25px 20px;
+
+        border-radius: 24px;
+    }
+
+    .situation-content h2 {
+        font-size: 21px;
+    }
+
+    .situation-content > p {
+        font-size: 13px;
+
+        line-height: 1.9;
+    }
+
+    .situation-option {
+        min-height: 50px;
+
+        padding: 11px 13px;
+
+        font-size: 12px;
+
+        line-height: 1.7;
+    }
+}
+
+
+/* =========================
+   زر العودة إلى العالم
+========================= */
+
+.return-world-btn {
+    margin-top: 18px;
+    
+    padding: 11px 24px;
+    
+    border: 1px solid #D8BE82;
+    
+    border-radius: 999px;
+    
+    background: rgba(74, 23, 43, 0.55);
+    
+    color: #D8BE82;
+    
+    font-family: inherit;
+    
+    font-size: 13px;
+    
+    cursor: pointer;
+    
+    transition: 0.25s ease;
+}
+
+.return-world-btn:hover {
+    background: #D8BE82;
+    
+    color: #263447;
+}
+
+.return-world-btn:active {
+    transform: scale(0.96);
+}

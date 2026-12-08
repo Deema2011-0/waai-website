@@ -1,0 +1,3018 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>وَعْي | تطوّر باستمرار</title>
+
+    <style>
+
+/* =====================================================
+   تطوّر باستمرار - CSS
+===================================================== */
+
+
+/* =====================================================
+   وَعْي | تطوّر باستمرار
+   CINEMATIC DEVELOPMENT EXPERIENCE
+===================================================== */
+
+:root {
+    --navy: #071522;
+    --navy-light: #10283B;
+    --navy-card: rgba(18, 42, 59, .78);
+
+    --gold: #D8BE82;
+    --gold-light: #F1DFAE;
+    --gold-dark: #A88B50;
+
+    --cream: #F3EBDD;
+    --muted: #B8C2CC;
+
+    --glass: rgba(255, 255, 255, .055);
+    --glass-border: rgba(216, 190, 130, .25);
+
+    --shadow: 0 20px 60px rgba(0, 0, 0, .28);
+}
+
+
+/* =====================================================
+   الإعدادات العامة
+===================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--navy);
+    color: var(--cream);
+    font-family: Tahoma, Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =====================================================
+   المسرح الرئيسي
+===================================================== */
+
+.development-app {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(44, 83, 105, .38),
+            transparent 55%
+        ),
+        radial-gradient(
+            circle at 10% 80%,
+            rgba(216, 190, 130, .09),
+            transparent 35%
+        ),
+        linear-gradient(
+            145deg,
+            #071522,
+            #0B1D2C 55%,
+            #081522
+        );
+}
+
+
+/* =====================================================
+   الإضاءات الخلفية
+===================================================== */
+
+.ambient-light {
+    position: fixed;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    filter: blur(110px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: .16;
+}
+
+.light-one {
+    background: #D8BE82;
+    top: 10%;
+    right: -220px;
+}
+
+.light-two {
+    background: #397D9B;
+    bottom: 0;
+    left: -230px;
+}
+
+
+/* =====================================================
+   الشريط العلوي
+===================================================== */
+
+.development-header {
+    position: relative;
+    z-index: 5;
+
+    width: min(1200px, 92%);
+    margin: auto;
+
+    min-height: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    border-bottom: 1px solid rgba(216, 190, 130, .13);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--gold-light);
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.brand-symbol {
+    color: var(--gold);
+    font-size: 28px;
+}
+
+.journey-progress {
+    width: 190px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#progressText {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: left;
+}
+
+.progress-track {
+    height: 4px;
+    background: rgba(255, 255, 255, .12);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressFill {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+
+    background: linear-gradient(
+        90deg,
+        var(--gold-dark),
+        var(--gold-light)
+    );
+
+    box-shadow: 0 0 12px rgba(216, 190, 130, .6);
+    transition: width .6s ease;
+}
+
+
+/* =====================================================
+   الشاشات والتنقل
+===================================================== */
+
+.development-screen {
+    position: relative;
+    z-index: 2;
+
+    display: none;
+
+    width: min(1050px, 92%);
+    min-height: calc(100vh - 85px);
+
+    margin: auto;
+    padding: 65px 0 75px;
+
+    animation: screenEnter .65s ease both;
+}
+
+.development-screen.active {
+    display: block;
+}
+
+@keyframes screenEnter {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================================
+   شاشة البداية
+===================================================== */
+
+#welcomeScreen {
+    display: none;
+    min-height: calc(100vh - 85px);
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+#welcomeScreen.active {
+    display: flex;
+}
+
+.welcome-content {
+    width: min(760px, 100%);
+    padding: 35px 15px;
+}
+
+.hero-symbol {
+    width: 100px;
+    height: 100px;
+
+    margin: 0 auto 28px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(216, 190, 130, .48);
+    border-radius: 50%;
+
+    color: var(--gold-light);
+    font-size: 53px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(216, 190, 130, .19),
+            transparent 72%
+        );
+
+    box-shadow:
+        0 0 35px rgba(216, 190, 130, .12),
+        inset 0 0 25px rgba(216, 190, 130, .08);
+
+    animation: heroFloat 4s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-9px) rotate(5deg);
+    }
+}
+
+.eyebrow {
+    display: block;
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.welcome-content h1 {
+    color: var(--gold-light);
+    font-size: clamp(35px, 7vw, 65px);
+    line-height: 1.5;
+
+    text-shadow:
+        0 0 25px rgba(216, 190, 130, .19);
+}
+
+.hero-description {
+    max-width: 600px;
+    margin: 20px auto;
+
+    color: #D0D7DD;
+    font-size: 17px;
+    line-height: 2.2;
+}
+
+.welcome-quote {
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 30px auto;
+    padding: 17px 25px;
+
+    border-right: 2px solid var(--gold);
+
+    color: var(--gold-light);
+    background: rgba(216, 190, 130, .055);
+
+    line-height: 2;
+    font-size: 15px;
+}
+
+.welcome-quote span {
+    color: var(--gold);
+    font-size: 24px;
+    padding: 0 5px;
+}
+
+
+/* =====================================================
+   عناوين المراحل
+===================================================== */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.step-number {
+    display: inline-block;
+
+    margin-bottom: 16px;
+    padding: 8px 18px;
+
+    color: var(--gold);
+    border: 1px solid rgba(216, 190, 130, .3);
+    border-radius: 30px;
+
+    background: rgba(216, 190, 130, .06);
+
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.section-heading h2 {
+    color: var(--gold-light);
+    font-size: clamp(25px, 4vw, 38px);
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+
+/* =====================================================
+   بطاقات الاختيارات
+===================================================== */
+
+.direction-grid,
+.challenge-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.direction-card,
+.challenge-card,
+.commitment-card {
+    position: relative;
+
+    min-height: 165px;
+    padding: 22px 13px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+
+    color: var(--cream);
+    text-align: center;
+
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, .075),
+            rgba(255, 255, 255, .018)
+        );
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .12);
+
+    cursor: pointer;
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        background .3s ease,
+        box-shadow .3s ease;
+}
+
+.direction-card:hover,
+.challenge-card:hover,
+.commitment-card:hover {
+    transform: translateY(-6px);
+
+    border-color: var(--gold);
+    background: rgba(216, 190, 130, .105);
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, .22),
+        0 0 20px rgba(216, 190, 130, .08);
+}
+
+.direction-card.selected,
+.challenge-card.selected,
+.commitment-card.selected {
+    border-color: var(--gold-light);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(216, 190, 130, .19),
+            rgba(216, 190, 130, .055)
+        );
+
+    box-shadow:
+        0 0 0 1px rgba(216, 190, 130, .25),
+        0 0 24px rgba(216, 190, 130, .12);
+}
+
+.direction-icon {
+    font-size: 31px;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .25));
+}
+
+.direction-card strong,
+.challenge-card strong,
+.commitment-card strong {
+    color: var(--gold-light);
+    font-size: 15px;
+}
+
+.direction-card small,
+.challenge-card small,
+.commitment-card small {
+    color: #B9C5CF;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+
+/* =====================================================
+   الإدخال المخصص
+===================================================== */
+
+.custom-direction {
+    max-width: 650px;
+    margin: 35px auto 0;
+
+    padding: 22px;
+
+    border: 1px solid rgba(216, 190, 130, .18);
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, .035);
+}
+
+.custom-direction label,
+.goal-card label,
+.plan-card label {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--gold-light);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input,
+textarea {
+    width: 100%;
+
+    padding: 16px;
+
+    color: var(--cream);
+
+    border: 1px solid rgba(216, 190, 130, .25);
+    border-radius: 12px;
+
+    outline: none;
+
+    background: rgba(3, 15, 25, .58);
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    transition: border-color .3s, box-shadow .3s;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #84929D;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 15px rgba(216, 190, 130, .1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 95px;
+}
+
+
+/* =====================================================
+   بطاقة الهدف
+===================================================== */
+
+.goal-card,
+.plan-card {
+    max-width: 760px;
+    margin: auto;
+
+    padding: 30px;
+
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, .065),
+            rgba(255, 255, 255, .02)
+        );
+
+    box-shadow: var(--shadow);
+}
+
+.selected-direction {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid rgba(216, 190, 130, .16);
+}
+
+.selected-direction span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.selected-direction strong {
+    color: var(--gold-light);
+    font-size: 20px;
+}
+
+.goal-card textarea {
+    min-height: 145px;
+}
+
+.goal-hint {
+    margin-top: 18px;
+
+    color: var(--gold);
+    font-size: 12px;
+    line-height: 2;
+}
+
+
+/* =====================================================
+   بطاقات التحديات
+===================================================== */
+
+.challenge-card {
+    min-height: 145px;
+}
+
+.challenge-card > span {
+    font-size: 29px;
+}
+
+
+/* =====================================================
+   صناعة الخطة
+===================================================== */
+
+.plan-card {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.plan-card label:not(:first-child) {
+    margin-top: 20px;
+}
+
+.plan-intro {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 17px;
+    padding: 16px;
+
+    color: var(--gold-light);
+
+    border: 1px solid rgba(216, 190, 130, .18);
+    border-radius: 13px;
+
+    background: rgba(216, 190, 130, .06);
+}
+
+.plan-intro span {
+    font-size: 24px;
+    color: var(--gold);
+}
+
+
+/* =====================================================
+   خيارات الالتزام
+===================================================== */
+
+.commitment-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.commitment-card {
+    min-height: 190px;
+}
+
+.commitment-card > span {
+    font-size: 37px;
+}
+
+
+/* =====================================================
+   أزرار التنقل
+===================================================== */
+
+.screen-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    margin-top: 40px;
+}
+
+.main-action,
+.secondary-action {
+    min-width: 175px;
+    min-height: 54px;
+
+    padding: 13px 25px;
+
+    border-radius: 50px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    transition:
+        transform .3s,
+        box-shadow .3s,
+        background .3s;
+}
+
+.main-action {
+    color: #18212A;
+
+    border: 1px solid var(--gold-light);
+
+    background:
+        linear-gradient(
+            115deg,
+            #B9985B,
+            #F1DFAE,
+            #D8BE82
+        );
+
+    box-shadow:
+        0 8px 25px rgba(216, 190, 130, .18);
+}
+
+.main-action span {
+    margin-right: 9px;
+    font-size: 17px;
+}
+
+.main-action:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 30px rgba(216, 190, 130, .3);
+}
+
+.secondary-action {
+    color: var(--gold-light);
+
+    border: 1px solid rgba(216, 190, 130, .35);
+    background: rgba(255, 255, 255, .04);
+}
+
+.secondary-action:hover {
+    transform: translateY(-3px);
+    background: rgba(216, 190, 130, .09);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 4px;
+}
+
+
+/* =====================================================
+   النتيجة النهائية
+===================================================== */
+
+#resultScreen {
+    text-align: center;
+}
+
+.result-content {
+    max-width: 780px;
+    margin: auto;
+}
+
+.result-symbol {
+    width: 90px;
+    height: 90px;
+
+    margin: 0 auto 25px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+
+    color: var(--gold-light);
+    font-size: 46px;
+
+    background: rgba(216, 190, 130, .09);
+
+    box-shadow: 0 0 35px rgba(216, 190, 130, .12);
+
+    animation: heroFloat 4s ease-in-out infinite;
+}
+
+.result-content h2 {
+    color: var(--gold-light);
+    font-size: clamp(27px, 5vw, 42px);
+    margin-bottom: 13px;
+}
+
+.result-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 35px;
+}
+
+.personal-map {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+
+    text-align: right;
+}
+
+.map-item {
+    min-height: 115px;
+
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+
+    border: 1px solid rgba(216, 190, 130, .23);
+    border-radius: 15px;
+
+    background: rgba(255, 255, 255, .045);
+}
+
+.map-item span {
+    color: var(--gold);
+    font-size: 12px;
+}
+
+.map-item strong {
+    color: var(--cream);
+    font-size: 14px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.final-message {
+    margin: 32px auto;
+
+    padding: 22px 15px;
+
+    color: var(--gold-light);
+
+    border-top: 1px solid rgba(216, 190, 130, .25);
+    border-bottom: 1px solid rgba(216, 190, 130, .25);
+
+    font-size: 15px;
+    line-height: 2.2;
+}
+
+.final-message span {
+    color: var(--gold);
+    padding: 0 7px;
+}
+
+
+/* =====================================================
+   التجاوب مع الشاشات المتوسطة
+===================================================== */
+
+@media (max-width: 850px) {
+
+    .direction-grid,
+    .challenge-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .development-screen {
+        width: 90%;
+        padding-top: 48px;
+    }
+
+}
+
+
+/* =====================================================
+   التجاوب مع الجوال
+===================================================== */
+
+@media (max-width: 520px) {
+
+    .development-header {
+        min-height: 70px;
+        width: 90%;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+
+    .journey-progress {
+        width: 135px;
+    }
+
+    .development-screen {
+        width: 90%;
+        min-height: calc(100vh - 70px);
+        padding: 38px 0 55px;
+    }
+
+    .hero-symbol {
+        width: 82px;
+        height: 82px;
+        font-size: 43px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .welcome-quote {
+        font-size: 13px;
+        padding: 13px;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .section-heading p {
+        font-size: 12px;
+    }
+
+    .direction-grid,
+    .challenge-grid {
+        gap: 11px;
+    }
+
+    .direction-card,
+    .challenge-card {
+        min-height: 150px;
+        padding: 16px 8px;
+        border-radius: 14px;
+    }
+
+    .direction-icon {
+        font-size: 27px;
+    }
+
+    .direction-card strong,
+    .challenge-card strong {
+        font-size: 13px;
+    }
+
+    .direction-card small,
+    .challenge-card small {
+        font-size: 10px;
+    }
+
+    .custom-direction,
+    .goal-card,
+    .plan-card {
+        padding: 19px;
+    }
+
+    .commitment-options {
+        grid-template-columns: 1fr;
+    }
+
+    .commitment-card {
+        min-height: 120px;
+    }
+
+    .screen-actions {
+        gap: 9px;
+        margin-top: 30px;
+    }
+
+    .main-action,
+    .secondary-action {
+        min-width: 0;
+        flex: 1;
+        padding: 12px 14px;
+        font-size: 12px;
+    }
+
+    .personal-map {
+        grid-template-columns: 1fr;
+    }
+
+    .map-item {
+        min-height: 95px;
+    }
+
+    .result-content h2 {
+        font-size: 28px;
+    }
+
+}
+
+
+/* =====================================================
+   تقليل الحركة لمن يفضّل ذلك
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+
+}
+
+
+/* =====================================================
+   نهاية CSS
+===================================================== */
+
+
+
+/* =====================================================
+   مساحة الوعي | التصميم الذهبي
+===================================================== */
+
+.wisdom-section {
+    position: relative;
+    width: 100%;
+    max-width: 1050px;
+    margin: 100px auto 65px;
+    padding: 65px 55px;
+    overflow: hidden;
+    color: #F3EBDD;
+    isolation: isolate;
+}
+
+
+/* الإضاءة الخلفية */
+
+.wisdom-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 10%;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(
+        circle,
+        rgba(216, 190, 130, 0.10),
+        transparent 70%
+    );
+    filter: blur(35px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+
+/* عنوان القسم */
+
+.wisdom-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.wisdom-eyebrow {
+    display: inline-block;
+    color: #D8BE82;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.wisdom-heading h2 {
+    color: #F3EBDD;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.5;
+    font-weight: 700;
+    margin: 0;
+}
+
+.wisdom-heading h2 span {
+    display: block;
+    color: #D8BE82;
+    text-shadow: 0 0 25px rgba(216, 190, 130, 0.18);
+}
+
+.wisdom-heading > p {
+    max-width: 580px;
+    margin: 18px auto 0;
+    color: rgba(243, 235, 221, 0.68);
+    font-size: 15px;
+    line-height: 2;
+}
+
+.wisdom-heading-line {
+    width: 100px;
+    height: 1px;
+    margin: 30px auto 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #D8BE82,
+        transparent
+    );
+    box-shadow: 0 0 12px rgba(216, 190, 130, 0.4);
+}
+
+
+/* المقدمة */
+
+.wisdom-intro {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto 55px;
+    padding: 25px 35px;
+    border-right: 2px solid #D8BE82;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(216, 190, 130, 0.055)
+    );
+}
+
+.wisdom-intro-mark {
+    display: block;
+    color: #D8BE82;
+    font-size: 38px;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.wisdom-intro p {
+    color: #F3EBDD;
+    font-size: 17px;
+    line-height: 2.1;
+    margin: 0;
+}
+
+
+/* قائمة الأفكار */
+
+.wisdom-list {
+    position: relative;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+
+/* الخط الذهبي الرابط */
+
+.wisdom-list::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    bottom: 35px;
+    right: 24px;
+    width: 1px;
+    background: linear-gradient(
+        to bottom,
+        rgba(216, 190, 130, 0.05),
+        rgba(216, 190, 130, 0.65),
+        rgba(216, 190, 130, 0.05)
+    );
+}
+
+
+/* كل فكرة */
+
+.wisdom-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: 25px;
+    padding: 0 0 48px;
+    animation: wisdomAppear 0.8s ease both;
+}
+
+.wisdom-item:last-child {
+    padding-bottom: 20px;
+}
+
+
+/* رقم الفكرة */
+
+.wisdom-number {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 49px;
+    height: 49px;
+    border: 1px solid rgba(216, 190, 130, 0.55);
+    border-radius: 50%;
+    background: #071522;
+    color: #D8BE82;
+    font-size: 12px;
+    letter-spacing: 1px;
+    box-shadow: 0 0 18px rgba(216, 190, 130, 0.08);
+}
+
+
+/* محتوى الفكرة */
+
+.wisdom-content {
+    padding-top: 5px;
+}
+
+.wisdom-content h3 {
+    color: #F1DFAE;
+    font-size: 20px;
+    line-height: 1.8;
+    margin: 0 0 12px;
+    font-weight: 700;
+}
+
+.wisdom-content p {
+    color: rgba(243, 235, 221, 0.76);
+    font-size: 15px;
+    line-height: 2.2;
+    margin: 0;
+}
+
+.wisdom-action {
+    display: inline-block;
+    margin-top: 16px;
+    padding-right: 12px;
+    border-right: 2px solid #D8BE82;
+    color: #D8BE82;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* الخاتمة */
+
+.wisdom-finale {
+    position: relative;
+    max-width: 820px;
+    margin: 65px auto 0;
+    padding: 45px 35px;
+    text-align: center;
+    border-top: 1px solid rgba(216, 190, 130, 0.35);
+    border-bottom: 1px solid rgba(216, 190, 130, 0.35);
+    background: linear-gradient(
+        135deg,
+        rgba(216, 190, 130, 0.045),
+        transparent 50%,
+        rgba(216, 190, 130, 0.045)
+    );
+}
+
+.wisdom-finale-symbol {
+    display: block;
+    color: #D8BE82;
+    font-size: 32px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px rgba(216, 190, 130, 0.4);
+}
+
+.wisdom-finale-label {
+    color: #D8BE82;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.wisdom-finale h3 {
+    color: #F3EBDD;
+    font-size: clamp(20px, 3vw, 27px);
+    line-height: 2;
+    font-weight: 600;
+    margin: 0 auto;
+}
+
+.wisdom-finale h3 span {
+    display: block;
+    color: #D8BE82;
+}
+
+.wisdom-finale-line {
+    width: 65px;
+    height: 1px;
+    margin: 28px auto;
+    background: #D8BE82;
+    box-shadow: 0 0 10px rgba(216, 190, 130, 0.5);
+}
+
+.wisdom-finale-last {
+    color: rgba(243, 235, 221, 0.8);
+    font-size: 15px;
+    line-height: 2;
+    margin: 0;
+}
+
+
+/* حركة الظهور */
+
+@keyframes wisdomAppear {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* الشاشات المتوسطة */
+
+@media (max-width: 850px) {
+
+    .wisdom-section {
+        padding: 55px 30px;
+    }
+
+    .wisdom-item {
+        gap: 18px;
+    }
+
+    .wisdom-content h3 {
+        font-size: 18px;
+    }
+
+}
+
+
+/* الجوال */
+
+@media (max-width: 520px) {
+
+    .wisdom-section {
+        margin-top: 65px;
+        padding: 45px 16px;
+    }
+
+    .wisdom-heading {
+        margin-bottom: 38px;
+    }
+
+    .wisdom-heading > p {
+        font-size: 13px;
+    }
+
+    .wisdom-intro {
+        padding: 20px 18px;
+        margin-bottom: 40px;
+    }
+
+    .wisdom-intro p {
+        font-size: 14px;
+    }
+
+    .wisdom-list::before {
+        right: 17px;
+    }
+
+    .wisdom-item {
+        grid-template-columns: 36px 1fr;
+        gap: 14px;
+        padding-bottom: 38px;
+    }
+
+    .wisdom-number {
+        width: 36px;
+        height: 36px;
+        font-size: 10px;
+    }
+
+    .wisdom-content h3 {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .wisdom-content p {
+        font-size: 13px;
+        line-height: 2.1;
+    }
+
+    .wisdom-action {
+        font-size: 12px;
+    }
+
+    .wisdom-finale {
+        margin-top: 45px;
+        padding: 35px 17px;
+    }
+
+    .wisdom-finale h3 {
+        font-size: 19px;
+    }
+
+    .wisdom-finale-last {
+        font-size: 13px;
+    }
+
+}
+
+
+/* =========================================
+   زر العودة إلى العالم
+========================================= */
+
+.return-world {
+    position: fixed;
+    top: 22px;
+    left: 22px;
+    z-index: 9999;
+    
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    
+    padding: 12px 20px;
+    
+    border: 1px solid rgba(216, 190, 130, 0.65);
+    border-radius: 30px;
+    
+    background: rgba(7, 21, 34, 0.82);
+    color: #F1DFAE;
+    
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    
+    backdrop-filter: blur(12px);
+    transition: 0.3s ease;
+}
+
+.return-world:hover {
+    background: rgba(216, 190, 130, 0.18);
+    border-color: #F1DFAE;
+    transform: translateY(-3px);
+}
+
+.return-world span {
+    font-size: 20px;
+}
+
+@media (max-width: 520px) {
+    .return-world {
+        top: 12px;
+        left: 12px;
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+}
+
+
+
+
+    </style>
+</head>
+
+<body>
+
+
+    <!-- =================================================
+         تطوّر باستمرار - HTML
+    ================================================== -->
+
+
+<!-- =================================================
+     تطوّر باستمرار | رحلة التحوّل
+================================================== -->
+
+<main class="development-app" id="developmentApp">
+
+
+
+
+
+    <!-- خلفية وزخارف -->
+    <div class="ambient-light light-one"></div>
+    <div class="ambient-light light-two"></div>
+
+    <!-- الشريط العلوي -->
+    <header class="development-header">
+
+        <div class="brand">
+            <span class="brand-symbol">✦</span>
+            <span>وَعْي</span>
+        </div>
+
+        <div class="journey-progress">
+            <span id="progressText">بداية الرحلة</span>
+
+            <div class="progress-track">
+                <div id="progressFill"></div>
+            </div>
+        </div>
+
+    </header>
+
+
+    <!-- =========================================
+         المحطة الافتتاحية
+    ========================================== -->
+
+    <section class="development-screen active"
+             id="welcomeScreen">
+
+        <div class="welcome-content">
+
+            <div class="hero-symbol">✧</div>
+
+            <span class="eyebrow">
+                رحلتك نحو الأفضل تبدأ من هنا
+            </span>
+
+            <h1>
+                تطوّر باستمرار
+            </h1>
+
+            <p class="hero-description">
+                لا توجد نسخة واحدة من النجاح،
+                ولا طريق واحد للتطور.
+                اكتشف ما تريد أن تنمّيه،
+                واصنع رحلتك بأسلوبك.
+            </p>
+
+            <div class="welcome-quote">
+                <span>«</span>
+                تطوّرك لا يشبه أحدًا...
+                لأنه يبدأ منك أنت.
+                <span>»</span>
+            </div>
+
+            <button class="main-action"
+                    id="startDevelopment">
+                ابدأ رحلتك
+                <span>✦</span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         المرحلة الأولى: اكتشف اتجاهك
+    ========================================== -->
+
+    <section class="development-screen"
+             id="directionScreen">
+
+        <div class="section-heading">
+
+            <span class="step-number">01 / اكتشاف</span>
+
+            <h2>ما المجال الذي ترغب في تطويره؟</h2>
+
+            <p>
+                لا تحصر نفسك في اختيار واحد...
+                اختر ما يعبر عن طموحك الآن.
+            </p>
+
+        </div>
+
+
+        <div class="direction-grid">
+
+            <button class="direction-card"
+                    data-direction="knowledge">
+                <span class="direction-icon">🧠</span>
+                <strong>المعرفة والتفكير</strong>
+                <small>التعلّم، التحليل، البحث، حل المشكلات</small>
+            </button>
+
+
+            <button class="direction-card"
+                    data-direction="creativity">
+                <span class="direction-icon">🎨</span>
+                <strong>الإبداع والتعبير</strong>
+                <small>الفنون، الكتابة، التصميم، الابتكار</small>
+            </button>
+
+
+            <button class="direction-card"
+                    data-direction="practical">
+                <span class="direction-icon">🛠️</span>
+                <strong>المهارات والإنجاز</strong>
+                <small>التجربة، الصناعة، التطبيق، المهارات العملية</small>
+            </button>
+
+
+            <button class="direction-card"
+                    data-direction="leadership">
+                <span class="direction-icon">🚀</span>
+                <strong>القيادة والمبادرة</strong>
+                <small>التخطيط، المسؤولية، المشاريع، التأثير</small>
+            </button>
+
+
+            <button class="direction-card"
+                    data-direction="communication">
+                <span class="direction-icon">🤝</span>
+                <strong>التواصل والعلاقات</strong>
+                <small>الحوار، التعاون، فهم الآخرين</small>
+            </button>
+
+
+            <button class="direction-card"
+                    data-direction="personal">
+                <span class="direction-icon">🌱</span>
+                <strong>تطوير الذات</strong>
+                <small>الثقة، الاستقلالية، التنظيم، الوعي</small>
+            </button>
+
+
+            <button class="direction-card"
+                    data-direction="wellbeing">
+                <span class="direction-icon">☀️</span>
+                <strong>جودة الحياة</strong>
+                <small>التوازن، العادات الصحية، إدارة الوقت</small>
+            </button>
+
+
+            <button class="direction-card"
+                    data-direction="exploration">
+                <span class="direction-icon">🔭</span>
+                <strong>اكتشاف آفاق جديدة</strong>
+                <small>تجارب جديدة، اهتمامات، مجالات لم أكتشفها</small>
+            </button>
+
+        </div>
+
+
+        <div class="custom-direction">
+
+            <label for="customDirection">
+                أو اكتب مجالًا آخر في ذهنك
+            </label>
+
+            <input type="text"
+                   id="customDirection"
+                   placeholder="ما الذي تريد تطويره؟">
+
+        </div>
+
+
+        <div class="screen-actions">
+
+            <button class="main-action"
+                    id="directionNext">
+                التالي
+                <span>✦</span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         المرحلة الثانية: حدد هدفك
+    ========================================== -->
+
+    <section class="development-screen"
+             id="goalScreen">
+
+        <div class="section-heading">
+
+            <span class="step-number">02 / تحديد الهدف</span>
+
+            <h2>ما الذي تطمح إلى تحقيقه؟</h2>
+
+            <p>
+                حوّل رغبتك إلى هدف واضح تستطيع العمل نحوه.
+            </p>
+
+        </div>
+
+
+        <div class="goal-card">
+
+            <div class="selected-direction">
+                <span>اتجاهك المختار</span>
+                <strong id="chosenDirection">—</strong>
+            </div>
+
+            <label for="developmentGoal">
+                هدفي الذي أريد الوصول إليه:
+            </label>
+
+            <textarea id="developmentGoal"
+                      rows="4"
+                      placeholder="أريد أن أتعلم... أو أطور... أو أحقق..."></textarea>
+
+
+            <div class="goal-hint">
+                ✧ لا يشترط أن يكون هدفك كبيرًا؛
+                المهم أن يكون ذا معنى بالنسبة لك.
+            </div>
+
+        </div>
+
+
+        <div class="screen-actions">
+
+            <button class="secondary-action"
+                    data-back="directionScreen">
+                السابق
+            </button>
+
+            <button class="main-action"
+                    id="goalNext">
+                التالي
+                <span>✦</span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         المرحلة الثالثة: اكتشف التحدي
+    ========================================== -->
+
+    <section class="development-screen"
+             id="challengeScreen">
+
+        <div class="section-heading">
+
+            <span class="step-number">03 / فهم التحدي</span>
+
+            <h2>ما الذي قد يعيق تقدمك؟</h2>
+
+            <p>
+                معرفة التحدي تساعدك على اختيار طريقة مناسبة للتعامل معه.
+            </p>
+
+        </div>
+
+
+        <div class="challenge-grid">
+
+            <button class="challenge-card"
+                    data-challenge="time">
+                <span>⏳</span>
+                <strong>إدارة الوقت</strong>
+                <small>أحتاج إلى تنظيم وقتي</small>
+            </button>
+
+
+            <button class="challenge-card"
+                    data-challenge="confidence">
+                <span>🌟</span>
+                <strong>الثقة بالقدرات</strong>
+                <small>أحتاج إلى الإيمان بإمكاناتي</small>
+            </button>
+
+
+            <button class="challenge-card"
+                    data-challenge="knowledge">
+                <span>📚</span>
+                <strong>نقص المعرفة</strong>
+                <small>أحتاج إلى تعلّم المزيد</small>
+            </button>
+
+
+            <button class="challenge-card"
+                    data-challenge="consistency">
+                <span>🌿</span>
+                <strong>الاستمرارية</strong>
+                <small>أحتاج إلى المحافظة على تقدمي</small>
+            </button>
+
+
+            <button class="challenge-card"
+                    data-challenge="planning">
+                <span>🧭</span>
+                <strong>وضوح الطريق</strong>
+                <small>لا أعرف من أين أبدأ</small>
+            </button>
+
+
+            <button class="challenge-card"
+                    data-challenge="resources">
+                <span>🔎</span>
+                <strong>الوصول للفرص</strong>
+                <small>أحتاج إلى مصادر أو فرص مناسبة</small>
+            </button>
+
+
+            <button class="challenge-card"
+                    data-challenge="fear">
+                <span>🪴</span>
+                <strong>التردد أمام الجديد</strong>
+                <small>أحتاج إلى تجربة خطوات جديدة</small>
+            </button>
+
+
+            <button class="challenge-card"
+                    data-challenge="other">
+                <span>✧</span>
+                <strong>تحدٍّ آخر</strong>
+                <small>لدي تحدٍّ مختلف</small>
+            </button>
+
+        </div>
+
+
+        <div class="screen-actions">
+
+            <button class="secondary-action"
+                    data-back="goalScreen">
+                السابق
+            </button>
+
+            <button class="main-action"
+                    id="challengeNext">
+                التالي
+                <span>✦</span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         المرحلة الرابعة: اصنع خطتك
+    ========================================== -->
+
+    <section class="development-screen"
+             id="planScreen">
+
+        <div class="section-heading">
+
+            <span class="step-number">04 / صناعة التغيير</span>
+
+            <h2>كيف ستبدأ التطور؟</h2>
+
+            <p>
+                اختر خطوات عملية تناسب هدفك وظروفك.
+            </p>
+
+        </div>
+
+
+        <div class="plan-card">
+
+            <div class="plan-intro">
+                <span>✦</span>
+                <strong>خطوتك الأولى تبدأ بقرار</strong>
+            </div>
+
+
+            <label for="firstStep">
+                ١. ما أول خطوة تستطيع القيام بها؟
+            </label>
+
+            <textarea id="firstStep"
+                      rows="3"
+                      placeholder="اكتب خطوة صغيرة وواضحة..."></textarea>
+
+
+            <label for="learningMethod">
+                ٢. كيف ستتعلم أو تطور نفسك؟
+            </label>
+
+            <textarea id="learningMethod"
+                      rows="3"
+                      placeholder="مثل: القراءة، التدريب، التجربة، الممارسة، الاستفادة من الخبراء..."></textarea>
+
+
+            <label for="supportSource">
+                ٣. ما المصدر أو الدعم الذي قد يساعدك؟
+            </label>
+
+            <textarea id="supportSource"
+                      rows="3"
+                      placeholder="شخص، كتاب، دورة، تجربة، فرصة..."></textarea>
+
+
+            <label for="progressMeasure">
+                ٤. كيف ستعرف أنك تتقدم؟
+            </label>
+
+            <textarea id="progressMeasure"
+                      rows="3"
+                      placeholder="ما العلامة التي ستلاحظها عند تحقيق تقدمك؟"></textarea>
+
+        </div>
+
+
+        <div class="screen-actions">
+
+            <button class="secondary-action"
+                    data-back="challengeScreen">
+                السابق
+            </button>
+
+            <button class="main-action"
+                    id="planNext">
+                التالي
+                <span>✦</span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         المرحلة الخامسة: اختر التزامك
+    ========================================== -->
+
+    <section class="development-screen"
+             id="commitmentScreen">
+
+        <div class="section-heading">
+
+            <span class="step-number">05 / الانطلاق</span>
+
+            <h2>متى تبدأ خطوتك الأولى؟</h2>
+
+            <p>
+                لا تنتظر اللحظة المثالية؛
+                اختر موعدًا واقعيًا يناسبك.
+            </p>
+
+        </div>
+
+
+        <div class="commitment-options">
+
+            <button class="commitment-card"
+                    data-commitment="today">
+                <span>⚡</span>
+                <strong>أبدأ اليوم</strong>
+                <small>أبدأ بخطوة بسيطة الآن</small>
+            </button>
+
+
+            <button class="commitment-card"
+                    data-commitment="soon">
+                <span>🌅</span>
+                <strong>أبدأ قريبًا</strong>
+                <small>أحدد وقتًا مناسبًا للبداية</small>
+            </button>
+
+
+            <button class="commitment-card"
+                    data-commitment="prepare">
+                <span>🧭</span>
+                <strong>أحتاج إلى الاستعداد</strong>
+                <small>أجهز ما أحتاج إليه أولًا</small>
+            </button>
+
+        </div>
+
+
+        <div class="screen-actions">
+
+            <button class="secondary-action"
+                    data-back="planScreen">
+                السابق
+            </button>
+
+            <button class="main-action"
+                    id="finishDevelopment">
+                اصنع خريطتي
+                <span>✦</span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         النتيجة النهائية: خريطة تطورك
+    ========================================== -->
+
+    <section class="development-screen"
+             id="resultScreen">
+
+        <div class="result-content">
+
+            <div class="result-symbol">✧</div>
+
+            <span class="eyebrow">
+                لقد رسمت بداية طريقك
+            </span>
+
+            <h2>هذه خريطة تطوّرك</h2>
+
+            <p class="result-description">
+                رحلتك لا تنتهي هنا...
+                بل تبدأ من هذه اللحظة.
+            </p>
+
+
+            <div class="personal-map">
+
+                <div class="map-item">
+                    <span>اتجاه التطور</span>
+                    <strong id="resultDirection">—</strong>
+                </div>
+
+                <div class="map-item">
+                    <span>هدفي</span>
+                    <strong id="resultGoal">—</strong>
+                </div>
+
+                <div class="map-item">
+                    <span>التحدي الذي سأعمل عليه</span>
+                    <strong id="resultChallenge">—</strong>
+                </div>
+
+                <div class="map-item">
+                    <span>خطوتي الأولى</span>
+                    <strong id="resultFirstStep">—</strong>
+                </div>
+
+                <div class="map-item">
+                    <span>طريقة تطوري</span>
+                    <strong id="resultMethod">—</strong>
+                </div>
+
+                <div class="map-item">
+                    <span>موعد انطلاقي</span>
+                    <strong id="resultCommitment">—</strong>
+                </div>
+
+            </div>
+
+
+            <div class="final-message">
+                <span>✦</span>
+                أنت لا تحتاج إلى أن تصبح شخصًا آخر،
+                بل أن تكتشف ما يمكنك أن تصبحه.
+                <span>✦</span>
+            </div>
+
+
+            <button class="main-action"
+                    id="restartDevelopment">
+                اصنع رحلة جديدة
+                <span>↻</span>
+            </button>
+
+        </div>
+
+<!-- =====================================================
+     مساحة الوعي | ما بعد الخطة
+===================================================== -->
+
+<section class="wisdom-section" id="wisdomSection">
+
+    <div class="wisdom-heading">
+
+        <span class="wisdom-eyebrow">
+            ما بعد الخطة ✦
+        </span>
+
+        <h2>
+            الوعي الذي يصنع
+            <span>التغيير</span>
+        </h2>
+
+        <p>
+            التطور لا يبدأ من كثرة ما تعرفه،
+            بل من الطريقة التي تستخدم بها ما تعرفه.
+        </p>
+
+        <div class="wisdom-heading-line"></div>
+
+    </div>
+
+
+    <div class="wisdom-intro">
+        <span class="wisdom-intro-mark">“</span>
+
+        <p>
+            قبل أن تكمل رحلتك، هناك أفكار تستحق أن تحملها معك؛
+            لأنها لا تخص مجالًا واحدًا، بل تساعدك أينما أردت أن تتعلم
+            أو تتقدم أو تصنع أثرًا.
+        </p>
+    </div>
+
+
+    <div class="wisdom-list">
+
+
+        <!-- الفكرة الأولى -->
+        <article class="wisdom-item">
+
+            <span class="wisdom-number">01</span>
+
+            <div class="wisdom-content">
+
+                <h3>
+                    لا تنتظر أن تصبح مستعدًا تمامًا
+                </h3>
+
+                <p>
+                    أحيانًا نؤجل البداية لأننا نريد أن نعرف كل شيء
+                    قبل أن نبدأ. لكن الفهم الحقيقي ينمو مع التجربة.
+                    ابدأ بخطوة صغيرة، تعلّم منها، ثم حسّن خطوتك التالية.
+                </p>
+
+                <span class="wisdom-action">
+                    الفكرة: ابدأ بما تستطيع اليوم.
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <!-- الفكرة الثانية -->
+        <article class="wisdom-item">
+
+            <span class="wisdom-number">02</span>
+
+            <div class="wisdom-content">
+
+                <h3>
+                    لا تجمع المعرفة فقط... استخدمها
+                </h3>
+
+                <p>
+                    مشاهدة الدروس وقراءة المعلومات بداية جيدة،
+                    لكنها لا تكفي وحدها. جرّب ما تتعلمه، طبّقه،
+                    ناقشه، واكتشف كيف يمكن أن تستفيد منه في واقعك.
+                </p>
+
+                <span class="wisdom-action">
+                    الفكرة: حوّل كل معلومة مفيدة إلى تجربة.
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <!-- الفكرة الثالثة -->
+        <article class="wisdom-item">
+
+            <span class="wisdom-number">03</span>
+
+            <div class="wisdom-content">
+
+                <h3>
+                    التعثر معلومة... وليس حكمًا عليك
+                </h3>
+
+                <p>
+                    عندما لا تنجح طريقة معينة، لا يعني ذلك أن هدفك
+                    مستحيل. اسأل نفسك: ما الذي لم ينجح؟ وما الذي
+                    يمكن تغييره؟ أحيانًا يكون التقدم في تعديل
+                    الطريقة، لا في زيادة الجهد فقط.
+                </p>
+
+                <span class="wisdom-action">
+                    الفكرة: تعلّم من التجربة، ثم جرّب بوعي أكبر.
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <!-- الفكرة الرابعة -->
+        <article class="wisdom-item">
+
+            <span class="wisdom-number">04</span>
+
+            <div class="wisdom-content">
+
+                <h3>
+                    لا تقِس رحلتك بمقياس الآخرين
+                </h3>
+
+                <p>
+                    لكل إنسان ظروفه واهتماماته وسرعته في التعلم.
+                    المقارنة المستمرة قد تجعلك تغفل عن تقدمك الحقيقي.
+                    قارن خطواتك الحالية بما كنت تستطيع فعله سابقًا،
+                    وحدد ما تريد تحسينه بعد ذلك.
+                </p>
+
+                <span class="wisdom-action">
+                    الفكرة: اجعل تقدمك أنت معيارك.
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <!-- الفكرة الخامسة -->
+        <article class="wisdom-item">
+
+            <span class="wisdom-number">05</span>
+
+            <div class="wisdom-content">
+
+                <h3>
+                    ابنِ بيئة تساعدك على الاستمرار
+                </h3>
+
+                <p>
+                    البيئة تؤثر في طريقة تفكيرك وتعلمك.
+                    اختر مصادر موثوقة، واقترب من الأشخاص الذين
+                    يشجعون المعرفة والعمل، ونظّم وقتك ومساحتك
+                    بما يجعل خطواتك أسهل وأكثر وضوحًا.
+                </p>
+
+                <span class="wisdom-action">
+                    الفكرة: لا تعتمد على الحماس وحده؛ اصنع بيئة داعمة.
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <!-- الفكرة السادسة -->
+        <article class="wisdom-item">
+
+            <span class="wisdom-number">06</span>
+
+            <div class="wisdom-content">
+
+                <h3>
+                    راجع تقدمك... ولا تتحرك بعشوائية
+                </h3>
+
+                <p>
+                    خصص وقتًا لتسأل نفسك: ماذا تعلمت؟ ما الذي
+                    تحسن؟ ما الصعوبة التي ما زالت تواجهني؟
+                    وما الخطوة التي تستحق اهتمامي الآن؟
+                    المراجعة تجعلك تتعلم من رحلتك بدل أن تكررها
+                    دون انتباه.
+                </p>
+
+                <span class="wisdom-action">
+                    الفكرة: توقف قليلًا لتعرف كيف تتقدم.
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <!-- الفكرة السابعة -->
+        <article class="wisdom-item">
+
+            <span class="wisdom-number">07</span>
+
+            <div class="wisdom-content">
+
+                <h3>
+                    التطور أكبر من إنجاز واحد
+                </h3>
+
+                <p>
+                    قد يظهر تطورك في فكرة أصبحت تفهمها بعمق،
+                    أو مهارة أتقنتها، أو قرار أصبحت تتخذه بوعي،
+                    أو طريقة أفضل في التعامل مع التحديات.
+                    لا تحصر النمو في نتيجة واحدة؛ فهناك جوانب كثيرة
+                    من حياتك تستحق أن تنمو.
+                </p>
+
+                <span class="wisdom-action">
+                    الفكرة: انتبه إلى التغيرات الصغيرة أيضًا.
+                </span>
+
+            </div>
+
+        </article>
+
+
+    </div>
+
+
+    <!-- الخلاصة الختامية -->
+    <div class="wisdom-finale">
+
+        <span class="wisdom-finale-symbol">✧</span>
+
+        <p class="wisdom-finale-label">
+            تذكّر هذه الحقيقة
+        </p>
+
+        <h3>
+            التطور ليس قرارًا تتخذه مرة واحدة...
+            <span>
+                بل وعي يتجدد، واختيارات تتراكم،
+                وخطوات صغيرة تصنع مع الوقت فرقًا كبيرًا.
+            </span>
+        </h3>
+
+        <div class="wisdom-finale-line"></div>
+
+        <p class="wisdom-finale-last">
+            لا تجعل المعرفة تتوقف عند الفهم...
+            دعها تظهر في اختياراتك وأفعالك وأثرك.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     نهاية مساحة الوعي
+===================================================== -->
+
+
+
+
+
+    </section>
+
+
+</main>
+
+<!-- نهاية تجربة تطوّر باستمرار -->
+
+
+    <script>
+
+/* =====================================================
+   تطوّر باستمرار - JavaScript
+===================================================== */
+
+
+
+
+/* =====================================================
+   وَعْي | تطوّر باستمرار
+   DEVELOPMENT EXPERIENCE ENGINE
+===================================================== */
+
+
+/* =====================================================
+   1. عناصر الشاشات
+===================================================== */
+
+const developmentScreens = document.querySelectorAll(
+    ".development-screen"
+);
+
+const progressText = document.getElementById("progressText");
+const progressFill = document.getElementById("progressFill");
+
+const startDevelopment = document.getElementById("startDevelopment");
+
+const directionNext = document.getElementById("directionNext");
+const goalNext = document.getElementById("goalNext");
+const challengeNext = document.getElementById("challengeNext");
+const planNext = document.getElementById("planNext");
+const finishDevelopment = document.getElementById("finishDevelopment");
+
+const restartDevelopment = document.getElementById("restartDevelopment");
+
+
+/* =====================================================
+   2. بيانات رحلة المستخدم
+===================================================== */
+
+const developmentData = {
+
+    direction: "",
+    goal: "",
+    challenge: "",
+
+    firstStep: "",
+    learningMethod: "",
+    supportSource: "",
+    progressMeasure: "",
+
+    commitment: ""
+
+};
+
+
+/* =====================================================
+   3. أسماء الاختيارات
+===================================================== */
+
+const directionNames = {
+
+    knowledge: "المعرفة والتفكير",
+    creativity: "الإبداع والتعبير",
+    practical: "المهارات والإنجاز",
+    leadership: "القيادة والمبادرة",
+    communication: "التواصل والعلاقات",
+    personal: "تطوير الذات",
+    wellbeing: "جودة الحياة",
+    exploration: "اكتشاف آفاق جديدة"
+
+};
+
+
+const challengeNames = {
+
+    time: "إدارة الوقت",
+    confidence: "الثقة بالقدرات",
+    knowledge: "نقص المعرفة",
+    consistency: "الاستمرارية",
+    planning: "وضوح الطريق",
+    resources: "الوصول للفرص",
+    fear: "التردد أمام الجديد",
+    other: "تحدٍّ آخر"
+
+};
+
+
+const commitmentNames = {
+
+    today: "أبدأ اليوم",
+    soon: "أبدأ قريبًا",
+    prepare: "أحتاج إلى الاستعداد"
+
+};
+
+
+/* =====================================================
+   4. الانتقال بين الشاشات
+===================================================== */
+
+const screenOrder = [
+
+    "welcomeScreen",
+    "directionScreen",
+    "goalScreen",
+    "challengeScreen",
+    "planScreen",
+    "commitmentScreen",
+    "resultScreen"
+
+];
+
+
+function showDevelopmentScreen(screenId) {
+
+    developmentScreens.forEach(screen => {
+
+        screen.classList.remove("active");
+
+    });
+
+
+    const targetScreen = document.getElementById(screenId);
+
+    if (!targetScreen) return;
+
+    targetScreen.classList.add("active");
+
+
+    const currentIndex = screenOrder.indexOf(screenId);
+
+    const progress = Math.max(
+        0,
+        currentIndex
+    ) / (screenOrder.length - 1) * 100;
+
+
+    progressFill.style.width = progress + "%";
+
+
+    const progressNames = {
+
+        welcomeScreen: "بداية الرحلة",
+        directionScreen: "اكتشاف الاتجاه",
+        goalScreen: "تحديد الهدف",
+        challengeScreen: "فهم التحدي",
+        planScreen: "صناعة الخطة",
+        commitmentScreen: "الاستعداد للانطلاق",
+        resultScreen: "خريطة تطوّرك"
+
+    };
+
+
+    progressText.textContent =
+        progressNames[screenId] || "رحلتك";
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =====================================================
+   5. بداية الرحلة
+===================================================== */
+
+startDevelopment.addEventListener("click", () => {
+
+    showDevelopmentScreen("directionScreen");
+
+});
+
+
+/* =====================================================
+   6. اختيار مجال التطور
+===================================================== */
+
+const directionCards = document.querySelectorAll(
+    ".direction-card"
+);
+
+const customDirection = document.getElementById(
+    "customDirection"
+);
+
+
+directionCards.forEach(card => {
+
+    card.addEventListener("click", () => {
+
+        directionCards.forEach(item => {
+
+            item.classList.remove("selected");
+
+        });
+
+
+        card.classList.add("selected");
+
+
+        customDirection.value = "";
+
+
+        developmentData.direction =
+            directionNames[card.dataset.direction];
+
+
+    });
+
+});
+
+
+customDirection.addEventListener("input", () => {
+
+    directionCards.forEach(card => {
+
+        card.classList.remove("selected");
+
+    });
+
+
+    developmentData.direction =
+        customDirection.value.trim();
+
+});
+
+
+directionNext.addEventListener("click", () => {
+
+    developmentData.direction =
+        customDirection.value.trim() ||
+        developmentData.direction;
+
+
+    if (!developmentData.direction) {
+
+        alert("اختر مجالًا تريد تطويره أو اكتب مجالًا من اختيارك.");
+
+        return;
+
+    }
+
+
+    document.getElementById("chosenDirection").textContent =
+        developmentData.direction;
+
+
+    showDevelopmentScreen("goalScreen");
+
+});
+
+
+/* =====================================================
+   7. تحديد الهدف
+===================================================== */
+
+const developmentGoal = document.getElementById(
+    "developmentGoal"
+);
+
+
+goalNext.addEventListener("click", () => {
+
+    developmentData.goal =
+        developmentGoal.value.trim();
+
+
+    if (!developmentData.goal) {
+
+        alert("اكتب الهدف الذي تطمح إلى تحقيقه.");
+
+        developmentGoal.focus();
+
+        return;
+
+    }
+
+
+    showDevelopmentScreen("challengeScreen");
+
+});
+
+
+/* =====================================================
+   8. اختيار التحدي
+===================================================== */
+
+const challengeCards = document.querySelectorAll(
+    ".challenge-card"
+);
+
+
+challengeCards.forEach(card => {
+
+    card.addEventListener("click", () => {
+
+        challengeCards.forEach(item => {
+
+            item.classList.remove("selected");
+
+        });
+
+
+        card.classList.add("selected");
+
+
+        developmentData.challenge =
+            challengeNames[card.dataset.challenge];
+
+    });
+
+});
+
+
+challengeNext.addEventListener("click", () => {
+
+    if (!developmentData.challenge) {
+
+        alert("اختر التحدي الذي تريد العمل على تجاوزه.");
+
+        return;
+
+    }
+
+
+    showDevelopmentScreen("planScreen");
+
+});
+
+
+/* =====================================================
+   9. صناعة خطة التطور
+===================================================== */
+
+const firstStep = document.getElementById("firstStep");
+
+const learningMethod = document.getElementById(
+    "learningMethod"
+);
+
+const supportSource = document.getElementById(
+    "supportSource"
+);
+
+const progressMeasure = document.getElementById(
+    "progressMeasure"
+);
+
+
+planNext.addEventListener("click", () => {
+
+    developmentData.firstStep =
+        firstStep.value.trim();
+
+    developmentData.learningMethod =
+        learningMethod.value.trim();
+
+    developmentData.supportSource =
+        supportSource.value.trim();
+
+    developmentData.progressMeasure =
+        progressMeasure.value.trim();
+
+
+    if (!developmentData.firstStep) {
+
+        alert("اكتب خطوتك الأولى حتى تبدأ تحويل هدفك إلى واقع.");
+
+        firstStep.focus();
+
+        return;
+
+    }
+
+
+    if (!developmentData.learningMethod) {
+
+        alert("اكتب الطريقة التي ستساعدك على التطور.");
+
+        learningMethod.focus();
+
+        return;
+
+    }
+
+
+    if (!developmentData.supportSource) {
+
+        alert("حدد مصدرًا أو وسيلة يمكن أن تدعم رحلتك.");
+
+        supportSource.focus();
+
+        return;
+
+    }
+
+
+    if (!developmentData.progressMeasure) {
+
+        alert("حدد كيف ستعرف أنك تحرز تقدمًا.");
+
+        progressMeasure.focus();
+
+        return;
+
+    }
+
+
+    showDevelopmentScreen("commitmentScreen");
+
+});
+
+
+/* =====================================================
+   10. اختيار موعد الانطلاق
+===================================================== */
+
+const commitmentCards = document.querySelectorAll(
+    ".commitment-card"
+);
+
+
+commitmentCards.forEach(card => {
+
+    card.addEventListener("click", () => {
+
+        commitmentCards.forEach(item => {
+
+            item.classList.remove("selected");
+
+        });
+
+
+        card.classList.add("selected");
+
+
+        developmentData.commitment =
+            commitmentNames[card.dataset.commitment];
+
+    });
+
+});
+
+
+/* =====================================================
+   11. إنشاء خريطة التطور الشخصية
+===================================================== */
+
+function createDevelopmentMap() {
+
+    document.getElementById("resultDirection").textContent =
+        developmentData.direction;
+
+    document.getElementById("resultGoal").textContent =
+        developmentData.goal;
+
+    document.getElementById("resultChallenge").textContent =
+        developmentData.challenge;
+
+    document.getElementById("resultFirstStep").textContent =
+        developmentData.firstStep;
+
+    document.getElementById("resultMethod").textContent =
+        developmentData.learningMethod;
+
+    document.getElementById("resultCommitment").textContent =
+        developmentData.commitment;
+
+}
+
+
+/* =====================================================
+   12. إنهاء الرحلة
+===================================================== */
+
+finishDevelopment.addEventListener("click", () => {
+
+    if (!developmentData.commitment) {
+
+        alert("اختر موعد انطلاقك أولًا.");
+
+        return;
+
+    }
+
+
+    createDevelopmentMap();
+
+
+    showDevelopmentScreen("resultScreen");
+
+
+    createDevelopmentCelebration();
+
+});
+
+
+/* =====================================================
+   13. احتفال الوصول
+===================================================== */
+
+function createDevelopmentCelebration() {
+
+    const app = document.getElementById(
+        "developmentApp"
+    );
+
+
+    for (let i = 0; i < 24; i++) {
+
+        const sparkle = document.createElement("span");
+
+        sparkle.textContent =
+            ["✦", "✧", "⋆", "·"][i % 4];
+
+        sparkle.style.position = "fixed";
+
+        sparkle.style.left =
+            Math.random() * 100 + "vw";
+
+        sparkle.style.top =
+            Math.random() * 75 + "vh";
+
+        sparkle.style.color =
+            i % 2 === 0 ? "#F1DFAE" : "#D8BE82";
+
+        sparkle.style.fontSize =
+            (12 + Math.random() * 18) + "px";
+
+        sparkle.style.pointerEvents = "none";
+
+        sparkle.style.zIndex = "20";
+
+        sparkle.style.animation =
+            "developmentSparkle 1.8s ease-out forwards";
+
+
+        app.appendChild(sparkle);
+
+
+        setTimeout(() => {
+
+            sparkle.remove();
+
+        }, 1900);
+
+    }
+
+}
+
+
+/* =====================================================
+   14. الرجوع إلى المراحل السابقة
+===================================================== */
+
+document.querySelectorAll("[data-back]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        showDevelopmentScreen(
+            button.dataset.back
+        );
+
+    });
+
+});
+
+
+
+
+
+
+/* =====================================================
+   15. إعادة الرحلة من البداية
+===================================================== */
+
+restartDevelopment.addEventListener("click", () => {
+
+    developmentData.direction = "";
+    developmentData.goal = "";
+    developmentData.challenge = "";
+
+    developmentData.firstStep = "";
+    developmentData.learningMethod = "";
+    developmentData.supportSource = "";
+    developmentData.progressMeasure = "";
+
+    developmentData.commitment = "";
+
+
+    document.querySelectorAll(
+        ".direction-card, .challenge-card, .commitment-card"
+    ).forEach(card => {
+
+        card.classList.remove("selected");
+
+    });
+
+
+    document.querySelectorAll(
+        "input, textarea"
+    ).forEach(field => {
+
+        field.value = "";
+
+    });
+
+
+    document.querySelectorAll(
+        ".development-app .result-content .map-item strong"
+    ).forEach(item => {
+
+        item.textContent = "—";
+
+    });
+
+
+    showDevelopmentScreen("welcomeScreen");
+
+});
+
+
+/* =====================================================
+   16. مؤثرات الحركة
+===================================================== */
+
+const sparkleStyle = document.createElement("style");
+
+sparkleStyle.textContent = `
+
+@keyframes developmentSparkle {
+
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(.3) rotate(0deg);
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-80px) scale(1.4) rotate(160deg);
+    }
+
+}
+
+`;
+
+document.head.appendChild(sparkleStyle);
+
+
+/* =====================================================
+   17. تشغيل التجربة
+===================================================== */
+
+showDevelopmentScreen("welcomeScreen");
+
+
+/* =====================================================
+   نهاية JavaScript
+===================================================== */
+
+
+
+
+    </script>
+
+</body>
+</html>

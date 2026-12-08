@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width,
+                   initial-scale=1.0,
+                   maximum-scale=1.0,
+                   user-scalable=no">
+    <title>وسع مداركك | وَعْي</title>
+    <link rel="stylesheet"
+          href="/وسع مداركك .css">
+</head>
+<body>
+    <!-- بطاقة البداية الوحيدة -->
+    <div id="intro">
+        <div class="intro-content">
+            <div class="intro-logo">
+                وَعْي
+            </div>
+            <h1>
+                وسّع مداركك
+            </h1>
+            <p>
+                رحلة تفاعلية تساعدك على توسيع معرفتك،
+                <br>
+                والنظر إلى الأشياء من زوايا مختلفة،
+                واكتشاف أفكار وتجارب جديدة.
+            </p>
+            <p>
+                ستتجوّل داخل عالم مصمم لتستكشف مواقف
+                تساعدك على التفكير، والتعلّم، وربط
+                ما تعرفه بما تكتشفه.
+            </p>
+            <p class="intro-subtitle">
+                اكتشف، فكّر، ووسّع نظرتك للعالم.
+            </p>
+            <button id="startBtn">
+                ابدأ الرحلة
+            </button>
+        </div>
+    </div>
+    <!-- عنوان العالم -->
+    <div id="worldTitle">
+        <div class="small-title">
+            وَعْي ينمّيك
+        </div>
+        <h1>
+            وسّع مداركك
+        </h1>
+    </div>
+    <!-- عن التجربة -->
+    <button id="aboutBtn">
+        عن التجربة
+    </button>
+    <!-- العودة -->
+    <a href="ينميك2.html" id="backBtn">
+        العودة
+    </a>
+    <!-- العالم ثلاثي الأبعاد -->
+    <canvas id="world"></canvas>
+    <!-- بطاقة عناصر الاكتشاف -->
+    <div id="infoCard">
+        <div class="small">
+            اكتشف
+        </div>
+        <h2 id="infoTitle"></h2>
+        <p id="infoDescription"></p>
+        <button id="exploreBtn">
+            ابدأ التجربة
+        </button>
+    </div>
+    <!-- بطاقة الموقف -->
+    <div id="situationCard">
+        <div class="situation-content">
+            <div class="small">
+                وسّع مداركك
+            </div>
+            <h2>
+                عندما تواجه فكرة جديدة
+            </h2>
+            <p>
+                أمامك فكرة أو معلومة جديدة تختلف عما اعتدت عليه،
+                وقد تجعلك تنظر إلى الموضوع بطريقة مختلفة.
+            </p>
+            <div class="situation-options">
+                <button class="situation-option"
+                        data-choice="direct">
+                    أرفضها مباشرة لأنها مختلفة عما أعرفه.
+                </button>
+                <button class="situation-option"
+                        data-choice="analyze">
+                    أحاول فهمها ومقارنتها بما أعرفه.
+                </button>
+                <button class="situation-option"
+                        data-choice="ask">
+                    أبحث أكثر عنها وأتعرف على وجهات نظر مختلفة.
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- أزرار الحركة -->
+    <div class="controls">
+        <button class="control-btn up"
+                data-move="forward">
+            ↑
+        </button>
+        <button class="control-btn down"
+                data-move="back">
+            ↓
+        </button>
+        <button class="control-btn left"
+                data-move="left">
+            ←
+        </button>
+        <button class="control-btn right"
+                data-move="right">
+            →
+        </button>
+    </div>
+    <!-- لوحة عن التجربة -->
+    <div id="aboutPanel">
+        <div class="about-content">
+            <button id="closeAbout">
+                ×
+            </button>
+            <h2>
+                وسّع مداركك
+            </h2>
+            <p>
+                مساحة تفاعلية تساعدك على توسيع معرفتك،
+                والنظر إلى الأفكار والمواقف من زوايا مختلفة،
+                واكتشاف معلومات وتجارب جديدة.
+            </p>
+            <p>
+                اقترب من العناصر داخل العالم،
+                واستكشف كل موقف لتبدأ رحلة تساعدك
+                على التفكير، والتعلّم، وتوسيع نظرتك
+                إلى ما حولك.
+            </p>
+        </div>
+    </div>
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- JavaScript -->
+    <script src="/وسع مداركك .js"></script>
+</body>

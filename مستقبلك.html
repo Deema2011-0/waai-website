@@ -1,0 +1,5532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,
+initial-scale=1.0,
+maximum-scale=1.0,
+user-scalable=no">
+<title>وَعْي يصنع مستقبلك</title>
+<style>
+/* =========================================================
+   الأساس
+========================================================= */
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:
+        "Tajawal",
+        Arial,
+        sans-serif;
+    background:#071522;
+    color:#F3EBDD;
+}
+/* =========================================================
+========================================================= */
+:root{
+    --navy:#071522;
+    --navy2:#0D2438;
+    --gold:#D8BE82;
+    --gold2:#F1DFAE;
+    --ivory:#F3EBDD;
+    --blue:#5C9BC4;
+}
+/* =========================================================
+   العالم
+========================================================= */
+#futureWorld{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    display:block;
+    background:#071522;
+}
+/* =========================================================
+   وهج الخلفية
+========================================================= */
+.glow{
+    position:fixed;
+    width:700px;
+    height:700px;
+    left:50%;
+    top:45%;
+    transform:
+        translate(-50%,-50%);
+    border-radius:50%;
+    background:
+        radial-gradient(
+            circle,
+            rgba(216,190,130,.08) 0%,
+            rgba(92,155,196,.035) 35%,
+            transparent 70%
+        );
+    pointer-events:none;
+    z-index:1;
+}
+/* =========================================================
+   الهيدر
+========================================================= */
+.header{
+    position:fixed;
+    top:25px;
+    left:50%;
+    transform:
+        translateX(-50%);
+    width:90%;
+    text-align:center;
+    z-index:10;
+    pointer-events:none;
+}
+.brand{
+    font-size:12px;
+    letter-spacing:4px;
+    color:var(--gold);
+    margin-bottom:5px;
+}
+.header h1 {
+    font-family: "Arial", sans-serif;
+    font-size: clamp(30px, 5vw, 52px);
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #4A172B;
+    text-shadow:
+        0 0 18px rgba(122, 31, 43, .35);
+}
+.header p{
+    margin-top:5px;
+    font-size:12px;
+    color:
+        rgba(243,235,221,.58);
+    letter-spacing:1px;
+}
+/* =========================================================
+   الرجوع
+========================================================= */
+.back{
+    position:fixed;
+    top:27px;
+    right:28px;
+    z-index:20;
+    color:
+        rgba(243,235,221,.72);
+    text-decoration:none;
+    font-size:13px;
+    padding:9px 15px;
+    border:
+        1px solid
+        rgba(216,190,130,.35);
+    border-radius:30px;
+    background:
+        rgba(7,21,34,.45);
+    backdrop-filter:blur(10px);
+}
+/* =========================================================
+   بطاقة البداية
+========================================================= */
+.intro{
+    position:fixed;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:30;
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(7,21,34,.25),
+            rgba(7,21,34,.78)
+        );
+    transition:
+        opacity .7s ease,
+        visibility .7s ease;
+}
+.intro.hide{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+.intro-card{
+    width:min(590px,88vw);
+    padding:
+        40px 34px;
+    text-align:center;
+    border:
+        1px solid
+        rgba(216,190,130,.55);
+    border-radius:32px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(13,36,56,.88),
+            rgba(7,21,34,.82)
+        );
+    box-shadow:
+        0 30px 100px
+        rgba(0,0,0,.45),
+        0 0 60px
+        rgba(216,190,130,.05);
+    backdrop-filter:blur(25px);
+}
+.eyebrow{
+    color:var(--gold);
+    font-size:11px;
+    letter-spacing:4px;
+    margin-bottom:15px;
+}
+.intro-card h2{
+    color:var(--gold2);
+    font-size:
+        clamp(27px,6vw,45px);
+    font-weight:500;
+    margin-bottom:13px;
+}
+.intro-card p{
+    max-width:470px;
+    margin:auto;
+    color:
+        rgba(243,235,221,.66);
+    line-height:1.9;
+    font-size:13px;
+}
+.start-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    margin-top:27px;
+    min-width:205px;
+    padding:13px 25px;
+    border:
+        1px solid
+        rgba(216,190,130,.8);
+    border-radius:50px;
+    color:var(--navy);
+    background:
+        linear-gradient(
+            135deg,
+            var(--gold2),
+            var(--gold)
+        );
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+.start-btn:hover{
+    transform:
+        translateY(-2px);
+}
+/* =========================================================
+   بطاقة المحطة
+========================================================= */
+.station-info{
+    position:fixed;
+    left:50%;
+    bottom:35px;
+    transform:
+        translateX(-50%)
+        translateY(25px);
+    width:min(430px,88vw);
+    padding:19px 22px;
+    text-align:center;
+    border:
+        1px solid
+        rgba(216,190,130,.7);
+    border-radius:25px;
+    background:
+        rgba(7,21,34,.88);
+    box-shadow:
+        0 20px 70px
+        rgba(0,0,0,.38);
+    backdrop-filter:blur(20px);
+    opacity:0;
+    pointer-events:none;
+    transition:.4s;
+    z-index:25;
+}
+.station-info.show{
+    opacity:1;
+    transform:
+        translateX(-50%)
+        translateY(0);
+    pointer-events:auto;
+}
+.station-number{
+    font-size:10px;
+    letter-spacing:3px;
+    color:var(--gold);
+    margin-bottom:6px;
+}
+.station-info h2{
+    font-size:22px;
+    color:var(--gold2);
+    font-weight:500;
+}
+.station-info p{
+    font-size:12px;
+    line-height:1.8;
+    color:
+        rgba(243,235,221,.62);
+    margin:
+        7px auto 13px;
+}
+.enter-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    padding:9px 20px;
+    border:
+        1px solid
+        rgba(216,190,130,.55);
+    border-radius:30px;
+    color:var(--gold2);
+    background:
+        rgba(216,190,130,.07);
+    text-decoration:none;
+    font-size:12px;
+}
+
+/* =========================================================
+   تجربة اكتشف ميولك
+========================================================= */
+
+.experience{
+    position:fixed;
+    inset:0;
+    z-index:40;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:30px;
+
+    background:
+        rgba(7,21,34,.62);
+
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+
+    transition:
+        opacity .4s ease,
+        visibility .4s ease;
+}
+
+.experience.show{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+}
+
+.experience-card{
+    width:min(620px,92vw);
+    max-height:88vh;
+    overflow:auto;
+
+    padding:30px 28px;
+
+    border:
+        1px solid
+        rgba(216,190,130,.7);
+
+    border-radius:30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(13,36,56,.96),
+            rgba(7,21,34,.94)
+        );
+
+    box-shadow:
+        0 30px 100px
+        rgba(0,0,0,.55),
+        0 0 70px
+        rgba(216,190,130,.08);
+}
+
+.experience-top{
+    text-align:center;
+    margin-bottom:24px;
+}
+
+.experience-step{
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:3px;
+    margin-bottom:9px;
+}
+
+.experience-top h2{
+    color:var(--gold2);
+    font-size:28px;
+    font-weight:700;
+}
+
+.experience-top p{
+    margin-top:8px;
+    color:rgba(243,235,221,.6);
+    font-size:12px;
+}
+
+.question{
+    display:none;
+}
+
+.question.active{
+    display:block;
+}
+
+.question-number{
+    color:var(--gold);
+    font-size:11px;
+    letter-spacing:2px;
+    margin-bottom:10px;
+}
+
+.question h3{
+    color:var(--ivory);
+    font-size:19px;
+    line-height:1.8;
+    margin-bottom:18px;
+}
+
+.answers{
+    display:grid;
+    gap:10px;
+}
+
+.answer{
+    width:100%;
+    padding:14px 16px;
+
+    border:
+        1px solid
+        rgba(216,190,130,.25);
+
+    border-radius:17px;
+
+    background:
+        rgba(243,235,221,.035);
+
+    color:
+        rgba(243,235,221,.85);
+
+    text-align:right;
+
+    font-family:
+        "Tajawal",
+        Arial,
+        sans-serif;
+
+    font-size:13px;
+
+    cursor:pointer;
+
+    transition:
+        .25s;
+}
+
+.answer:hover{
+    border-color:
+        rgba(216,190,130,.7);
+
+    background:
+        rgba(216,190,130,.09);
+
+    transform:
+        translateY(-2px);
+}
+
+.answer.selected{
+    border-color:
+        var(--gold);
+
+    background:
+        rgba(216,190,130,.13);
+
+    color:var(--gold2);
+}
+
+.next-question{
+    display:block;
+
+    width:100%;
+
+    margin-top:20px;
+
+    padding:13px;
+
+    border:1px solid
+        rgba(216,190,130,.7);
+
+    border-radius:30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--gold2),
+            var(--gold)
+        );
+
+    color:var(--navy);
+
+    font-family:
+        "Tajawal",
+        Arial,
+        sans-serif;
+
+    font-size:13px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    opacity:.45;
+    pointer-events:none;
+
+    transition:.25s;
+}
+
+.next-question.ready{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.result{
+    display:none;
+    text-align:center;
+}
+
+.result.show{
+    display:block;
+}
+
+.result-label{
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:3px;
+    margin-bottom:10px;
+}
+
+.result h2{
+    color:var(--gold2);
+    font-size:30px;
+    margin-bottom:12px;
+}
+
+.result p{
+    color:rgba(243,235,221,.7);
+    font-size:13px;
+    line-height:2;
+}
+
+.result-specialties{
+    margin-top:18px;
+    padding:16px;
+
+    border:
+        1px solid
+        rgba(216,190,130,.22);
+
+    border-radius:20px;
+
+    background:
+        rgba(216,190,130,.045);
+
+    color:
+        rgba(243,235,221,.8);
+
+    font-size:12px;
+    line-height:2;
+}
+
+.close-experience{
+    display:block;
+
+    margin:20px auto 0;
+
+    padding:10px 22px;
+
+    border:
+        1px solid
+        rgba(216,190,130,.45);
+
+    border-radius:30px;
+
+    background:
+        transparent;
+
+    color:var(--gold2);
+
+    font-family:
+        "Tajawal",
+        Arial,
+        sans-serif;
+
+    cursor:pointer;
+}
+
+
+
+/* =========================================================
+   اسم البوابة الثابت
+========================================================= */
+
+.station-fixed-title {
+    position: fixed;
+    left: 50%;
+    top: 39%;
+    transform: translateX(-50%);
+    
+    z-index: 8;
+    
+    color: #F1DFAE;
+    
+    font-size:
+        clamp(22px, 4vw, 38px);
+    
+    font-weight: 600;
+    
+    letter-spacing: 2px;
+    
+    text-shadow:
+        0 0 12px rgba(216, 190, 130, .55),
+        0 0 30px rgba(216, 190, 130, .25);
+    
+    white-space: nowrap;
+    
+    pointer-events: none;
+}
+
+
+
+/* =========================================================
+   التحكم
+========================================================= */
+.controls {
+    position: fixed;
+    bottom: 22px;
+    left: 22px;
+    z-index: 15;
+    
+    display: grid;
+    grid-template-columns: 48px 48px 48px;
+    grid-template-rows: 48px 48px 48px;
+    
+    gap: 5px;
+    opacity: .8;
+    
+    grid-template-areas:
+        ". forward ."
+        "left . right"
+        ". backward .";
+}
+
+.control {
+    width: 48px;
+    height: 48px;
+    
+    border: 1px solid rgba(216, 190, 130, .45);
+    border-radius: 13px;
+    
+    background: rgba(7, 21, 34, .82);
+    color: var(--gold2);
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    font-size: 19px;
+    
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: none;
+    cursor: pointer;
+}
+
+.control.forward {
+    grid-area: forward;
+}
+
+.control.backward {
+    grid-area: backward;
+}
+
+.control[data-move="left"] {
+    grid-area: left;
+}
+
+.control[data-move="right"] {
+    grid-area: right;
+}
+
+.control:active {
+    background: rgba(216, 190, 130, .3);
+    opacity: 1;
+}
+
+
+/* =========================================================
+   دعم أزرار الحركة باللمس
+========================================================= */
+
+.control {
+    cursor: pointer;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.control.backward {
+    transform: translateY(3px);
+}
+
+.control:active {
+    background: rgba(216, 190, 130, .25);
+    border-color: rgba(216, 190, 130, .8);
+    opacity: 1;
+}
+
+
+/* =========================================================
+   شريط التقدم
+========================================================= */
+.progress{
+    position:fixed;
+    top:105px;
+    left:50%;
+    transform:
+        translateX(-50%);
+    z-index:10;
+    width:150px;
+    height:2px;
+    background:
+        rgba(216,190,130,.12);
+}
+.progress-line{
+    width:0%;
+    height:100%;
+    background:
+        linear-gradient(
+            90deg,
+            var(--blue),
+            var(--gold)
+        );
+    box-shadow:
+        0 0 12px
+        rgba(216,190,130,.6);
+    transition:.2s;
+}
+/* =========================================================
+   الجوال
+========================================================= */
+@media(max-width:600px){
+    .header{
+        top:19px;
+    }
+    .header h1{
+        font-size:29px;
+    }
+    .header p{
+        font-size:10px;
+    }
+    .back{
+        top:18px;
+        right:17px;
+        font-size:11px;
+        padding:8px 12px;
+    }
+    .intro-card{
+        padding:
+            33px 22px;
+        border-radius:27px;
+    }
+    .intro-card h2{
+        font-size:29px;
+    }
+    .intro-card p{
+        font-size:12px;
+    }
+    .station-info{
+        bottom:27px;
+    }
+    .controls{
+        bottom:20px;
+        left:17px;
+    }
+}
+
+/* =====================================================
+   تجربة افهم ميولك
+===================================================== */
+
+#understandExperience .experience-card{
+    max-height:85vh;
+    overflow-y:auto;
+}
+
+.understand-content{
+    margin-top:25px;
+    min-height:220px;
+    display:flex;
+    align-items:center;
+}
+
+.understand-step{
+    display:none;
+    width:100%;
+    padding:25px 20px;
+    text-align:center;
+    border:1px solid rgba(216,190,130,.35);
+    border-radius:22px;
+    background:rgba(216,190,130,.07);
+    animation:understandAppear .45s ease;
+}
+
+.understand-step.active{
+    display:block;
+}
+
+.understand-step h3{
+    color:var(--gold2);
+    font-size:25px;
+    margin:20px 0 14px;
+}
+
+.understand-step p{
+    color:var(--ivory);
+    font-size:16px;
+    line-height:2;
+}
+
+.understand-actions{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-top:22px;
+}
+
+#finishUnderstand{
+    display:none;
+}
+
+@keyframes understandAppear{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+
+/* =========================================================
+   اصنع قوتك - الهوية الداكنة الذهبية
+========================================================= */
+
+#strengthExperience {
+    z-index: 100;
+}
+
+#strengthExperience .strength-card {
+    position: relative;
+    width: min(92%, 650px);
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 30px 24px;
+    border: 1px solid rgba(210,180,119,.5);
+    border-radius: 25px;
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(210,180,119,.14),
+            transparent 48%
+        ),
+        linear-gradient(
+            145deg,
+            #172C43,
+            #091725 80%
+        );
+    box-shadow: 0 25px 80px rgba(0,0,0,.45);
+    color: #F3EBDD;
+}
+
+#strengthExperience .strength-heading {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+#strengthExperience .strength-heading span {
+    color: #D2B477;
+    font-size: 13px;
+}
+
+#strengthExperience .strength-heading h2 {
+    margin: 8px 0;
+    color: #E6C77F;
+    font-size: 30px;
+}
+
+#strengthExperience .strength-heading p {
+    color: #D5DCE5;
+    font-size: 14px;
+}
+
+#strengthExperience .strength-progress {
+    margin: 18px 0 25px;
+    color: #E6C77F;
+    font-size: 13px;
+}
+
+#strengthExperience .strength-progress-track {
+    height: 7px;
+    margin-top: 9px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255,255,255,.12);
+}
+
+#strengthExperience #strengthProgressFill {
+    width: 33.33%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg,
+        #B18B4D,
+        #F3D99A
+    );
+    transition: width .35s ease;
+}
+
+#strengthExperience .strength-panel {
+    display: none;
+    text-align: center;
+    animation: strengthAppear .4s ease;
+}
+
+#strengthExperience .strength-panel.active {
+    display: block;
+}
+
+@keyframes strengthAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#strengthExperience .strength-icon {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 13px;
+    border: 1px solid rgba(210,180,119,.35);
+    border-radius: 50%;
+    background: linear-gradient(
+        145deg,
+        rgba(210,180,119,.2),
+        rgba(255,255,255,.06)
+    );
+    color: #E6C77F;
+    font-size: 30px;
+    box-shadow: 0 5px 22px rgba(210,180,119,.12);
+}
+
+#strengthExperience .strength-panel h3 {
+    margin: 10px 0;
+    color: #E6C77F;
+    font-size: 24px;
+}
+
+#strengthExperience .strength-panel > p {
+    max-width: 470px;
+    margin: 10px auto 18px;
+    color: #D5DCE5;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+#strengthExperience .strength-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+#strengthExperience .strength-option {
+    width: 100%;
+    padding: 14px 13px;
+    border: 1px solid rgba(210,180,119,.3);
+    border-radius: 13px;
+    background: rgba(255,255,255,.055);
+    color: #F3EBDD;
+    font-family: inherit;
+    font-size: 14px;
+    text-align: right;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+#strengthExperience .strength-option:hover {
+    border-color: #E6C77F;
+    background: rgba(210,180,119,.1);
+}
+
+#strengthExperience .strength-option:active {
+    transform: scale(.98);
+}
+
+#strengthExperience .strength-option.selected {
+    border: 1px solid #E6C77F;
+    background: rgba(210,180,119,.17);
+    color: #F3D99A;
+    box-shadow: 0 0 18px rgba(210,180,119,.1);
+}
+
+#strengthExperience .strength-hint {
+    color: #D2B477 !important;
+    font-size: 12px !important;
+}
+
+#strengthExperience .strength-main-button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid #D2B477;
+    border-radius: 14px;
+    background: linear-gradient(
+        110deg,
+        #B18B4D,
+        #E6C77F
+    );
+    color: #172334;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+#strengthExperience .strength-main-button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+#strengthExperience .strength-main-button:not(:disabled):active {
+    transform: scale(.98);
+}
+
+#strengthExperience .strength-end-button {
+    background: linear-gradient(
+        110deg,
+        #B18B4D,
+        #E6C77F
+    );
+    color: #172334;
+}
+
+#strengthExperience .strength-plan {
+    margin: 18px 0 10px;
+    padding: 17px;
+    border: 1px solid rgba(210,180,119,.4);
+    border-radius: 15px;
+    background: rgba(255,255,255,.055);
+    color: #D5DCE5;
+    line-height: 2;
+    text-align: right;
+}
+
+#strengthExperience .strength-plan h4 {
+    margin-bottom: 8px;
+    color: #E6C77F;
+}
+
+@media (max-width: 600px) {
+    #strengthExperience .strength-card {
+        width: 94%;
+        padding: 24px 16px;
+        max-height: 86vh;
+    }
+
+    #strengthExperience .strength-heading h2 {
+        font-size: 25px;
+    }
+
+    #strengthExperience .strength-option {
+        padding: 13px 11px;
+        font-size: 13px;
+    }
+}
+
+
+
+
+
+
+/* =========================================================
+   التجربة الثانية: اصنع أثرك
+========================================================= */
+
+#impactExperience {
+    z-index: 110;
+}
+
+#impactExperience .impact-card {
+    width: min(900px, 94%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 38px 30px;
+    border: 1px solid rgba(210, 180, 119, 0.5);
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(210,180,119,.14), transparent 48%),
+        linear-gradient(145deg, #172C43, #091725 80%);
+    color: #F3EBDD;
+    box-shadow: 0 25px 80px rgba(0,0,0,.45);
+    text-align: center;
+}
+
+#impactExperience .impact-heading span,
+#impactExperience .impact-result-label {
+    color: #D2B477;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+#impactExperience .impact-heading h2 {
+    color: #E6C77F;
+    font-size: clamp(32px, 5vw, 48px);
+    margin: 12px 0;
+}
+
+#impactExperience .impact-heading p,
+#impactExperience .impact-panel > p {
+    color: #D5DCE5;
+    line-height: 1.9;
+}
+
+#impactExperience .impact-progress {
+    max-width: 600px;
+    margin: 28px auto;
+    color: #E6C77F;
+    font-size: 13px;
+}
+
+#impactExperience .impact-progress-track {
+    height: 7px;
+    margin-top: 12px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255,255,255,.12);
+}
+
+#impactExperience #impactProgressFill {
+    width: 25%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #B18B4D, #F3D99A);
+    transition: width .4s ease;
+}
+
+#impactExperience .impact-panel {
+    display: none;
+    max-width: 700px;
+    margin: auto;
+    animation: impactEnter .5s ease;
+}
+
+#impactExperience .impact-panel.active {
+    display: block;
+}
+
+@keyframes impactEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#impactExperience .impact-icon {
+    color: #E6C77F;
+    font-size: 42px;
+    margin: 15px 0;
+    text-shadow: 0 0 25px rgba(230,199,127,.35);
+}
+
+#impactExperience .impact-panel h3 {
+    color: #E6C77F;
+    font-size: clamp(23px, 4vw, 30px);
+    margin: 12px 0;
+}
+
+#impactExperience .impact-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 25px 0;
+}
+
+#impactExperience .impact-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 145px;
+    padding: 18px 12px;
+    border: 1px solid rgba(210,180,119,.35);
+    border-radius: 18px;
+    background: rgba(255,255,255,.055);
+    color: #F3EBDD;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+#impactExperience .impact-option:hover {
+    transform: translateY(-4px);
+    border-color: #E6C77F;
+    background: rgba(210,180,119,.12);
+}
+
+#impactExperience .impact-option.selected {
+    border: 2px solid #E6C77F;
+    background: rgba(210,180,119,.17);
+    box-shadow: 0 0 22px rgba(210,180,119,.12);
+}
+
+#impactExperience .impact-option span {
+    font-size: 30px;
+}
+
+#impactExperience .impact-option strong {
+    color: #E6C77F;
+    font-size: 16px;
+}
+
+#impactExperience .impact-option small {
+    color: #D5DCE5;
+    font-size: 12px;
+}
+
+#impactExperience .impact-next,
+#impactExperience .impact-finish {
+    min-width: 190px;
+    padding: 14px 25px;
+    border: 1px solid #D2B477;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #B18B4D, #E6C77F);
+    color: #172334;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+#impactExperience .impact-next:hover,
+#impactExperience .impact-finish:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(210,180,119,.2);
+}
+
+#impactExperience .impact-next:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+#impactExperience .impact-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 20px auto;
+    text-align: right;
+}
+
+#impactExperience .impact-input-group label {
+    color: #E6C77F;
+    font-size: 14px;
+}
+
+#impactExperience .impact-input-group input,
+#impactExperience .impact-input-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid rgba(210,180,119,.4);
+    border-radius: 13px;
+    outline: none;
+    background: rgba(255,255,255,.07);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+}
+
+#impactExperience .impact-input-group input:focus,
+#impactExperience .impact-input-group textarea:focus {
+    border-color: #E6C77F;
+    box-shadow: 0 0 15px rgba(210,180,119,.12);
+}
+
+#impactExperience .impact-input-group input::placeholder,
+#impactExperience .impact-input-group textarea::placeholder {
+    color: rgba(243,235,221,.48);
+}
+
+#impactExperience .impact-result-symbol {
+    color: #E6C77F;
+    font-size: 55px;
+    margin: 15px 0;
+    text-shadow: 0 0 30px rgba(230,199,127,.4);
+}
+
+#impactExperience .impact-result-card {
+    margin: 25px auto;
+    padding: 25px;
+    border: 1px solid rgba(210,180,119,.4);
+    border-radius: 20px;
+    background: rgba(255,255,255,.055);
+    text-align: right;
+}
+
+#impactExperience .impact-result-card h4 {
+    color: #E6C77F;
+    font-size: 25px;
+    text-align: center;
+    margin: 0 0 12px;
+}
+
+#impactExperience .impact-result-card p {
+    color: #D5DCE5;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+#impactExperience .impact-result-card p strong,
+#impactExperience .impact-result-card p span {
+    display: block;
+}
+
+#impactExperience .impact-result-card p strong {
+    color: #E6C77F;
+    margin-bottom: 5px;
+}
+
+#impactExperience .impact-result-divider {
+    height: 1px;
+    background: rgba(210,180,119,.3);
+    margin: 20px 0;
+}
+
+#impactExperience .impact-final-message {
+    color: #E6C77F;
+    line-height: 2;
+    margin: 25px auto;
+    max-width: 500px;
+}
+
+@media (max-width: 600px) {
+    #impactExperience .impact-card {
+        width: 94%;
+        max-height: 88vh;
+        padding: 35px 17px 25px;
+    }
+
+    #impactExperience .impact-options {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    #impactExperience .impact-option {
+        min-height: 115px;
+    }
+
+    #impactExperience .impact-result-card {
+        padding: 18px;
+    }
+}
+
+
+/* =========================================================
+   بطاقات محطة اصنع قوتك
+========================================================= */
+
+#strengthChoices {
+    z-index: 120;
+}
+
+#strengthChoices .experience-card {
+    width: min(750px, 94%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 35px 28px;
+    border: 1px solid rgba(210,180,119,.5);
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(210,180,119,.14), transparent 48%),
+        linear-gradient(145deg, #172C43, #091725 80%);
+    color: #F3EBDD;
+    text-align: center;
+    box-shadow: 0 25px 80px rgba(0,0,0,.45);
+}
+
+#strengthChoices .strength-journey-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 22px auto;
+    padding: 25px 18px;
+    border: 1px solid rgba(210,180,119,.45);
+    border-radius: 22px;
+    background: linear-gradient(
+        120deg,
+        rgba(210,180,119,.13),
+        rgba(255,255,255,.045)
+    );
+    color: #F3EBDD;
+    font-family: inherit;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+#strengthChoices .strength-journey-card:hover {
+    transform: translateY(-5px);
+    border-color: #E6C77F;
+    background: rgba(210,180,119,.17);
+    box-shadow: 0 12px 30px rgba(210,180,119,.12);
+}
+
+#strengthChoices .strength-journey-card span {
+    color: #E6C77F;
+    font-size: 38px;
+}
+
+#strengthChoices .strength-journey-card strong {
+    color: #E6C77F;
+    font-size: 25px;
+}
+
+#strengthChoices .strength-journey-card small {
+    color: #D5DCE5;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+#strengthChoices .strength-journey-card b {
+    color: #E6C77F;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+@media (max-width: 600px) {
+    #strengthChoices .experience-card {
+        padding: 30px 17px;
+    }
+}
+
+/* =========================================================
+   البطاقة الثالثة: خلاصة رحلتك
+========================================================= */
+
+#strengthExperience .strength-summary-header {
+    text-align: center;
+    margin: 15px 0 28px;
+}
+
+#strengthExperience .strength-summary-symbol {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 15px;
+    border: 1px solid rgba(230,199,127,.55);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(230,199,127,.22),
+        rgba(255,255,255,.03)
+    );
+    color: #F3D99A;
+    font-size: 42px;
+    box-shadow: 0 0 30px rgba(210,180,119,.18);
+}
+
+#strengthExperience .strength-summary-header span {
+    color: #D2B477;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+#strengthExperience .strength-summary-header h3 {
+    color: #E6C77F;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+#strengthExperience .strength-summary-header p {
+    color: #D5DCE5;
+    font-size: 14px;
+}
+
+#strengthExperience .strength-summary-content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 25px 0;
+}
+
+#strengthExperience .strength-summary-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 19px 16px;
+    border: 1px solid rgba(210,180,119,.3);
+    border-radius: 17px;
+    background: linear-gradient(
+        120deg,
+        rgba(210,180,119,.10),
+        rgba(255,255,255,.035)
+    );
+    text-align: right;
+    transition: .3s ease;
+}
+
+#strengthExperience .strength-summary-item:hover {
+    border-color: rgba(230,199,127,.7);
+    transform: translateY(-3px);
+}
+
+#strengthExperience .strength-summary-icon {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(210,180,119,.35);
+    border-radius: 12px;
+    background: rgba(210,180,119,.12);
+    color: #E6C77F;
+    font-size: 23px;
+}
+
+#strengthExperience .strength-summary-item h4 {
+    color: #E6C77F;
+    font-size: 16px;
+    margin: 2px 0 9px;
+}
+
+#strengthExperience .strength-summary-item p {
+    color: #D5DCE5;
+    font-size: 13px;
+    line-height: 2;
+    margin: 0;
+}
+
+#strengthExperience .strength-summary-message {
+    position: relative;
+    overflow: hidden;
+    margin: 25px 0;
+    padding: 25px 18px;
+    border: 1px solid rgba(230,199,127,.6);
+    border-radius: 20px;
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(230,199,127,.18),
+            transparent 75%
+        ),
+        rgba(210,180,119,.07);
+    text-align: center;
+}
+
+#strengthExperience .strength-summary-message span {
+    color: #D2B477;
+    font-size: 13px;
+}
+
+#strengthExperience .strength-summary-message h4 {
+    color: #F3D99A;
+    font-size: 19px;
+    line-height: 1.9;
+    margin: 13px 0;
+}
+
+#strengthExperience .strength-summary-message p {
+    color: #D5DCE5;
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+
+    #strengthExperience .strength-summary-header h3 {
+        font-size: 25px;
+    }
+
+    #strengthExperience .strength-summary-item {
+        padding: 15px 12px;
+        gap: 11px;
+    }
+
+    #strengthExperience .strength-summary-item h4 {
+        font-size: 14px;
+    }
+
+    #strengthExperience .strength-summary-item p {
+        font-size: 12px;
+    }
+
+    #strengthExperience .strength-summary-message h4 {
+        font-size: 17px;
+    }
+
+}
+
+
+/* =====================================================
+   نافذة تجربة تطوّر باستمرار
+===================================================== */
+
+#developmentOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    background: #071522;
+}
+
+#developmentOverlay.show {
+    display: block;
+}
+
+#developmentFrame {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+    background: #071522;
+}
+
+#closeDevelopmentOverlay {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 10001;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #D8BE82;
+    border-radius: 50%;
+    background: rgba(7, 21, 34, .85);
+    color: #F1DFAE;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+
+
+/* =========================================================
+   الرسالة الختامية للمسار
+========================================================= */
+
+.path-ending {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    background: rgba(7,21,34,.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity .8s ease,
+        visibility .8s ease;
+
+    pointer-events: none;
+}
+
+.path-ending.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+.path-ending-card {
+    width: min(520px, 90vw);
+
+    padding: 45px 30px;
+
+    text-align: center;
+
+    border: 1px solid rgba(216,190,130,.45);
+    border-radius: 25px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(23,48,71,.96),
+        rgba(7,21,34,.97)
+    );
+
+    box-shadow:
+        0 0 45px rgba(216,190,130,.12),
+        inset 0 0 25px rgba(216,190,130,.04);
+
+    transform: translateY(25px);
+    transition: transform .8s ease;
+}
+
+.path-ending.show .path-ending-card {
+    transform: translateY(0);
+}
+
+.path-ending-symbol {
+    display: block;
+    margin-bottom: 20px;
+
+    color: #D8BE82;
+    font-size: 38px;
+
+    text-shadow: 0 0 20px rgba(216,190,130,.6);
+}
+
+.path-ending-card > p {
+    color: #D8BE82;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.path-ending-card h2 {
+    color: #F3EBDD;
+    font-size: clamp(20px, 4vw, 28px);
+    line-height: 1.9;
+    font-weight: 500;
+}
+
+.path-ending-decoration {
+    display: block;
+    margin-top: 25px;
+
+    color: #D8BE82;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+.path-ending-card {
+    position: relative;
+}
+
+.path-ending-close {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    
+    width: 35px;
+    height: 35px;
+    
+    border: 1px solid rgba(216, 190, 130, .4);
+    border-radius: 50%;
+    
+    background: rgba(7, 21, 34, .7);
+    color: #D8BE82;
+    
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.path-ending-close {
+    z-index: 99999;
+    pointer-events: auto;
+    touch-action: manipulation;
+}
+
+
+
+
+/* =========================================================
+   إصلاح لمس أزرار الحركة
+========================================================= */
+
+.controls {
+    z-index: 15;
+    pointer-events: auto;
+}
+
+.control {
+    pointer-events: auto;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: pointer;
+}
+
+
+
+.path-ending {
+    z-index: 2000;
+}
+
+.path-ending-close {
+    z-index: 2001;
+    pointer-events: auto;
+}
+
+
+</style>
+</head>
+<body>
+<!-- =======================================================
+     العالم
+======================================================= -->
+<canvas id="futureWorld"></canvas>
+
+<div class="glow"></div>
+<div class="glow"></div>
+<!-- =======================================================
+     الهيدر
+======================================================= -->
+<div class="header">
+    <div class="brand">
+        وَعْي
+    </div>
+    <h1>
+        بـــــوابـة المـستقبل
+    </h1>
+    <p>
+        من الفكرة... إلى المستقبل
+    </p>
+</div>
+<!-- =======================================================
+     زر الرجوع
+======================================================= -->
+<a
+class="back"
+href="وعي2.html">
+    ← العودة
+</a>
+<!-- =======================================================
+     بطاقة البداية
+======================================================= -->
+<div
+class="intro"
+id="intro">
+    <div class="intro-card">
+        <div class="eyebrow">
+            بوابة المستقبل
+        </div>
+        <h2>
+            مستقبلك لا يُنتظر...
+            بل يُصنع.
+        </h2>
+        <p>
+            رحلة تفاعلية تساعدك على اكتشاف ميولك،
+            وبناء مهاراتك، وصناعة خطواتك نحو المستقبل.
+        </p>
+        <button
+        class="start-btn"
+        id="startJourney">
+            ابدأ رحلة المستقبل
+            <span>
+                ←
+            </span>
+        </button>
+    </div>
+</div>
+<!-- =======================================================
+     بطاقة المحطة
+======================================================= -->
+<div
+class="station-info"
+id="stationInfo">
+    <div
+    class="station-number"
+    id="stationNumber">
+        محطة 01
+    </div>
+    <h2
+    id="stationTitle">
+        اكتشف ميولك
+    </h2>
+    <p
+    id="stationDescription">
+        اكتشف المجالات التي قد تناسب اهتماماتك وقدراتك.
+    </p>
+    <a
+    href="#"
+    class="enter-btn"
+    id="enterStation">
+         ابدأ التجربة
+        <span>
+            ←
+        </span>
+    </a>
+</div>
+
+
+<!-- =======================================================
+     تجربة اكتشف ميولك
+======================================================= -->
+
+<div
+class="experience"
+id="experience">
+
+    <div class="experience-card">
+
+        <div class="experience-top">
+
+            <div class="experience-step">
+                اكتشف ميولك
+            </div>
+
+            <h2>
+                اكتشف ما يجذبك
+            </h2>
+
+            <p>
+                اختر الإجابة الأقرب إليك، ولا تفكر كثيرًا.
+            </p>
+
+        </div>
+
+
+        <div class="question active">
+
+            <div class="question-number">
+                السؤال 01 من 08
+            </div>
+
+            <h3>
+                لو أُعطيت يومًا كاملًا لتتعلم شيئًا جديدًا،
+                أي شيء سيجذبك أكثر؟
+            </h3>
+
+            <div class="answers">
+
+                <button class="answer"
+                data-scores='{"health":2,"science":1}'>
+                    أكتشف كيف يعمل جسم الإنسان
+                </button>
+
+                <button class="answer"
+                data-scores='{"engineering":2,"tech":1}'>
+                    أصمم أو أبني شيئًا جديدًا
+                </button>
+
+                <button class="answer"
+                data-scores='{"business":2,"law":1}'>
+                    أفهم كيف تُدار المشاريع والقرارات
+                </button>
+
+                <button class="answer"
+                data-scores='{"design":2,"education":1}'>
+                    أبتكر فكرة أو أصنع شيئًا إبداعيًا
+                </button>
+
+            </div>
+
+            <button class="next-question">
+                السؤال التالي ←
+            </button>
+
+        </div>
+
+
+        <div class="question">
+
+            <div class="question-number">
+                السؤال 02 من 08
+            </div>
+
+            <h3>
+                عندما تواجه مشكلة صعبة، ما الشيء الذي تميل إليه؟
+            </h3>
+
+            <div class="answers">
+
+                <button class="answer"
+                data-scores='{"engineering":2,"tech":1}'>
+                    أحلل المشكلة وأبحث عن طريقة لحلها
+                </button>
+
+                <button class="answer"
+                data-scores='{"health":2,"science":1}'>
+                    أفهم أسبابها وتفاصيلها
+                </button>
+
+                <button class="answer"
+                data-scores='{"business":2,"law":1}'>
+                    أفكر في الخيارات والنتائج
+                </button>
+
+                <button class="answer"
+                data-scores='{"design":2,"education":1}'>
+                    أبحث عن فكرة مختلفة وغير معتادة
+                </button>
+
+            </div>
+
+            <button class="next-question">
+                السؤال التالي ←
+            </button>
+
+        </div>
+
+
+        <div class="question">
+
+            <div class="question-number">
+                السؤال 03 من 08
+            </div>
+
+            <h3>
+                أي نوع من الإنجازات سيجعلك تشعر بالفخر أكثر؟
+            </h3>
+
+            <div class="answers">
+
+                <button class="answer"
+                data-scores='{"health":2,"education":1}'>
+                    ساعدت شخصًا أو حسّنت حياته
+                </button>
+
+                <button class="answer"
+                data-scores='{"engineering":2,"tech":1}'>
+                    صنعت شيئًا يعمل من فكرتي
+                </button>
+
+                <button class="answer"
+                data-scores='{"business":2,"law":1}'>
+                    نجحت في إدارة مشروع أو تحقيق هدف
+                </button>
+
+                <button class="answer"
+                data-scores='{"design":2,"science":1}'>
+                    قدمت فكرة أو عملًا مميزًا
+                </button>
+
+            </div>
+
+            <button class="next-question">
+                السؤال التالي ←
+            </button>
+
+        </div>
+
+
+        <div class="question">
+
+            <div class="question-number">
+                السؤال 04 من 08
+            </div>
+
+            <h3>
+                أي موضوع يمكن أن يجعلك تبحث عنه من نفسك؟
+            </h3>
+
+            <div class="answers">
+
+                <button class="answer"
+                data-scores='{"science":2,"health":1}'>
+                    جسم الإنسان والعلوم
+                </button>
+
+                <button class="answer"
+                data-scores='{"tech":2,"engineering":1}'>
+                    التقنية والذكاء الاصطناعي
+                </button>
+
+                <button class="answer"
+                data-scores='{"business":2,"law":1}'>
+                    المال والمشاريع والمجتمع
+                </button>
+
+                <button class="answer"
+                data-scores='{"design":2,"education":1}'>
+                    الفن والتصميم وطريقة تفكير الناس
+                </button>
+
+            </div>
+
+            <button class="next-question">
+                السؤال التالي ←
+            </button>
+
+        </div>
+
+
+        <div class="question">
+
+            <div class="question-number">
+                السؤال 05 من 08
+            </div>
+
+            <h3>
+                لو كان عندك مشروع تختاره بنفسك، ماذا تفضل؟
+            </h3>
+
+            <div class="answers">
+
+                <button class="answer"
+                data-scores='{"health":2,"science":1}'>
+                    مشروع يساعد في حل مشكلة صحية
+                </button>
+
+                <button class="answer"
+                data-scores='{"engineering":2,"tech":1}'>
+                    ابتكار جهاز أو تقنية جديدة
+                </button>
+
+                <button class="answer"
+                data-scores='{"business":2,"law":1}'>
+                    إنشاء فكرة تجارية أو مشروع
+                </button>
+
+                <button class="answer"
+                data-scores='{"design":2,"education":1}'>
+                    تصميم فكرة أو محتوى يخدم الناس
+                </button>
+
+            </div>
+
+            <button class="next-question">
+                السؤال التالي ←
+            </button>
+
+        </div>
+
+
+        <div class="question">
+
+            <div class="question-number">
+                السؤال 06 من 08
+            </div>
+
+            <h3>
+                أي بيئة عمل تشعر أنها أقرب لك؟
+            </h3>
+
+            <div class="answers">
+
+                <button class="answer"
+                data-scores='{"health":2,"science":1}'>
+                    مكان فيه تجارب وتحليل ومساعدة للآخرين
+                </button>
+
+                <button class="answer"
+                data-scores='{"engineering":2,"tech":1}'>
+                    مكان فيه ابتكار وحل مشكلات
+                </button>
+
+                <button class="answer"
+                data-scores='{"business":2,"law":1}'>
+                    مكان فيه قرارات وتخطيط وتواصل
+                </button>
+
+                <button class="answer"
+                data-scores='{"design":2,"education":1}'>
+                    مكان فيه أفكار وإبداع وتواصل
+                </button>
+
+            </div>
+
+            <button class="next-question">
+                السؤال التالي ←
+            </button>
+
+        </div>
+
+
+        <div class="question">
+
+            <div class="question-number">
+                السؤال 07 من 08
+            </div>
+
+            <h3>
+                عندما تتعلم شيئًا جديدًا، ما الذي يشجعك على الاستمرار؟
+            </h3>
+
+            <div class="answers">
+
+                <button class="answer"
+                data-scores='{"science":2,"health":1}'>
+                    اكتشاف كيف ولماذا يحدث الشيء
+                </button>
+
+                <button class="answer"
+                data-scores='{"tech":2,"engineering":1}'>
+                    تجربة الشيء وتطبيقه عمليًا
+                </button>
+
+                <button class="answer"
+                data-scores='{"business":2,"law":1}'>
+                    معرفة كيف أستفيد منه وأطوره
+                </button>
+
+                <button class="answer"
+                data-scores='{"education":2,"design":1}'>
+                    مشاركة ما تعلمته بطريقة جميلة
+                </button>
+
+            </div>
+
+            <button class="next-question">
+                السؤال التالي ←
+            </button>
+
+        </div>
+
+
+        <div class="question">
+
+            <div class="question-number">
+                السؤال 08 من 08
+            </div>
+
+            <h3>
+                أي وصف تشعر أنه الأقرب لطريقتك؟
+            </h3>
+
+            <div class="answers">
+
+                <button class="answer"
+                data-scores='{"health":2,"science":1}'>
+                    أحب الفهم الدقيق ومساعدة الآخرين
+                </button>
+
+                <button class="answer"
+                data-scores='{"engineering":2,"tech":1}'>
+                    أحب الابتكار وتحويل الأفكار إلى حلول
+                </button>
+
+                <button class="answer"
+                data-scores='{"business":2,"law":1}'>
+                    أحب التخطيط واتخاذ القرارات
+                </button>
+
+                <button class="answer"
+                data-scores='{"design":2,"education":1}'>
+                    أحب الإبداع والتواصل وصنع الأفكار
+                </button>
+
+            </div>
+
+            <button class="next-question">
+                عرض النتيجة
+            </button>
+
+        </div>
+
+
+      <div class="result" id="result">
+
+    <div class="result-label">
+        نتيجتك
+    </div>
+
+    <h2 id="resultTitle">
+        —
+    </h2>
+
+    <p id="resultText">
+        —
+    </p>
+
+    <div
+    class="result-specialties"
+    id="resultSpecialties">
+        —
+    </div>
+
+<button
+    class="result-action"
+    id="openUnderstand">
+    افهم ميولك أكثر ←
+</button>
+
+
+
+    <button
+    class="close-experience"
+    id="closeExperience">
+        العودة إلى المسار
+    </button>
+
+</div>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     تجربة افهم ميولك
+===================================================== -->
+
+<div class="experience" id="understandExperience">
+
+    <div class="experience-card">
+
+        <div class="experience-top">
+
+            <div class="experience-step">
+                المحطة الأولى | التجربة الثانية
+            </div>
+
+            <h2>افهم ميولك</h2>
+
+            <p>
+                اكتشاف ميولك هو البداية، والآن حان وقت فهمها.
+            </p>
+
+        </div>
+
+        <div class="understand-content">
+
+            <div class="understand-step active">
+
+                <div class="question-number">
+                    الخطوة 01 من 04
+                </div>
+
+                <h3>جرّب قبل أن تقرر</h3>
+
+                <p>
+                    لا تكتفِ بمعرفة المجال، بل جرّب نشاطًا بسيطًا
+                    يكشف لك طبيعة العمل فيه.
+                </p>
+
+            </div>
+
+            <div class="understand-step">
+
+                <div class="question-number">
+                    الخطوة 02 من 04
+                </div>
+
+                <h3>راقب فضولك</h3>
+
+                <p>
+                    لاحظ الموضوعات التي تجذب انتباهك،
+                    وتجعلك تبحث وتطرح المزيد من الأسئلة.
+                </p>
+
+            </div>
+
+            <div class="understand-step">
+
+                <div class="question-number">
+                    الخطوة 03 من 04
+                </div>
+
+                <h3>اكتشف علاقتك بالتعلّم</h3>
+
+                <p>
+                    هل تستمتع بتعلّم مهارات المجال؟
+                    وهل ترغب في الاستمرار حتى عندما تواجه تحديًا؟
+                </p>
+
+            </div>
+
+            <div class="understand-step">
+
+                <div class="question-number">
+                    الخطوة 04 من 04
+                </div>
+
+                <h3>قارن قبل أن تختار</h3>
+
+                <p>
+                    استكشف أكثر من مجال، وقارن تجاربك،
+                    ولا تتعجل في اتخاذ قرارك.
+                </p>
+
+            </div>
+
+        </div>
+
+<div class="understand-step">
+
+    <div class="question-number">
+        الخطوة 05 من 05
+    </div>
+
+    <h3>لا تجعل نتيجة واحدة تحدد مستقبلك</h3>
+
+    <p>
+        نتيجة اكتشاف الميول ليست حكمًا نهائيًا،
+        بل خطوة أولى تساعدك على التعرف إلى المجالات
+        التي قد تثير اهتمامك.
+    </p>
+
+    <p>
+        فالميول الحقيقية لا تُكتشف بمجرد اختيار إجابة،
+        بل تتضح مع الوقت والتجربة.
+    </p>
+
+    <h3>كيف تقترب من ميولك الحقيقية؟</h3>
+
+    <p>
+        <strong>جرّب:</strong>
+        خض تجارب وأنشطة متنوعة في مجالات مختلفة.
+    </p>
+
+    <p>
+        <strong>لاحظ:</strong>
+        اكتشف ما يجذب فضولك ويحفزك على الاستمرار والتعلم.
+    </p>
+
+    <p>
+        <strong>تعمّق:</strong>
+        تعرّف على طبيعة المجال وتحدياته، وليس صورته فقط.
+    </p>
+
+    <p>
+        <strong>راجع نفسك:</strong>
+        اسأل نفسك عمّا استمتعت به وما الذي ترغب في تطويره.
+    </p>
+
+    <p>
+        قد تتغير اهتماماتك، وقد تكتشف ميولًا جديدة مع كل تجربة.
+    </p>
+
+    <h3 class="final-message">
+        مستقبلك لا تحدده نتيجة اختبار،
+        بل تصنعه معرفتك بنفسك وتجاربك وقراراتك.
+    </h3>
+
+</div>
+
+        <div class="understand-actions">
+
+            <button
+                id="nextUnderstand"
+                class="next-question ready">
+                الخطوة التالية ←
+            </button>
+
+            <button
+                id="finishUnderstand"
+                class="close-experience"
+                style="display:none">
+                العودة إلى المسار
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     بطاقات محطة اصنع قوتك
+===================================================== -->
+
+<div id="strengthChoices" class="experience">
+
+    <div class="experience-card">
+
+<button class="close-experience"
+        id="closeStrengthChoices">
+    ✕
+</button>
+
+
+        <div class="strength-heading">
+            <span>محطتك لبناء المستقبل</span>
+            <h2>اصنع قوتك</h2>
+            <p>اختر رحلتك، وابدأ بصناعة الفرق</p>
+        </div>
+
+        <!-- البطاقة الأولى -->
+
+        <button class="strength-journey-card"
+                id="openStrengthJourney">
+
+            <span>✦</span>
+            <strong>اصنع قوتك</strong>
+            <small>اكتشف قدراتك واختبرها وطوّرها</small>
+            <b>ابدأ الرحلة ←</b>
+
+        </button>
+
+        <!-- البطاقة الثانية -->
+
+        <button class="strength-journey-card"
+                id="openImpactJourney">
+
+            <span>◇</span>
+            <strong>اصنع أثرك</strong>
+            <small>ابتكر فكرة وحوّلها إلى أثر في المستقبل</small>
+            <b>ابدأ الرحلة ←</b>
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+
+
+<!-- =====================================================
+     اصنع قوتك
+===================================================== -->
+
+<div id="strengthExperience" class="experience">
+
+    <div class="experience-card strength-card">
+
+        <button class="close-experience"
+                id="closeStrengthExperience">
+            ✕
+        </button>
+
+        <div class="strength-heading">
+            <span>رحلتك لبناء قدراتك</span>
+            <h2>اصنع قوتك</h2>
+            <p>اكتشف ما تستطيع فعله، ثم ابدأ بتطويره</p>
+        </div>
+
+        <div class="strength-progress">
+            <span id="strengthStepLabel">البطاقة 1 من 3</span>
+            <div class="strength-progress-track">
+                <div id="strengthProgressFill"></div>
+            </div>
+        </div>
+
+        <!-- البطاقة الأولى -->
+        <section class="strength-panel active"
+                 id="strengthDiscover">
+
+            <div class="strength-icon">✦</div>
+            <h3>اكتشف قدراتك</h3>
+            <p>
+                اختر المهارات التي تستمتع باستخدامها
+                أو تشعر أنك تميل إليها.
+            </p>
+
+            <div class="strength-options">
+                <button class="strength-option"
+                        data-skill="thinking">
+                    🧠 التفكير وحل المشكلات
+                </button>
+
+                <button class="strength-option"
+                        data-skill="creativity">
+                    🎨 الإبداع وصناعة الأفكار
+                </button>
+
+                <button class="strength-option"
+                        data-skill="communication">
+                    💬 التواصل وفهم الآخرين
+                </button>
+
+                <button class="strength-option"
+                        data-skill="organization">
+                    📋 التنظيم والتخطيط
+                </button>
+
+                <button class="strength-option"
+                        data-skill="initiative">
+                    🚀 المبادرة وقيادة العمل
+                </button>
+            </div>
+
+            <p class="strength-hint">
+                اختر مهارتين على الأقل.
+            </p>
+
+            <button class="strength-main-button"
+                    id="strengthToTest">
+                التالي
+            </button>
+        </section>
+
+        <!-- البطاقة الثانية -->
+        <section class="strength-panel"
+                 id="strengthTest">
+
+            <div class="strength-icon">◇</div>
+            <h3>اختبر قوتك</h3>
+            <p>
+                تخيّل أنك تعمل مع فريق في مشروع مدرسي،
+                واكتشفت أن الفريق لا يعرف من أين يبدأ.
+                ماذا ستفعل؟
+            </p>
+
+            <div class="strength-options"
+                 id="strengthScenarioOptions">
+
+                <button class="strength-option"
+                        data-choice="thinking">
+                    أرتب المشكلة وأبحث عن حل مناسب
+                </button>
+
+                <button class="strength-option"
+                        data-choice="communication">
+                    أستمع للفريق وأجمع أفكار الجميع
+                </button>
+
+                <button class="strength-option"
+                        data-choice="organization">
+                    أقسم العمل إلى خطوات وأوزع المهام
+                </button>
+
+                <button class="strength-option"
+                        data-choice="creativity">
+                    أقترح فكرة جديدة ومختلفة للمشروع
+                </button>
+
+                <button class="strength-option"
+                        data-choice="initiative">
+                    أبدأ بتنفيذ خطوة وأشجع الفريق
+                </button>
+
+            </div>
+
+            <p class="strength-hint">
+                لا توجد إجابة مثالية؛ اختر ما يعبر عن طريقتك.
+            </p>
+            
+            
+                
+                <!-- تحليل نتيجة اختبار القوة -->
+    <div id="strengthTestAnalysis"
+         class="strength-plan"
+         hidden>
+    </div>
+    
+    
+    <button class="strength-main-button strength-end-button"
+        id="strengthFinishFirst"
+        hidden>
+    إنهاء التجربة والعودة للمسار
+</button>
+   
+
+
+
+            <button type="button"
+        class="strength-main-button"
+        id="strengthToDevelop"
+        disabled>
+    التالي
+</button>
+
+
+
+        </section>
+
+<!-- =====================================================
+     البطاقة الثالثة: خلاصة رحلتك
+===================================================== -->
+
+<section class="strength-panel"
+         id="strengthSummary">
+
+    <div class="strength-summary-header">
+
+        <div class="strength-summary-symbol">✦</div>
+
+        <span>محطتك الأخيرة</span>
+
+        <h3>خلاصة رحلتك</h3>
+
+        <p>
+            الوعي بقدراتك هو بداية بناء قوتك
+        </p>
+
+    </div>
+
+
+    <div class="strength-summary-content">
+
+        <div class="strength-summary-item">
+
+            <div class="strength-summary-icon">◇</div>
+
+            <div>
+                <h4>القدرات أساس بناء التميز</h4>
+
+                <p>
+                    يمتلك كل إنسان قدرات ومهارات يمكنه
+                    الاستفادة منها وتطويرها. والتعرّف عليها
+                    خطوة مهمة لفهم إمكاناته واكتشاف المجالات
+                    التي يستطيع أن يبدع فيها.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="strength-summary-item">
+
+            <div class="strength-summary-icon">✧</div>
+
+            <div>
+                <h4>الوعي بقدراتك يصنع الفرق</h4>
+
+                <p>
+                    معرفة المهارات وحدها لا تكفي؛ فالقوة
+                    الحقيقية تظهر في حسن استخدامها، وتوظيفها
+                    في المواقف المختلفة، والاستفادة منها
+                    في مواجهة التحديات.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="strength-summary-item">
+
+            <div class="strength-summary-icon">✦</div>
+
+            <div>
+                <h4>التطوير رحلة مستمرة</h4>
+
+                <p>
+                    لا تتوقف عند قدراتك الحالية، بل وسّع
+                    خبراتك، وجرّب مهارات جديدة، وتعلّم
+                    من أخطائك، وامنح نفسك فرصة للنمو والتقدم.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="strength-summary-message">
+
+        <span>رسالتك من هذه الرحلة</span>
+
+        <h4>
+            اكتشف قدراتك، استثمر نقاط قوتك،
+            وطوّر ما تحتاج إليه.
+        </h4>
+
+        <p>
+            فالقوة لا تُقاس بما تملكه اليوم،
+            بل بما تعمل على بنائه كل يوم.
+        </p>
+
+    </div>
+
+
+    <button class="strength-main-button"
+            id="strengthFinishSummary">
+        أنهيت رحلتي ✦
+    </button>
+
+</section>
+
+
+    </div>
+</div>
+
+
+
+
+<!-- =====================================================
+     التجربة الثانية: اصنع أثرك
+===================================================== -->
+
+<div id="impactExperience" class="experience">
+
+    <div class="experience-card impact-card">
+
+        <button
+            class="close-experience"
+            id="closeImpactExperience">
+            ✕
+        </button>
+
+        <!-- رأس التجربة -->
+
+        <div class="impact-heading">
+            <span>رحلتك لصناعة التغيير</span>
+            <h2>اصنع أثرك</h2>
+            <p>من فكرة تؤمن بها إلى أثر تتركه في المستقبل</p>
+        </div>
+
+        <!-- شريط التقدم -->
+
+        <div class="impact-progress">
+            <span id="impactStepLabel">المحطة 1 من 4</span>
+
+            <div class="impact-progress-track">
+                <div id="impactProgressFill"></div>
+            </div>
+        </div>
+
+
+        <!-- المحطة الأولى: اكتشف القضية -->
+
+        <section class="impact-panel active" id="impactDiscover">
+
+            <div class="impact-icon">✧</div>
+
+            <h3>اكتشف ما يستحق التغيير</h3>
+
+            <p>
+                كل أثر عظيم يبدأ بملاحظة شيء يحتاج إلى تحسين.
+                ما المجال الذي ترغب أن تترك فيه بصمتك؟
+            </p>
+
+            <div class="impact-options" id="impactIssueOptions">
+
+                <button class="impact-option" data-issue="education">
+                    <span>📚</span>
+                    <strong>التعليم والمعرفة</strong>
+                    <small>فرص تعلم أفضل للجميع</small>
+                </button>
+
+                <button class="impact-option" data-issue="environment">
+                    <span>🌱</span>
+                    <strong>البيئة والاستدامة</strong>
+                    <small>عالم أكثر استدامة</small>
+                </button>
+
+                <button class="impact-option" data-issue="technology">
+                    <span>💡</span>
+                    <strong>التقنية والابتكار</strong>
+                    <small>حلول ذكية لمشكلاتنا</small>
+                </button>
+
+                <button class="impact-option" data-issue="society">
+                    <span>🤝</span>
+                    <strong>المجتمع وجودة الحياة</strong>
+                    <small>حياة أفضل للناس</small>
+                </button>
+
+            </div>
+
+            <button
+                class="impact-next"
+                id="impactToImagine"
+                disabled>
+                اكتشف الحلول ←
+            </button>
+
+        </section>
+
+
+        <!-- المحطة الثانية: ابتكر الحل -->
+
+        <section class="impact-panel" id="impactImagine">
+
+            <div class="impact-icon">✦</div>
+
+            <h3>فكّر خارج المألوف</h3>
+
+            <p>
+                تخيّل أنك تستطيع تغيير هذا الواقع.
+                أي فكرة ستختار لتبدأ بها؟
+            </p>
+
+            <div class="impact-options" id="impactSolutionOptions">
+
+                <button class="impact-option" data-solution="awareness">
+                    <span>📢</span>
+                    <strong>أنشر الوعي</strong>
+                    <small>أوصل المعرفة للآخرين</small>
+                </button>
+
+                <button class="impact-option" data-solution="tool">
+                    <span>🛠️</span>
+                    <strong>أبتكر أداة</strong>
+                    <small>أصمم شيئًا يسهل الحل</small>
+                </button>
+
+                <button class="impact-option" data-solution="initiative">
+                    <span>🚀</span>
+                    <strong>أطلق مبادرة</strong>
+                    <small>أجمع الناس حول هدف</small>
+                </button>
+
+                <button class="impact-option" data-solution="research">
+                    <span>🔎</span>
+                    <strong>أبحث وأكتشف</strong>
+                    <small>أفهم المشكلة بعمق</small>
+                </button>
+
+            </div>
+
+            <button
+                class="impact-next"
+                id="impactToDesign"
+                disabled>
+                صمّم فكرتك ←
+            </button>
+
+        </section>
+
+
+        <!-- المحطة الثالثة: صمم فكرتك -->
+
+        <section class="impact-panel" id="impactDesign">
+
+            <div class="impact-icon">◇</div>
+
+            <h3>حوّل فكرتك إلى مشروع</h3>
+
+            <p>
+                الآن حان وقت تشكيل فكرتك.
+                أعطها اسمًا، وحدد كيف ستفيد الآخرين.
+            </p>
+
+            <div class="impact-input-group">
+
+                <label for="impactProjectName">
+                    ما اسم فكرتك؟
+                </label>
+
+                <input
+                    type="text"
+                    id="impactProjectName"
+                    maxlength="50"
+                    placeholder="اكتب اسمًا يلهمك..."
+                >
+
+            </div>
+
+            <div class="impact-input-group">
+
+                <label for="impactProjectDescription">
+                    ماذا ستقدم فكرتك؟
+                </label>
+
+                <textarea
+                    id="impactProjectDescription"
+                    rows="3"
+                    maxlength="250"
+                    placeholder="صف فكرتك باختصار..."
+                ></textarea>
+
+            </div>
+
+            <div class="impact-input-group">
+
+                <label for="impactBeneficiary">
+                    من المستفيد من فكرتك؟
+                </label>
+
+                <input
+                    type="text"
+                    id="impactBeneficiary"
+                    maxlength="100"
+                    placeholder="من تريد مساعدته؟"
+                >
+
+            </div>
+
+            <button
+                class="impact-next"
+                id="impactToAction"
+                disabled>
+                حدد خطوتك الأولى ←
+            </button>
+
+        </section>
+
+
+        <!-- المحطة الرابعة: الخطوة الأولى -->
+
+        <section class="impact-panel" id="impactAction">
+
+            <div class="impact-icon">✧</div>
+
+            <h3>كل أثر يبدأ بخطوة</h3>
+
+            <p>
+                لا تحتاج أن تنجز كل شيء الآن.
+                اختر أول خطوة واقعية تقرّبك من فكرتك.
+            </p>
+
+            <div class="impact-input-group">
+
+                <label for="impactFirstStep">
+                    ما أول خطوة ستقوم بها؟
+                </label>
+
+                <textarea
+                    id="impactFirstStep"
+                    rows="3"
+                    maxlength="200"
+                    placeholder="اكتب أول خطوة..."
+                ></textarea>
+
+            </div>
+
+            <div class="impact-input-group">
+
+                <label for="impactResources">
+                    ما الذي تحتاجه لتبدأ؟
+                </label>
+
+                <input
+                    type="text"
+                    id="impactResources"
+                    maxlength="150"
+                    placeholder="معرفة، فريق، أدوات..."
+                >
+
+            </div>
+
+            <button
+                class="impact-next"
+                id="impactShowResult"
+                disabled>
+                اكشف بصمتك ✦
+            </button>
+
+        </section>
+
+
+        <!-- النتيجة النهائية -->
+
+        <section class="impact-panel" id="impactResult">
+
+            <div class="impact-result-symbol">✦</div>
+
+            <span class="impact-result-label">
+                رؤيتك لصناعة المستقبل
+            </span>
+
+            <h3>بصمتك في المستقبل</h3>
+
+            <div class="impact-result-card">
+
+                <h4 id="impactResultName"></h4>
+
+                <p id="impactResultDescription"></p>
+
+                <div class="impact-result-divider"></div>
+
+                <p>
+                    <strong>القضية التي اخترتها</strong>
+                    <span id="impactResultIssue"></span>
+                </p>
+
+                <p>
+                    <strong>الحل الذي تؤمن به</strong>
+                    <span id="impactResultSolution"></span>
+                </p>
+
+                <p>
+                    <strong>من سيستفيد؟</strong>
+                    <span id="impactResultBeneficiary"></span>
+                </p>
+
+                <p>
+                    <strong>خطوتك الأولى</strong>
+                    <span id="impactResultAction"></span>
+                </p>
+
+                <p>
+                    <strong>ما تحتاجه للانطلاق</strong>
+                    <span id="impactResultResources"></span>
+                </p>
+
+            </div>
+
+            <div class="impact-final-message">
+                فكرتك قد تكون بداية تغيير كبير.
+                ابدأ بخطوتك، واصنع أثرك.
+            </div>
+
+            <button
+                class="impact-finish"
+                id="finishImpactExperience">
+                العودة إلى المسار
+            </button>
+
+        </section>
+
+    </div>
+
+</div>
+
+<!-- نهاية تجربة اصنع أثرك -->
+
+
+
+<!-- =====================================================
+     نافذة تجربة تطوّر باستمرار
+===================================================== -->
+
+<div id="developmentOverlay">
+
+    <button id="closeDevelopmentOverlay">
+        ✕
+    </button>
+
+    <iframe
+        src="/التطور.html"
+        id="developmentFrame"
+        title="تطوّر باستمرار">
+    </iframe>
+
+</div>
+
+<!-- نهاية نافذة التطور -->
+
+
+
+
+
+<!-- =======================================================
+     أزرار الحركة
+======================================================= -->
+
+<div class="controls" id="controls">
+    
+    <div class="control forward" data-move="forward">↑</div>
+    
+    <div class="control" data-move="left">←</div>
+    
+    <div class="control" data-move="right">→</div>
+    
+    <div class="control backward" data-move="backward">↓</div>
+    
+</div>
+
+
+<!-- =======================================================
+     الرسالة الختامية للمسار
+======================================================= -->
+
+<!-- =======================================================
+     الرسالة الختامية للمسار
+======================================================= -->
+
+<div class="path-ending" id="pathEnding">
+
+    <div class="path-ending-card">
+
+       <button
+    class="path-ending-close"
+    id="closePathEnding"
+    onclick="document.getElementById('pathEnding').classList.remove('show')">
+    ×
+</button>
+
+        <span class="path-ending-symbol">✦</span>
+
+        <p>وصلت إلى نهاية المسار</p>
+
+        <h2>
+            هنا تنتهي الرحلة…
+            وتبدأ خطواتك الحقيقية نحو المستقبل.
+        </h2>
+
+        <span class="path-ending-decoration">
+            وَعْي يصنع مستقبلك
+        </span>
+
+    </div>
+
+</div>
+
+<!-- =======================================================
+     التقدم
+======================================================= -->
+<div class="progress">
+    <div
+    class="progress-line"
+    id="progressLine">
+    </div>
+</div>
+<!-- =======================================================
+     THREE.JS
+======================================================= -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script>
+/* =========================================================
+   العناصر
+========================================================= */
+const canvas =
+    document.getElementById(
+        "futureWorld"
+    );
+const intro =
+    document.getElementById(
+        "intro"
+    );
+const startJourney =
+    document.getElementById(
+        "startJourney"
+    );
+const stationInfo =
+    document.getElementById(
+        "stationInfo"
+    );
+const stationNumber =
+    document.getElementById(
+        "stationNumber"
+    );
+const stationTitle =
+    document.getElementById(
+        "stationTitle"
+    );
+const stationDescription =
+    document.getElementById(
+        "stationDescription"
+    );
+const enterStation =
+    document.getElementById(
+        "enterStation"
+    );
+const progressLine =
+    document.getElementById(
+        "progressLine"
+    );
+    
+    
+ /* =========================================================
+   عناصر تجربة اكتشف ميولك
+========================================================= */
+
+const experience =
+    document.getElementById(
+        "experience"
+    );
+
+const closeExperience =
+    document.getElementById(
+        "closeExperience"
+    );
+
+const questions =
+    document.querySelectorAll(
+        ".question"
+    );
+
+const answerButtons =
+    document.querySelectorAll(
+        ".answer"
+    );
+
+const nextButtons =
+    document.querySelectorAll(
+        ".next-question"
+    );
+
+const result =
+    document.getElementById(
+        "result"
+    );
+
+const resultTitle =
+    document.getElementById(
+        "resultTitle"
+    );
+
+const resultText =
+    document.getElementById(
+        "resultText"
+    );
+
+const resultSpecialties =
+    document.getElementById(
+        "resultSpecialties"
+    );
+
+let currentQuestion = 0;
+
+const scores = {
+    health: 0,
+    science: 0,
+    engineering: 0,
+    tech: 0,
+    business: 0,
+    law: 0,
+    design: 0,
+    education: 0
+};   
+    const understandExperience =
+    document.getElementById("understandExperience");
+
+const understandSteps =
+    document.querySelectorAll(".understand-step");
+
+const nextUnderstand =
+    document.getElementById("nextUnderstand");
+
+const finishUnderstand =
+    document.getElementById("finishUnderstand");
+
+let currentUnderstandStep = 0;
+    
+    
+/* =========================================================
+   إعداد العالم
+========================================================= */
+const scene =
+    new THREE.Scene();
+scene.background =
+    new THREE.Color(
+        0x071522
+    );
+scene.fog =
+    new THREE.FogExp2(
+        0x071522,
+        0.018
+    );
+const camera =
+    new THREE.PerspectiveCamera(
+        65,
+        window.innerWidth /
+        window.innerHeight,
+        .1,
+        500
+    );
+camera.position.set(
+    0,
+    1.65,
+    10
+);
+const renderer =
+    new THREE.WebGLRenderer({
+        canvas:canvas,
+        antialias:true
+    });
+renderer.setSize(
+    window.innerWidth,
+    window.innerHeight
+);
+renderer.setPixelRatio(
+    Math.min(
+        window.devicePixelRatio,
+        1.25
+    )
+);
+/* =========================================================
+   الإضاءة
+========================================================= */
+scene.add(
+    new THREE.AmbientLight(
+        0x8da8b8,
+        .7
+    )
+);
+const goldLight =
+    new THREE.PointLight(
+        0xd8be82,
+        1.2,
+        50
+    );
+goldLight.position.set(
+    0,
+    4,
+    2
+);
+scene.add(
+    goldLight
+);
+/* =========================================================
+   مجموعة العالم
+========================================================= */
+const world =
+    new THREE.Group();
+scene.add(world);
+/* =========================================================
+   الأرض
+========================================================= */
+const ground =
+    new THREE.Mesh(
+        new THREE.PlaneGeometry(
+            80,
+            500
+        ),
+        new THREE.MeshStandardMaterial({
+            color:0x081b2b,
+            roughness:.85,
+            metalness:.1
+        })
+    );
+ground.rotation.x =
+    -Math.PI / 2;
+ground.position.y =
+    -.08;
+ground.position.z =
+    -210;
+world.add(ground);
+/* =========================================================
+   الطريق
+========================================================= */
+const road =
+    new THREE.Mesh(
+        new THREE.PlaneGeometry(
+            7,
+            500
+        ),
+        new THREE.MeshStandardMaterial({
+            color:0x102c42,
+            roughness:.6,
+            metalness:.2
+        })
+    );
+road.rotation.x =
+    -Math.PI / 2;
+road.position.z =
+    -210;
+world.add(road);
+/* =========================================================
+   خطوط جانبية
+========================================================= */
+function roadLine(x){
+    const line =
+        new THREE.Mesh(
+            new THREE.PlaneGeometry(
+                .04,
+                500
+            ),
+            new THREE.MeshBasicMaterial({
+                color:0xd8be82,
+                transparent:true,
+                opacity:.42
+            })
+        );
+    line.rotation.x =
+        -Math.PI / 2;
+    line.position.set(
+        x,
+        .015,
+        -210
+    );
+    world.add(line);
+}
+roadLine(-3.2);
+roadLine(3.2);
+/* =========================================================
+   الخط الأزرق الأوسط
+========================================================= */
+const centerLine =
+    new THREE.Mesh(
+        new THREE.PlaneGeometry(
+            .025,
+            500
+        ),
+        new THREE.MeshBasicMaterial({
+            color:0x5c9bc4,
+            transparent:true,
+            opacity:.5
+        })
+    );
+centerLine.rotation.x =
+    -Math.PI / 2;
+centerLine.position.set(
+    0,
+    .018,
+    -210
+);
+world.add(
+    centerLine
+);
+/* =========================================================
+   دوائر خفيفة على المسار
+========================================================= */
+function groundRing(z){
+    const ring =
+        new THREE.Mesh(
+            new THREE.RingGeometry(
+                1.5,
+                1.53,
+                64
+            ),
+            new THREE.MeshBasicMaterial({
+                color:0xd8be82,
+                transparent:true,
+                opacity:.18,
+                side:THREE.DoubleSide
+            })
+        );
+    ring.rotation.x =
+        -Math.PI / 2;
+    ring.position.set(
+        0,
+        .02,
+        z
+    );
+    world.add(
+        ring
+    );
+}
+for(
+    let z=-18;
+    z>-220;
+    z-=22
+){
+    groundRing(z);
+}
+/* =========================================================
+   أعمدة مستقبلية بسيطة
+========================================================= */
+function lightPole(
+    x,
+    z
+){
+    const group =
+        new THREE.Group();
+    const pole =
+        new THREE.Mesh(
+            new THREE.CylinderGeometry(
+                .025,
+                .025,
+                3,
+                10
+            ),
+            new THREE.MeshStandardMaterial({
+                color:0x71899a,
+                metalness:.7,
+                roughness:.3
+            })
+        );
+    pole.position.y =
+        1.5;
+    group.add(
+        pole
+    );
+    const light =
+        new THREE.Mesh(
+            new THREE.SphereGeometry(
+                .07,
+                12,
+                12
+            ),
+            new THREE.MeshBasicMaterial({
+                color:0xd8be82
+            })
+        );
+    light.position.y =
+        3.05;
+    group.add(
+        light
+    );
+    group.position.set(
+        x,
+        0,
+        z
+    );
+    world.add(
+        group
+    );
+}
+for(
+    let z=-20;
+    z>-220;
+    z-=25
+){
+    lightPole(-4.2,z);
+    lightPole(4.2,z);
+}
+/* =========================================================
+   لمسات مستقبلية جانبية
+========================================================= */
+function futureShape(
+    x,
+    z,
+    scale
+){
+    const shape =
+        new THREE.Mesh(
+            new THREE.OctahedronGeometry(
+                1,
+                0
+            ),
+            new THREE.MeshStandardMaterial({
+                color:0x173b55,
+                metalness:.7,
+                roughness:.25,
+                transparent:true,
+                opacity:.65
+            })
+        );
+    shape.scale.set(
+        scale,
+        scale * 1.5,
+        scale
+    );
+    shape.position.set(
+        x,
+        scale * 1.5,
+        z
+    );
+    world.add(
+        shape
+    );
+}
+futureShape(
+    -5.5,
+    -35,
+    .45
+);
+futureShape(
+    5.5,
+    -78,
+    .35
+);
+futureShape(
+    -5.5,
+    -135,
+    .4
+);
+futureShape(
+    5.5,
+    -175,
+    .5
+);
+/* =========================================================
+   البوابات
+========================================================= */
+function createGate(
+    station
+) {
+    const group =
+        new THREE.Group();
+    
+    const material =
+        new THREE.MeshStandardMaterial({
+            color: 0x8b7750,
+            metalness: .8,
+            roughness: .25
+        });
+    
+    const pillarGeometry =
+        new THREE.BoxGeometry(
+            .15,
+            4.7,
+            .15
+        );
+    
+    const left =
+        new THREE.Mesh(
+            pillarGeometry,
+            material
+        );
+    
+    const right =
+        new THREE.Mesh(
+            pillarGeometry,
+            material
+        );
+    
+    left.position.set(
+        -2.4,
+        2.35,
+        0
+    );
+    
+    right.position.set(
+        2.4,
+        2.35,
+        0
+    );
+    
+    group.add(
+        left,
+        right
+    );
+    
+    const top =
+        new THREE.Mesh(
+            new THREE.BoxGeometry(
+                4.95,
+                .15,
+                .15
+            ),
+            material
+        );
+    
+    top.position.y =
+        4.7;
+    
+    group.add(
+        top
+    );
+    
+    /* =====================================================
+   عنوان المحطة فوق البوابة
+===================================================== */
+
+const titleCanvas =
+    document.createElement(
+        "canvas"
+    );
+
+titleCanvas.width =
+    700;
+
+titleCanvas.height =
+    180;
+
+const titleCtx =
+    titleCanvas.getContext(
+        "2d"
+    );
+
+titleCtx.clearRect(
+    0,
+    0,
+    700,
+    180
+);
+
+titleCtx.fillStyle =
+    "#F1DFAE";
+    
+    
+
+titleCtx.font =
+    "bold 48px Arial";
+
+titleCtx.textAlign =
+    "center";
+
+titleCtx.textBaseline =
+    "middle";
+
+titleCtx.shadowColor =
+    "rgba(216,190,130,.55)";
+
+titleCtx.shadowBlur =
+    18;
+
+titleCtx.fillText(
+    station.title,
+    350,
+    90
+);
+
+const titleTexture =
+    new THREE.CanvasTexture(
+        titleCanvas
+    );
+
+const title =
+    new THREE.Mesh(
+        new THREE.PlaneGeometry(
+            5.2,
+            1.35
+        ),
+        new THREE.MeshBasicMaterial({
+            map: titleTexture,
+            transparent: true
+        })
+    );
+
+title.position.set(
+    0,
+    6.2,
+    0
+);
+
+title.rotation.y =
+    Math.PI;
+
+group.add(
+    title
+);
+
+
+
+    
+    
+    
+    
+    /* =====================================================
+       الحلقة
+    ===================================================== */
+    
+    const ring =
+        new THREE.Mesh(
+            new THREE.TorusGeometry(
+                1.55,
+                .025,
+                10,
+                64
+            ),
+            new THREE.MeshBasicMaterial({
+                color: 0x5c9bc4,
+                transparent: true,
+                opacity: .75
+            })
+        );
+    
+    ring.position.y =
+        2.35;
+    
+    ring.rotation.y =
+        Math.PI / 2;
+    
+    group.add(
+        ring
+    );
+    
+
+    
+    
+    
+    
+    
+    
+    
+    /* =====================================================
+   اسم المحطة فوق البوابة
+===================================================== */
+
+const labelCanvas =
+    document.createElement(
+        "canvas"
+    );
+
+labelCanvas.width = 700;
+labelCanvas.height = 160;
+
+const ctx =
+    labelCanvas.getContext(
+        "2d"
+    );
+
+ctx.clearRect(
+    0,
+    0,
+    700,
+    160
+);
+
+ctx.fillStyle =
+    "#F1DFAE";
+
+ctx.font =
+    "bold 58px Arial";
+
+ctx.textAlign =
+    "center";
+
+ctx.textBaseline =
+    "middle";
+
+ctx.shadowColor =
+    "rgba(216,190,130,.8)";
+
+ctx.shadowBlur =
+    18;
+
+ctx.fillText(
+    station.title,
+    350,
+    80
+);
+
+const texture =
+    new THREE.CanvasTexture(
+        labelCanvas
+    );
+
+const label =
+    new THREE.Mesh(
+        new THREE.PlaneGeometry(
+            4.8,
+            1.1
+        ),
+        new THREE.MeshBasicMaterial({
+            map: texture,
+            transparent: true
+        })
+    );
+
+/* الاسم فوق البوابة */
+label.position.set(
+    0,
+    5.8,
+    0
+);
+
+/* يواجه اللاعب */
+label.rotation.y = 0;
+
+group.add(
+    label
+);
+    
+    
+    
+    
+    
+    group.position.z =
+        station.z;
+    
+    world.add(
+        group
+    );
+    
+    return group;
+}
+
+
+
+
+
+
+
+
+/* =========================================================
+   المحطات وإنشاء البوابات
+========================================================= */
+
+const stations = [
+
+    {
+        number: "01",
+        title: "اكتشف ميولك",
+        description: "اكتشف المجالات التي قد تناسب اهتماماتك وقدراتك.",
+        z: -45,
+        link: "#"
+    },
+    
+    
+    
+    
+    
+
+    {
+        number: "02",
+        title: "اصنع قوتك",
+        description: "اكتشف قدراتك وابدأ ببناء مهاراتك.",
+        z: -110,
+        link: "#"
+    },
+
+    {
+        number: "03",
+        title: "تطوّر باستمرار",
+        description: "واصل التعلم والتطوير وصناعة مستقبلك.",
+        z: -175,
+        link: "#"
+    }
+
+];
+
+stations.forEach(station => {
+    createGate(station);
+});
+
+/* =========================================================
+   الحركة
+========================================================= */
+let firstStationCompleted = false;
+let pathEndingClosed = false;
+let understandCompleted = false;
+let started =
+    false;
+let forward =
+    false;
+let backward =
+    false;
+let left =
+    false;
+let right =
+    false;
+const speed =
+    .45;
+/* =========================================================
+   بدء الرحلة
+========================================================= */
+startJourney.addEventListener(
+    "click",
+    ()=>{
+        started =
+            true;
+        intro.classList.add(
+            "hide"
+        );
+    }
+);
+
+
+/* =========================================================
+   فتح تجارب بوابة اكتشف ميولك
+========================================================= */
+
+
+enterStation.addEventListener(
+    "click",
+    event => {
+        
+        event.preventDefault();
+        
+        if (
+            stationTitle.textContent ===
+            "اكتشف ميولك"
+        ) {
+            
+            experience.classList.add("show");
+            
+        }
+        
+        else if (
+            stationTitle.textContent ===
+            "افهم ميولك"
+        ) {
+            
+            understandExperience.classList.add("show");
+            
+            resetUnderstandExperience();
+            
+        }
+        
+        else if (
+            stationTitle.textContent ===
+            "اصنع قوتك"
+        ) {
+            
+            strengthChoices.classList.add("show");
+            
+        }
+        
+        else if (
+            stationTitle.textContent ===
+            "تطوّر باستمرار"
+        ) {
+            
+            document
+                .getElementById("developmentOverlay")
+                .classList.add("show");
+            
+        }
+        
+    }
+);
+
+
+
+
+
+/* =========================================================
+   اختيار الإجابة
+========================================================= */
+
+answerButtons.forEach(
+    button=>{
+        button.addEventListener(
+            "click",
+            ()=>{
+
+                const parent =
+                    button.closest(
+                        ".question"
+                    );
+
+                parent
+                .querySelectorAll(
+                    ".answer"
+                )
+                .forEach(
+                    answer=>{
+                        answer.classList.remove(
+                            "selected"
+                        );
+                    }
+                );
+
+                button.classList.add(
+                    "selected"
+                );
+
+                const next =
+                    parent.querySelector(
+                        ".next-question"
+                    );
+
+                next.classList.add(
+                    "ready"
+                );
+            }
+        );
+    }
+);
+
+
+/* =========================================================
+   الانتقال بين الأسئلة
+========================================================= */
+
+nextButtons.forEach(
+    button=>{
+        button.addEventListener(
+            "click",
+            ()=>{
+
+                if(
+                    !button.classList.contains(
+                        "ready"
+                    )
+                ){
+                    return;
+                }
+
+                const activeQuestion =
+                    questions[
+                        currentQuestion
+                    ];
+
+                const selected =
+                    activeQuestion.querySelector(
+                        ".answer.selected"
+                    );
+
+                if(!selected){
+                    return;
+                }
+
+                const selectedScores =
+                    JSON.parse(
+                        selected.dataset.scores
+                    );
+
+                Object.keys(
+                    selectedScores
+                ).forEach(
+                    key=>{
+                        scores[key] +=
+                            selectedScores[key];
+                    }
+                );
+
+                activeQuestion.classList.remove(
+                    "active"
+                );
+
+                currentQuestion++;
+
+                if(
+                    currentQuestion <
+                    questions.length
+                ){
+
+                    questions[
+                        currentQuestion
+                    ].classList.add(
+                        "active"
+                    );
+
+                }else{
+
+                    showResult();
+
+                }
+            }
+        );
+    }
+);
+
+
+
+
+/* =========================================================
+   حساب النتيجة
+========================================================= */
+
+function showResult(){
+
+    const fields = [
+        
+
+        {
+            key:"health",
+            title:"المجال الطبي والصحي",
+            text:
+            "تميل إلى فهم الإنسان ومساعدته والعمل بطريقة دقيقة ومسؤولة.",
+            specialties:
+            "الطب • طب الأسنان • الصيدلة • التخصصات الصحية"
+        },
+
+        {
+            key:"science",
+            title:"العلوم والبحث",
+            text:
+            "تميل إلى الفضول والتحليل وفهم أسباب الأشياء واكتشافها.",
+            specialties:
+            "العلوم • البحث العلمي • المختبرات • المجالات العلمية"
+        },
+
+        {
+            key:"engineering",
+            title:"الهندسة والابتكار",
+            text:
+            "تميل إلى حل المشكلات وتحويل الأفكار إلى حلول وأشياء عملية.",
+            specialties:
+            "الهندسة • الهندسة المعمارية • الروبوتات • الابتكار"
+        },
+
+        {
+            key:"tech",
+            title:"التقنية وعلوم الحاسب",
+            text:
+            "تميل إلى التقنية والتفكير المنطقي وبناء الحلول الرقمية.",
+            specialties:
+            "علوم الحاسب • الذكاء الاصطناعي • الأمن السيبراني • البرمجة"
+        },
+
+        {
+            key:"business",
+            title:"الأعمال والإدارة",
+            text:
+            "تميل إلى التخطيط وإدارة الأفكار واتخاذ القرارات وتحقيق الأهداف.",
+            specialties:
+            "إدارة الأعمال • التسويق • ريادة الأعمال • الإدارة"
+        },
+
+        {
+            key:"law",
+            title:"القانون والمجتمع",
+            text:
+            "تميل إلى التفكير في القضايا والقرارات وفهم الأنظمة والمجتمع.",
+            specialties:
+            "القانون • الأنظمة • المجالات المرتبطة بالمجتمع"
+        },
+
+        {
+            key:"design",
+            title:"التصميم والإبداع",
+            text:
+            "تميل إلى التعبير عن الأفكار وصناعة الأشياء بطريقة إبداعية.",
+            specialties:
+            "التصميم • الإعلام • المحتوى • المجالات الإبداعية"
+        },
+
+        {
+            key:"education",
+            title:"التعليم والتواصل",
+            text:
+            "تميل إلى التواصل ومشاركة المعرفة ومساعدة الآخرين على التعلم.",
+            specialties:
+            "التعليم • التدريب • الإرشاد • المجالات الإنسانية"
+        }
+
+    ];
+
+    let winner =
+        fields[0];
+
+    fields.forEach(
+        field=>{
+            if(
+                scores[field.key] >
+                scores[winner.key]
+            ){
+                winner =
+                    field;
+            }
+        }
+    );
+
+    resultTitle.textContent =
+        winner.title;
+
+    resultText.textContent =
+        winner.text;
+
+    resultSpecialties.textContent =
+        "تخصصات قد تناسب ميولك: " +
+        winner.specialties;
+
+    questions.forEach(
+        question=>{
+            question.style.display =
+                "none";
+        }
+    );
+
+    result.classList.add("show");
+firstStationCompleted = true;
+}
+
+/* =========================================================
+   برمجة خطوات افهم ميولك
+========================================================= */
+
+
+function resetUnderstandExperience() {
+    
+    currentUnderstandStep = 0;
+    
+    understandSteps.forEach((step, index) => {
+        
+        step.classList.remove("active");
+        
+        if (index === 0) {
+            step.classList.add("active");
+        }
+        
+    });
+    
+    nextUnderstand.style.display = "block";
+    finishUnderstand.style.display = "none";
+    
+    nextUnderstand.textContent = "الخطوة التالية ←";
+}
+
+
+nextUnderstand.addEventListener("click", () => {
+    
+    understandSteps[currentUnderstandStep]
+        .classList.remove("active");
+    
+    currentUnderstandStep++;
+    
+    if (currentUnderstandStep < understandSteps.length) {
+        
+        understandSteps[currentUnderstandStep]
+            .classList.add("active");
+        
+    }
+    
+    if (currentUnderstandStep === understandSteps.length - 1) {
+        
+        nextUnderstand.textContent = "إنهاء التجربة";
+        
+    }
+    
+    if (currentUnderstandStep >= understandSteps.length) {
+        
+        nextUnderstand.style.display = "none";
+        finishUnderstand.style.display = "block";
+        
+    }
+    
+});
+
+
+/* =========================================================
+   إنهاء تجربة افهم ميولك والعودة للمسار
+========================================================= */
+
+finishUnderstand.addEventListener("click", () => {
+
+    understandExperience.classList.remove("show");
+
+    stationInfo.classList.remove("show");
+
+    understandCompleted = true;
+
+});
+
+
+
+/* =========================================================
+   العودة إلى المسار
+========================================================= */
+
+closeExperience.addEventListener(
+    "click",
+    ()=>{
+
+        experience.classList.remove(
+            "show"
+        );
+
+        currentQuestion = 0;
+
+        result.classList.remove(
+            "show"
+        );
+
+        questions.forEach(
+            (question,index)=>{
+
+                question.style.display =
+                    "";
+
+                question.classList.remove(
+                    "active"
+                );
+
+                question
+                .querySelectorAll(
+                    ".answer"
+                )
+                .forEach(
+                    answer=>{
+                        answer.classList.remove(
+                            "selected"
+                        );
+                    }
+                );
+
+                const next =
+                    question.querySelector(
+                        ".next-question"
+                    );
+
+                next.classList.remove(
+                    "ready"
+                );
+
+                if(index===0){
+                    question.classList.add(
+                        "active"
+                    );
+                }
+            }
+        );
+
+        Object.keys(
+            scores
+        ).forEach(
+            key=>{
+                scores[key]=0;
+            }
+        );
+    }
+);
+
+
+
+
+
+
+
+/* =========================================================
+   الكيبورد
+========================================================= */
+window.addEventListener(
+    "keydown",
+    event=>{
+        const key =
+            event.key.toLowerCase();
+        if(
+            key==="arrowup" ||
+            key==="w"
+        ){
+            forward=true;
+        }
+        if(
+            key==="arrowdown" ||
+            key==="s"
+        ){
+            backward=true;
+        }
+        if(
+            key==="arrowleft" ||
+            key==="a"
+        ){
+            left=true;
+        }
+        if(
+            key==="arrowright" ||
+            key==="d"
+        ){
+            right=true;
+        }
+    }
+);
+window.addEventListener(
+    "keyup",
+    event=>{
+        const key =
+            event.key.toLowerCase();
+        if(
+            key==="arrowup" ||
+            key==="w"
+        ){
+            forward=false;
+        }
+        if(
+            key==="arrowdown" ||
+            key==="s"
+        ){
+            backward=false;
+        }
+        if(
+            key==="arrowleft" ||
+            key==="a"
+        ){
+            left=false;
+        }
+        if(
+            key==="arrowright" ||
+            key==="d"
+        ){
+            right=false;
+        }
+    }
+);
+/* =========================================================
+   أزرار الجوال
+========================================================= */
+/* =========================================================
+   أزرار الحركة: لمس الآيباد والماوس
+========================================================= */
+
+/* =========================================================
+   أزرار الحركة: لمس الآيباد والماوس
+========================================================= */
+
+document.querySelectorAll(".control").forEach(button => {
+    
+    const move = button.dataset.move;
+    
+    function startMove(event) {
+        
+        event.preventDefault();
+        
+        if (move === "forward") forward = true;
+        if (move === "backward") backward = true;
+        if (move === "left") left = true;
+        if (move === "right") right = true;
+        
+    }
+    
+    function stopMove(event) {
+        
+        if (event) event.preventDefault();
+        
+        if (move === "forward") forward = false;
+        if (move === "backward") backward = false;
+        if (move === "left") left = false;
+        if (move === "right") right = false;
+        
+    }
+    
+    button.addEventListener("pointerdown", startMove);
+    button.addEventListener("pointerup", stopMove);
+    button.addEventListener("pointercancel", stopMove);
+    button.addEventListener("pointerleave", stopMove);
+    
+});
+
+
+window.addEventListener("blur", () => {
+    
+    forward = false;
+    backward = false;
+    left = false;
+    right = false;
+    
+});
+
+
+
+
+/* =========================================================
+   الحركة
+========================================================= */
+function updateMovement(){
+    if(!started)
+        return;
+    if(forward){
+        camera.position.z -=
+            speed;
+    }
+    if(backward){
+        camera.position.z +=
+            speed;
+    }
+    if(left){
+        camera.position.x -=
+            speed;
+    }
+    if(right){
+        camera.position.x +=
+            speed;
+    }
+    /* حدود الطريق */
+    camera.position.x =
+        Math.max(
+            -2.3,
+            Math.min(
+                2.3,
+                camera.position.x
+            )
+        );
+    /* حدود العالم */
+    camera.position.z =
+        Math.max(
+            -210,
+            Math.min(
+                10,
+                camera.position.z
+            )
+        );
+    /* التقدم */
+    const progress =
+        (
+            (10 -
+            camera.position.z)
+            /
+            205
+        ) * 100;
+    /* الوصول إلى نهاية مسار المستقبل */
+
+if (
+    camera.position.z <= -205 &&
+    !pathEndingClosed
+) {
+    
+    document
+        .getElementById("pathEnding")
+        .classList.add("show");
+    
+    forward = false;
+    
+}}
+
+/* =========================================================
+   فحص أقرب محطة
+========================================================= */
+
+function checkStation() {
+
+    let closest = null;
+    let distance = Infinity;
+
+    // نقطة ظهور بطاقة افهم ميولك بين البوابتين
+    const understandPointZ = -75;
+
+    const dx = camera.position.x;
+    const dz = camera.position.z - understandPointZ;
+
+    const understandDistance = Math.sqrt(
+        dx * dx + dz * dz
+    );
+
+    // إظهار بطاقة افهم ميولك بعد إنهاء الاختبار
+    // وعند الوصول إلى موقعها في المسار
+    if (
+    !understandCompleted &&
+    understandDistance < 4.5
+) {
+
+        stationNumber.textContent = "بطاقة 01";
+
+        stationTitle.textContent = "افهم ميولك";
+
+
+        stationDescription.textContent =
+            "تعرّف كيف تفهم ميولك وتتحقق منها بالتجربة.";
+
+        enterStation.href = "#";
+
+        stationInfo.classList.add("show");
+
+        return;
+    }
+
+    // فحص مستقل لبوابة اصنع قوتك
+    const strengthStation =
+        stations.find(
+            station => station.number === "02"
+        );
+    
+    const strengthDx = camera.position.x;
+    const strengthDz =
+        camera.position.z - strengthStation.z;
+    
+    const strengthDistance = Math.sqrt(
+        strengthDx * strengthDx +
+        strengthDz * strengthDz
+    );
+    
+    if (strengthDistance < 4.5) {
+        
+        stationNumber.textContent =
+            "محطة " + strengthStation.number;
+        
+        stationTitle.textContent =
+            strengthStation.title;
+        
+        stationDescription.textContent =
+            strengthStation.description;
+        
+        enterStation.href =
+            strengthStation.link;
+        
+        stationInfo.classList.add("show");
+        
+        return;
+    }
+    
+    stations.forEach(station => {
+        
+        
+
+        // عدم إعادة إظهار اكتشف ميولك
+        if (
+            station.number === "01" &&
+            firstStationCompleted
+        ) {
+            return;
+        }
+
+        // عدم إظهار بطاقة اصنع قوتك قبل إنهاء افهم ميولك
+        if (
+            station.number === "02" &&
+            !understandCompleted
+        ) {
+            return;
+        }
+
+        const dx = camera.position.x;
+        const dz = camera.position.z - station.z;
+
+        const current = Math.sqrt(
+            dx * dx + dz * dz
+        );
+
+        if (current < distance) {
+            distance = current;
+            closest = station;
+        }
+    });
+
+    if (closest && distance < 4.5) {
+
+        stationNumber.textContent =
+            "محطة " + closest.number;
+
+        stationTitle.textContent =
+            closest.title;
+
+        stationDescription.textContent =
+            closest.description;
+
+        enterStation.href = closest.link;
+
+        stationInfo.classList.add("show");
+
+    } else {
+
+        stationInfo.classList.remove("show");
+    }
+}
+
+/* =========================================================
+   تغيير الحجم
+========================================================= */
+window.addEventListener(
+    "resize",
+    ()=>{
+        camera.aspect =
+            window.innerWidth /
+            window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(
+            window.innerWidth,
+            window.innerHeight
+        );
+        renderer.setPixelRatio(
+            Math.min(
+                window.devicePixelRatio,
+                1.25
+            )
+        );
+    }
+);
+/* =========================================================
+   التشغيل
+========================================================= */
+function animate(){
+    requestAnimationFrame(
+        animate
+    );
+    updateMovement();
+    checkStation();
+    /* حركة خفيفة للضوء */
+    goldLight.position.x =
+        Math.sin(
+            Date.now() *
+            .0005
+        ) * 1.5;
+    renderer.render(
+        scene,
+        camera
+    );
+}
+animate();
+
+
+
+
+
+
+
+
+/* =========================================================
+   اصنع قوتك
+========================================================= */
+
+const strengthExperience =
+    document.getElementById("strengthExperience");
+    
+    
+   
+
+
+const strengthPanels =
+    document.querySelectorAll(
+        "#strengthExperience .strength-panel"
+    );
+
+const strengthStepLabel =
+    document.getElementById("strengthStepLabel");
+
+const strengthProgressFill =
+    document.getElementById("strengthProgressFill");
+
+const strengthDiscover =
+    document.getElementById("strengthDiscover");
+
+const strengthTest =
+    document.getElementById("strengthTest");
+
+const strengthSummary =
+    document.getElementById("strengthSummary");
+
+const strengthFinishSummary =
+    document.getElementById("strengthFinishSummary");
+
+
+
+const strengthToTest =
+    document.getElementById("strengthToTest");
+
+const strengthToDevelop =
+    document.getElementById("strengthToDevelop");
+
+const strengthTestAnalysis =
+    document.getElementById("strengthTestAnalysis");
+    
+    
+    const strengthFinishFirst =
+    document.getElementById("strengthFinishFirst");
+
+let strengthSelectedSkills = [];
+let strengthScenarioChoice = "";
+
+/* الانتقال بين البطاقات */
+function showStrengthPanel(panel, number) {
+    
+    strengthPanels.forEach(item => {
+        item.classList.remove("active");
+    });
+    
+    panel.classList.add("active");
+    
+    strengthStepLabel.textContent =
+        "البطاقة " + number + " من 3";
+    
+    strengthProgressFill.style.width =
+        (number / 3 * 100) + "%";
+}
+
+
+/* إعادة التجربة إلى بدايتها */
+function resetStrengthExperience() {
+    
+    strengthSelectedSkills = [];
+    strengthScenarioChoice = "";
+    
+    document.querySelectorAll(
+        "#strengthExperience .strength-option"
+    ).forEach(button => {
+        button.classList.remove("selected");
+    });
+    
+    strengthToTest.disabled = true;
+    strengthToDevelop.disabled = true;
+    
+    strengthToDevelop.hidden = false;
+    
+    strengthFinishFirst.hidden = true;
+    
+    strengthFinishFirst.textContent =
+        "انتقل إلى خلاصة رحلتك ←";
+    
+    strengthTestAnalysis.hidden = true;
+    strengthTestAnalysis.innerHTML = "";
+    
+    showStrengthPanel(strengthDiscover, 1);
+}
+
+/* البطاقة الأولى: اكتشف قدراتك */
+
+document.querySelectorAll(
+    "#strengthDiscover .strength-option"
+).forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const skill = button.dataset.skill;
+
+        if (strengthSelectedSkills.includes(skill)) {
+
+            strengthSelectedSkills =
+                strengthSelectedSkills.filter(
+                    item => item !== skill
+                );
+
+            button.classList.remove("selected");
+
+        } else {
+
+            strengthSelectedSkills.push(skill);
+            button.classList.add("selected");
+
+        }
+
+        strengthToTest.disabled =
+            strengthSelectedSkills.length < 2;
+
+    });
+
+});
+
+
+strengthToTest.addEventListener("click", () => {
+
+    if (strengthSelectedSkills.length < 2) {
+        return;
+    }
+
+    showStrengthPanel(strengthTest, 2);
+
+});
+
+
+/* البطاقة الثانية: اختبر قوتك */
+
+document.querySelectorAll(
+    "#strengthScenarioOptions .strength-option"
+).forEach(button => {
+    
+    button.addEventListener("click", () => {
+        
+        document.querySelectorAll(
+            "#strengthScenarioOptions .strength-option"
+        ).forEach(item => {
+            item.classList.remove("selected");
+        });
+        
+        button.classList.add("selected");
+        
+        strengthScenarioChoice =
+            button.dataset.choice;
+        
+        strengthToDevelop.disabled = false;
+        strengthToDevelop.hidden = false;
+        
+        strengthTestAnalysis.hidden = true;
+       
+        
+    });
+    
+});
+
+
+const strengthScenarioAnalyses = {
+    
+    thinking: {
+        title: "قوة التفكير وحل المشكلات",
+        analysis: "تميل إلى فهم المشكلة قبل التصرف والبحث عن حلول مناسبة. وهذا يساعدك على التعامل مع التحديات بهدوء.",
+        advice: "حلّل مشكلة صغيرة تواجهك، واكتب أكثر من طريقة لحلها."
+    },
+    
+    communication: {
+        title: "قوة التواصل وفهم الآخرين",
+        analysis: "تهتم بالاستماع وتبادل الأفكار، وتدرك أن فهم الآخرين يساعد على نجاح العمل الجماعي.",
+        advice: "تدرّب على الاستماع وطرح الأسئلة وتلخيص الأفكار."
+    },
+    
+    organization: {
+        title: "قوة التنظيم والتخطيط",
+        analysis: "تميل إلى ترتيب العمل وتقسيمه إلى خطوات واضحة، مما يساعدك على إنجاز المهام.",
+        advice: "اختر مشروعًا صغيرًا، وحدد مراحله ومهامه بالترتيب."
+    },
+    
+    creativity: {
+        title: "قوة الإبداع وصناعة الأفكار",
+        analysis: "تحب ابتكار أفكار مختلفة وتجربة طرق جديدة، وهذه القدرة تفتح أمامك حلولًا متنوعة.",
+        advice: "دوّن أفكارًا جديدة، واختر واحدة وحاول تحويلها إلى مشروع بسيط."
+    },
+    
+    initiative: {
+        title: "قوة المبادرة والإنجاز",
+        analysis: "تميل إلى اتخاذ الخطوة الأولى وتشجيع الآخرين على المشاركة والتقدم.",
+        advice: "ابدأ بمهمة صغيرة من تلقاء نفسك، وشجّع فريقك على المشاركة."
+    }
+    
+};
+
+
+
+
+
+
+/* عرض تحليل الإجابة والانتقال إلى الخلاصة */
+
+strengthToDevelop.addEventListener("click", () => {
+    
+    if (!strengthScenarioChoice) {
+        return;
+    }
+    
+    const result =
+        strengthScenarioAnalyses[strengthScenarioChoice];
+    
+    if (!result) {
+        return;
+    }
+    
+    strengthTestAnalysis.innerHTML = `
+        <h4>${result.title}</h4>
+        <p>${result.analysis}</p>
+        <p><strong>خطوتك القادمة:</strong> ${result.advice}</p>
+    `;
+    
+    strengthTestAnalysis.hidden = false;
+    
+    strengthFinishFirst.hidden = false;
+    
+    strengthToDevelop.hidden = true;
+    
+    strengthFinishFirst.textContent =
+        "انتقل إلى خلاصة رحلتك ←";
+    
+});
+
+
+
+
+/* إغلاق التجربة */
+
+function closeStrengthExperience() {
+
+    strengthExperience.classList.remove("show");
+
+    resetStrengthExperience();
+
+}
+
+document.getElementById(
+    "closeStrengthExperience"
+).addEventListener("click", closeStrengthExperience);
+
+
+/* الانتقال من الاختبار إلى الخلاصة */
+
+strengthFinishFirst.addEventListener("click", () => {
+    
+    showStrengthPanel(strengthSummary, 3);
+    
+});
+
+
+/* إنهاء الرحلة والعودة إلى المسار */
+
+strengthFinishSummary.addEventListener("click", () => {
+    
+    closeStrengthExperience();
+    
+});
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   التجربة الثانية: اصنع أثرك
+========================================================= */
+
+const impactExperience =
+    document.getElementById("impactExperience");
+
+const closeImpactButton =
+    document.getElementById("closeImpactExperience");
+
+const impactPanels =
+    document.querySelectorAll("#impactExperience .impact-panel");
+
+const impactStepLabel =
+    document.getElementById("impactStepLabel");
+
+const impactProgressFill =
+    document.getElementById("impactProgressFill");
+
+const impactIssueOptions =
+    document.getElementById("impactIssueOptions");
+
+const impactSolutionOptions =
+    document.getElementById("impactSolutionOptions");
+
+const impactToImagine =
+    document.getElementById("impactToImagine");
+
+const impactToDesign =
+    document.getElementById("impactToDesign");
+
+const impactToAction =
+    document.getElementById("impactToAction");
+
+const impactShowResult =
+    document.getElementById("impactShowResult");
+
+const finishImpactExperience =
+    document.getElementById("finishImpactExperience");
+
+
+/* بيانات التجربة */
+
+let impactIssue = "";
+let impactSolution = "";
+
+
+/* أسماء الاختيارات */
+
+const impactIssueNames = {
+    education: "التعليم والمعرفة",
+    environment: "البيئة والاستدامة",
+    technology: "التقنية والابتكار",
+    society: "المجتمع وجودة الحياة"
+};
+
+const impactSolutionNames = {
+    awareness: "نشر الوعي",
+    tool: "ابتكار أداة",
+    initiative: "إطلاق مبادرة",
+    research: "البحث والاكتشاف"
+};
+
+
+/* التنقل بين المحطات */
+
+function showImpactPanel(panel, number) {
+
+    impactPanels.forEach(item => {
+        item.classList.remove("active");
+    });
+
+    panel.classList.add("active");
+
+    impactStepLabel.textContent =
+        number === 5
+            ? "اكتملت رحلتك"
+            : "المحطة " + number + " من 4";
+
+    impactProgressFill.style.width =
+        number === 5
+            ? "100%"
+            : (number / 4 * 100) + "%";
+
+}
+
+
+/* إعادة ضبط التجربة */
+
+function resetImpactExperience() {
+
+    impactIssue = "";
+    impactSolution = "";
+
+    document.querySelectorAll(
+        "#impactExperience .impact-option"
+    ).forEach(button => {
+        button.classList.remove("selected");
+    });
+
+    impactToImagine.disabled = true;
+    impactToDesign.disabled = true;
+    impactToAction.disabled = true;
+    impactShowResult.disabled = true;
+
+    document.getElementById("impactProjectName").value = "";
+    document.getElementById("impactProjectDescription").value = "";
+    document.getElementById("impactBeneficiary").value = "";
+    document.getElementById("impactFirstStep").value = "";
+    document.getElementById("impactResources").value = "";
+
+    showImpactPanel(
+        document.getElementById("impactDiscover"),
+        1
+    );
+
+}
+
+
+/* اختيار القضية */
+
+impactIssueOptions.querySelectorAll(
+    ".impact-option"
+).forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        impactIssueOptions.querySelectorAll(
+            ".impact-option"
+        ).forEach(item => {
+            item.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+
+        impactIssue = button.dataset.issue;
+
+        impactToImagine.disabled = false;
+
+    });
+
+});
+
+
+/* الانتقال إلى الحلول */
+
+impactToImagine.addEventListener("click", () => {
+
+    showImpactPanel(
+        document.getElementById("impactImagine"),
+        2
+    );
+
+});
+
+
+/* اختيار الحل */
+
+impactSolutionOptions.querySelectorAll(
+    ".impact-option"
+).forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        impactSolutionOptions.querySelectorAll(
+            ".impact-option"
+        ).forEach(item => {
+            item.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+
+        impactSolution = button.dataset.solution;
+
+        impactToDesign.disabled = false;
+
+    });
+
+});
+
+
+/* الانتقال إلى تصميم الفكرة */
+
+impactToDesign.addEventListener("click", () => {
+
+    showImpactPanel(
+        document.getElementById("impactDesign"),
+        3
+    );
+
+});
+
+
+/* التحقق من بيانات الفكرة */
+
+const impactProjectName =
+    document.getElementById("impactProjectName");
+
+const impactProjectDescription =
+    document.getElementById("impactProjectDescription");
+
+const impactBeneficiary =
+    document.getElementById("impactBeneficiary");
+
+function checkImpactDesign() {
+
+    impactToAction.disabled = !(
+        impactProjectName.value.trim() &&
+        impactProjectDescription.value.trim() &&
+        impactBeneficiary.value.trim()
+    );
+
+}
+
+[
+    impactProjectName,
+    impactProjectDescription,
+    impactBeneficiary
+].forEach(input => {
+
+    input.addEventListener("input", checkImpactDesign);
+
+});
+
+
+/* الانتقال إلى الخطوة الأولى */
+
+impactToAction.addEventListener("click", () => {
+
+    showImpactPanel(
+        document.getElementById("impactAction"),
+        4
+    );
+
+});
+
+
+/* التحقق من الخطوة الأولى */
+
+const impactFirstStep =
+    document.getElementById("impactFirstStep");
+
+const impactResources =
+    document.getElementById("impactResources");
+
+function checkImpactAction() {
+
+    impactShowResult.disabled = !(
+        impactFirstStep.value.trim() &&
+        impactResources.value.trim()
+    );
+
+}
+
+[
+    impactFirstStep,
+    impactResources
+].forEach(input => {
+
+    input.addEventListener("input", checkImpactAction);
+
+});
+
+
+/* إنشاء النتيجة النهائية */
+
+impactShowResult.addEventListener("click", () => {
+
+    document.getElementById(
+        "impactResultName"
+    ).textContent = impactProjectName.value.trim();
+
+    document.getElementById(
+        "impactResultDescription"
+    ).textContent = impactProjectDescription.value.trim();
+
+    document.getElementById(
+        "impactResultIssue"
+    ).textContent = impactIssueNames[impactIssue];
+
+    document.getElementById(
+        "impactResultSolution"
+    ).textContent = impactSolutionNames[impactSolution];
+
+    document.getElementById(
+        "impactResultBeneficiary"
+    ).textContent = impactBeneficiary.value.trim();
+
+    document.getElementById(
+        "impactResultAction"
+    ).textContent = impactFirstStep.value.trim();
+
+    document.getElementById(
+        "impactResultResources"
+    ).textContent = impactResources.value.trim();
+
+    showImpactPanel(
+        document.getElementById("impactResult"),
+        5
+    );
+
+});
+
+
+/* إغلاق التجربة */
+
+function closeImpactExperience() {
+
+    impactExperience.classList.remove("show");
+
+    resetImpactExperience();
+
+}
+
+closeImpactButton.addEventListener(
+    "click",
+    closeImpactExperience
+);
+
+finishImpactExperience.addEventListener(
+    "click",
+    closeImpactExperience
+);
+
+
+
+/* =========================================================
+   التنقل بين بطاقات اصنع قوتك
+========================================================= */
+
+const strengthChoices =
+    document.getElementById("strengthChoices");
+
+const openStrengthJourney =
+    document.getElementById("openStrengthJourney");
+
+const openImpactJourney =
+    document.getElementById("openImpactJourney");
+
+
+const closeStrengthChoices =
+    document.getElementById("closeStrengthChoices");
+
+
+/* العودة من بطاقات اصنع قوتك إلى المسار */
+
+closeStrengthChoices.addEventListener("click", () => {
+    
+    strengthChoices.classList.remove("show");
+    
+});
+
+
+
+/* فتح تجربة اصنع قوتك */
+
+openStrengthJourney.addEventListener("click", () => {
+    
+    strengthChoices.classList.remove("show");
+    
+    strengthExperience.classList.add("show");
+    
+    resetStrengthExperience();
+    
+});
+
+
+/* فتح تجربة اصنع أثرك */
+
+openImpactJourney.addEventListener("click", () => {
+    
+    strengthChoices.classList.remove("show");
+    
+    impactExperience.classList.add("show");
+    
+    resetImpactExperience();
+    
+});
+
+
+/* =====================================================
+   إغلاق تجربة تطوّر باستمرار والعودة للمسار
+===================================================== */
+
+const developmentOverlay =
+    document.getElementById("developmentOverlay");
+
+const closeDevelopmentOverlay =
+    document.getElementById("closeDevelopmentOverlay");
+
+const developmentFrame =
+    document.getElementById("developmentFrame");
+
+closeDevelopmentOverlay.addEventListener("click", () => {
+    
+    developmentOverlay.classList.remove("show");
+    
+    forward = false;
+    backward = false;
+    left = false;
+    right = false;
+    
+});
+
+/* =========================================
+   استقبال العودة من تجربة التطور
+========================================= */
+
+window.addEventListener("message", (event) => {
+    
+    if (event.source !== developmentFrame.contentWindow) {
+        return;
+    }
+    
+    if (event.data === "returnToFutureWorld") {
+        
+        developmentOverlay.classList.remove("show");
+        
+        forward = false;
+        backward = false;
+        left = false;
+        right = false;
+        
+    }
+    
+});
+
+
+/* =========================================================
+   إغلاق الرسالة الختامية
+========================================================= */
+
+/* =========================================================
+   إغلاق الرسالة الختامية
+========================================================= */
+
+document
+    .getElementById("closePathEnding")
+    .addEventListener("click", () => {
+        
+        pathEndingClosed = true;
+        
+        document
+            .getElementById("pathEnding")
+            .classList.remove("show");
+        
+    });
+
+</script>
+</body>
+</html>
